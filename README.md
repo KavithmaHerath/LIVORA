@@ -1,7 +1,7 @@
 # LIVORA – Modern Home & Lifestyle E-commerce Platform
 
 <p align="center">
-  <img src="static/images/livora-home.jpg" alt="LIVORA" width="220">
+  <img src="static/images/livora-home.jpg" alt="LIVORA" width="100%">
 </p>
 
 <p align="center">
