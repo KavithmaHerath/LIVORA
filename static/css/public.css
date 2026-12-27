@@ -1,0 +1,1768 @@
+
+/* ==========================================================
+   LIVORA — PUBLIC WEBSITE
+   Clean, elegant, responsive design
+   Palette: ivory, cream, blush and soft terracotta
+   ========================================================== */
+
+/* 1. DESIGN SYSTEM */
+:root {
+    --lv-cream: #fffaf6;
+    --lv-white: #ffffff;
+    --lv-ivory: #fbf4ee;
+    --lv-blush: #f8eae2;
+    --lv-peach: #f2d9cb;
+
+    --lv-accent: #bd795e;
+    --lv-accent-dark: #a45f48;
+    --lv-accent-light: #f7e5db;
+
+    --lv-heading: #59483f;
+    --lv-text: #75645a;
+    --lv-muted: #94847b;
+
+    --lv-border: #eee2da;
+    --lv-footer: #f8f0ea;
+
+    --lv-shadow: 0 8px 25px rgba(112, 78, 59, 0.07);
+    --lv-shadow-hover: 0 14px 32px rgba(112, 78, 59, 0.12);
+
+    --lv-radius: 12px;
+    --lv-radius-lg: 18px;
+
+    --lv-transition: 0.25s ease;
+
+    --lv-container: 1320px;
+}
+
+
+/* 2. RESET AND GLOBAL STYLES */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+.livora-site {
+    margin: 0;
+    background: var(--lv-cream);
+    color: var(--lv-text);
+    font-family: "DM Sans", sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+.livora-site *,
+.livora-site *::before,
+.livora-site *::after {
+    box-sizing: border-box;
+}
+
+.livora-site a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.livora-site img {
+    display: block;
+    max-width: 100%;
+}
+
+.livora-site button,
+.livora-site input,
+.livora-site textarea,
+.livora-site select {
+    font: inherit;
+}
+
+.site-main {
+    min-height: 55vh;
+}
+
+.livora-site ::selection {
+    background: #f1cbb9;
+    color: var(--lv-heading);
+}
+
+
+/* 3. TYPOGRAPHY */
+.livora-site h1,
+.livora-site h2,
+.livora-site h3,
+.livora-site h4 {
+    color: var(--lv-heading);
+    font-family: "Manrope", sans-serif;
+    line-height: 1.3;
+}
+
+.livora-site p {
+    line-height: 1.8;
+}
+
+.livora-site button,
+.livora-site a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+
+/* 4. ANIMATIONS */
+@keyframes lvFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes lvFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes lvFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+
+@keyframes lvMenuIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes lvGentleZoom {
+    from { transform: scale(1.035); }
+    to { transform: scale(1); }
+}
+
+
+/* 5. ANNOUNCEMENT BAR */
+.site-announcement {
+    min-height: 38px;
+    padding: 7px 16px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 22px;
+
+    background: var(--lv-blush);
+    color: #765c4e;
+
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.35px;
+    text-align: center;
+}
+
+.site-announcement p {
+    margin: 0;
+    line-height: 1.5;
+}
+
+.site-announcement p i {
+    margin-right: 6px;
+    color: var(--lv-accent-dark);
+}
+
+.site-announcement > a {
+    color: var(--lv-accent-dark);
+    font-weight: 700;
+}
+
+.site-announcement > a i {
+    margin-left: 5px;
+    transition: transform var(--lv-transition);
+}
+
+.site-announcement > a:hover i {
+    transform: translateX(3px);
+}
+
+
+/* 6. HEADER */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+
+    background: rgba(255, 255, 255, 0.98);
+    border-bottom: 1px solid var(--lv-border);
+
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+
+    transition: box-shadow var(--lv-transition);
+}
+
+.site-header.is-scrolled {
+    box-shadow: 0 5px 20px rgba(112, 78, 59, 0.08);
+}
+
+.site-header-inner {
+    width: min(var(--lv-container), 94%);
+    min-height: 86px;
+    margin: 0 auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+}
+
+
+/* 7. BRAND */
+.site-brand {
+    min-width: 0;
+    flex-shrink: 0;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 11px;
+
+    line-height: 1;
+    transition: transform var(--lv-transition);
+}
+
+.site-brand:hover {
+    transform: translateY(-1px);
+}
+
+.site-brand-logo {
+    width: 60px;
+    height: 60px;
+    flex-shrink: 0;
+    object-fit: contain;
+    object-position: center;
+}
+
+.site-brand-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 6px;
+}
+
+.site-brand-name {
+    margin: 0;
+    color: var(--lv-heading);
+    font-family: "Manrope", sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -1.2px;
+    white-space: nowrap;
+}
+
+.site-brand-name span {
+    color: var(--lv-accent);
+}
+
+.site-brand-caption {
+    margin: 0;
+    color: var(--lv-muted);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1.7px;
+    white-space: nowrap;
+}
+
+
+/* 8. MAIN NAVIGATION */
+.primary-navigation {
+    flex: 1;
+    min-width: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+}
+
+.navigation-main-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(22px, 2.6vw, 36px);
+
+    margin: 0 auto;
+}
+
+.navigation-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 48px;
+    padding: 10px 2px;
+
+    color: var(--lv-text);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.15px;
+    white-space: nowrap;
+
+    transition:
+        color var(--lv-transition),
+        transform var(--lv-transition);
+}
+
+.navigation-link::after {
+    content: "";
+    position: absolute;
+    bottom: 3px;
+    left: 0;
+
+    width: 0;
+    height: 2px;
+    border-radius: 5px;
+    background: var(--lv-accent);
+
+    transition: width var(--lv-transition);
+}
+
+.navigation-link:hover,
+.navigation-link.is-active {
+    color: var(--lv-accent-dark);
+}
+
+.navigation-link:hover {
+    transform: translateY(-1px);
+}
+
+.navigation-link:hover::after,
+.navigation-link.is-active::after {
+    width: 100%;
+}
+
+
+/* 9. NAVIGATION ACTIONS */
+.navigation-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.navigation-icon-link {
+    position: relative;
+
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid var(--lv-border);
+    border-radius: 50%;
+
+    background: var(--lv-cream);
+    color: var(--lv-text);
+
+    font-size: 15px;
+    line-height: 1;
+
+    transition:
+        background var(--lv-transition),
+        border-color var(--lv-transition),
+        color var(--lv-transition),
+        transform var(--lv-transition);
+}
+
+.navigation-icon-link:hover {
+    background: var(--lv-accent-light);
+    border-color: var(--lv-peach);
+    color: var(--lv-accent-dark);
+    transform: translateY(-2px);
+}
+
+.navigation-icon-link i {
+    display: block;
+    line-height: 1;
+}
+
+
+/* 10. LOGIN AND REGISTER */
+.navigation-login {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 40px;
+    padding: 0 10px;
+
+    color: var(--lv-text);
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+
+    transition: color var(--lv-transition);
+}
+
+.navigation-login:hover {
+    color: var(--lv-accent-dark);
+}
+
+.navigation-register {
+    min-height: 40px;
+    padding: 0 15px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    border: 1px solid var(--lv-accent);
+    border-radius: 8px;
+
+    background: var(--lv-accent);
+    color: white !important;
+
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+
+    transition:
+        background var(--lv-transition),
+        transform var(--lv-transition),
+        box-shadow var(--lv-transition);
+}
+
+.navigation-register:hover {
+    background: var(--lv-accent-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 14px rgba(164, 95, 72, 0.15);
+}
+
+
+/* 11. ACCOUNT MENU */
+.account-menu {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.account-menu-trigger {
+    min-height: 44px;
+    padding: 5px 12px 5px 5px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    border: 1px solid var(--lv-border);
+    border-radius: 30px;
+
+    background: var(--lv-white);
+    color: var(--lv-text);
+
+    cursor: pointer;
+    white-space: nowrap;
+
+    transition:
+        border-color var(--lv-transition),
+        box-shadow var(--lv-transition),
+        background var(--lv-transition);
+}
+
+.account-menu-trigger:hover {
+    border-color: #dfb39f;
+    background: #fffdfb;
+    box-shadow: 0 4px 12px rgba(164, 95, 72, 0.09);
+}
+
+.account-avatar {
+    width: 33px;
+    height: 33px;
+    flex-shrink: 0;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    background: var(--lv-accent-light);
+    color: var(--lv-accent-dark);
+
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.account-menu-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 2px;
+    line-height: 1.3;
+}
+
+.account-menu-text small {
+    color: var(--lv-muted);
+    font-size: 9px;
+}
+
+.account-menu-text strong {
+    max-width: 105px;
+    overflow: hidden;
+    color: var(--lv-heading);
+    font-size: 11px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.account-menu-trigger > i {
+    margin-left: 2px;
+    color: var(--lv-muted);
+    font-size: 10px;
+}
+
+
+/* 12. ACCOUNT DROPDOWN */
+.account-dropdown {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    z-index: 1100;
+
+    width: 245px;
+    padding: 9px;
+
+    border: 1px solid var(--lv-border);
+    border-radius: 13px;
+
+    background: var(--lv-white);
+    box-shadow: 0 14px 35px rgba(112, 78, 59, 0.13);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(7px);
+
+    transition:
+        opacity var(--lv-transition),
+        visibility var(--lv-transition),
+        transform var(--lv-transition);
+}
+
+.account-dropdown.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+    animation: lvMenuIn 0.2s ease both;
+}
+
+.account-dropdown-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    padding: 12px;
+    margin-bottom: 6px;
+
+    border-bottom: 1px solid var(--lv-border);
+}
+
+.account-dropdown-heading strong {
+    color: var(--lv-heading);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.account-dropdown-heading small {
+    color: var(--lv-muted);
+    font-size: 10px;
+}
+
+.account-dropdown > a {
+    min-height: 39px;
+    padding: 9px 11px;
+
+    display: flex;
+    align-items: center;
+    gap: 11px;
+
+    border-radius: 7px;
+
+    color: var(--lv-text);
+    font-size: 12px;
+    font-weight: 600;
+
+    transition:
+        background var(--lv-transition),
+        color var(--lv-transition);
+}
+
+.account-dropdown > a i {
+    width: 17px;
+    flex-shrink: 0;
+    color: var(--lv-accent-dark);
+    text-align: center;
+}
+
+.account-dropdown > a:hover {
+    background: var(--lv-accent-light);
+    color: var(--lv-accent-dark);
+}
+
+.account-dropdown-divider {
+    height: 1px;
+    margin: 7px 0;
+    background: var(--lv-border);
+}
+
+.account-dropdown form {
+    margin: 0;
+}
+
+.account-logout {
+    width: 100%;
+    min-height: 39px;
+    padding: 9px 11px;
+
+    display: flex;
+    align-items: center;
+    gap: 11px;
+
+    border: 0;
+    border-radius: 7px;
+
+    background: transparent;
+    color: var(--lv-accent-dark);
+
+    font-size: 12px;
+    font-weight: 700;
+    text-align: left;
+
+    cursor: pointer;
+    transition: background var(--lv-transition);
+}
+
+.account-logout:hover {
+    background: var(--lv-accent-light);
+}
+
+
+/* 13. MOBILE MENU BUTTON */
+.mobile-menu-toggle {
+    width: 41px;
+    height: 41px;
+    padding: 10px;
+    flex-shrink: 0;
+
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+    border: 1px solid var(--lv-border);
+    border-radius: 8px;
+
+    background: var(--lv-white);
+    cursor: pointer;
+}
+
+.mobile-menu-toggle span {
+    width: 19px;
+    height: 2px;
+    border-radius: 5px;
+    background: var(--lv-heading);
+    transition: all var(--lv-transition);
+}
+
+.mobile-menu-toggle.is-open span:first-child {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.mobile-menu-toggle.is-open span:nth-child(2) {
+    opacity: 0;
+}
+
+.mobile-menu-toggle.is-open span:last-child {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+
+/* 14. DJANGO MESSAGES */
+.site-messages {
+    position: relative;
+    z-index: 20;
+
+    width: min(1100px, 92%);
+    margin: 18px auto;
+}
+
+.site-message {
+    min-height: 45px;
+    margin-bottom: 10px;
+    padding: 11px 15px;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    border: 1px solid var(--lv-border);
+    border-radius: 9px;
+
+    background: #fff3eb;
+    color: #76594a;
+
+    font-size: 13px;
+    animation: lvFadeUp 0.3s ease both;
+}
+
+.site-message.error {
+    background: #fff0ed;
+    border-color: #f0d0c9;
+    color: #a34e45;
+}
+
+.site-message.warning {
+    background: #fff7e8;
+    border-color: #f1e0b9;
+    color: #80652d;
+}
+
+.site-message.success {
+    background: #fff3ed;
+    border-color: #efd7c9;
+    color: #8b5d48;
+}
+
+
+/* 15. FOOTER */
+.site-footer {
+    margin-top: 70px;
+    background: var(--lv-footer);
+    border-top: 1px solid var(--lv-border);
+    color: var(--lv-text);
+}
+
+.site-footer-main {
+    width: min(var(--lv-container), 90%);
+    margin: 0 auto;
+    padding: 58px 0 45px;
+
+    display: grid;
+    grid-template-columns: 1.4fr 0.8fr 0.9fr 1.1fr;
+    gap: 38px;
+}
+
+
+/* 16. FOOTER BRAND */
+.footer-brand-column {
+    max-width: 330px;
+}
+
+.footer-brand {
+    display: inline-block;
+    margin-bottom: 13px;
+
+    color: var(--lv-heading) !important;
+    font-family: "Manrope", sans-serif;
+    font-size: 31px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+}
+
+.footer-brand span {
+    color: var(--lv-accent);
+}
+
+.footer-brand-column > p {
+    max-width: 310px;
+    margin: 0;
+
+    color: var(--lv-muted);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+
+/* 17. FOOTER SOCIAL LINKS */
+.footer-social-links {
+    margin-top: 20px;
+
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.footer-social-links a {
+    width: 35px;
+    height: 35px;
+    flex-shrink: 0;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #e7d5c9;
+    border-radius: 50%;
+
+    background: var(--lv-white);
+    color: var(--lv-accent-dark);
+
+    font-size: 13px;
+
+    transition: all var(--lv-transition);
+}
+
+.footer-social-links a:hover {
+    background: var(--lv-accent-light);
+    border-color: var(--lv-peach);
+    transform: translateY(-3px);
+}
+
+
+/* 18. FOOTER LINKS */
+.footer-link-column,
+.footer-contact-column {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 11px;
+}
+
+.footer-link-column h3,
+.footer-contact-column h3 {
+    position: relative;
+    margin: 0 0 8px;
+    padding-bottom: 10px;
+
+    color: var(--lv-heading);
+    font-family: "Manrope", sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.footer-link-column h3::after,
+.footer-contact-column h3::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+
+    width: 28px;
+    height: 2px;
+    border-radius: 4px;
+    background: var(--lv-accent);
+}
+
+.footer-link-column > a {
+    color: var(--lv-muted);
+    font-size: 12px;
+    line-height: 1.6;
+
+    transition:
+        color var(--lv-transition),
+        transform var(--lv-transition);
+}
+
+.footer-link-column > a:hover {
+    color: var(--lv-accent-dark);
+    transform: translateX(3px);
+}
+
+
+/* 19. FOOTER CONTACT */
+.footer-contact-column > a,
+.footer-contact-column > p {
+    margin: 0;
+
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+
+    color: var(--lv-muted);
+    font-size: 12px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.footer-contact-column > a:hover {
+    color: var(--lv-accent-dark);
+}
+
+.footer-contact-column > a i,
+.footer-contact-column > p i {
+    width: 16px;
+    flex-shrink: 0;
+    margin-top: 4px;
+
+    color: var(--lv-accent-dark);
+    text-align: center;
+}
+
+
+/* 20. FOOTER BOTTOM */
+.site-footer-bottom {
+    width: min(var(--lv-container), 90%);
+    min-height: 62px;
+    margin: 0 auto;
+    padding: 15px 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    border-top: 1px solid #e8d9ce;
+}
+
+.site-footer-bottom p {
+    margin: 0;
+    color: var(--lv-muted);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+
+/* 21. GENERAL HERO */
+.hero {
+    position: relative;
+    width: 100%;
+    min-height: 470px;
+    padding: 65px 8%;
+
+    display: grid;
+    grid-template-columns: 1fr 0.9fr;
+    align-items: center;
+    gap: 45px;
+
+    background:
+        radial-gradient(circle at 15% 20%, #fff7f1 0, transparent 35%),
+        linear-gradient(135deg, #fbf0e9, #fffaf6 55%, #f7e9df);
+
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 240px;
+    height: 240px;
+    top: -100px;
+    right: 10%;
+
+    border-radius: 50%;
+    background: rgba(239, 207, 188, 0.2);
+    pointer-events: none;
+
+    animation: lvFloat 8s ease-in-out infinite;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    animation: lvFadeUp 0.7s ease both;
+}
+
+.hero-content h1 {
+    max-width: 600px;
+    margin: 15px 0;
+
+    color: var(--lv-heading);
+    font-family: "Manrope", sans-serif;
+    font-size: clamp(36px, 5vw, 62px);
+    line-height: 1.15;
+}
+
+.hero-content h1 em {
+    color: var(--lv-accent-dark);
+    font-weight: 600;
+}
+
+.hero-content p {
+    max-width: 480px;
+    color: var(--lv-muted);
+    line-height: 1.9;
+}
+
+.hero-actions {
+    margin-top: 27px;
+
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.hero-button {
+    min-height: 46px;
+    padding: 0 21px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    border: 1px solid var(--lv-accent);
+    border-radius: 8px;
+
+    background: var(--lv-accent);
+    color: white !important;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    transition: all var(--lv-transition);
+}
+
+.hero-button:hover {
+    background: var(--lv-accent-dark);
+    border-color: var(--lv-accent-dark);
+    transform: translateY(-2px);
+    box-shadow: var(--lv-shadow);
+}
+
+.hero-secondary {
+    color: var(--lv-accent-dark);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.hero-secondary:hover {
+    text-decoration: underline;
+}
+
+.hero-art {
+    min-height: 340px;
+    padding: 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 150px 150px 15px 15px;
+
+    background:
+        radial-gradient(circle at 70% 30%, #f8e0d1 0, transparent 36%),
+        linear-gradient(140deg, #f6e3d7, #fff4ec 55%, #edd6c8);
+
+    animation: lvFadeIn 0.8s ease both;
+}
+
+.hero-art-inner {
+    width: 78%;
+    min-height: 245px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    color: var(--lv-heading);
+    text-align: center;
+
+    animation: lvFloat 6s ease-in-out infinite;
+}
+
+.hero-art-inner span {
+    font-size: 10px;
+    letter-spacing: 2.5px;
+}
+
+.hero-art-inner strong {
+    font-family: "Manrope", sans-serif;
+    font-size: clamp(27px, 4vw, 43px);
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+
+/* 22. INTRO SECTION */
+.intro-section {
+    padding: 75px 8%;
+    background: var(--lv-white);
+    text-align: center;
+}
+
+.intro-section h2,
+.home-feature h2,
+.about-content h2 {
+    margin: 15px 0;
+
+    color: var(--lv-heading);
+    font-family: "Manrope", sans-serif;
+    font-size: clamp(29px, 4vw, 43px);
+    line-height: 1.25;
+}
+
+.intro-section p {
+    max-width: 650px;
+    margin: 0 auto;
+    color: var(--lv-muted);
+    line-height: 1.9;
+}
+
+
+/* 23. HOME FEATURE */
+.home-feature {
+    position: relative;
+    padding: 70px 9%;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 45px;
+
+    background: linear-gradient(135deg, #fbf0e9, #fff7f1);
+    overflow: hidden;
+}
+
+.home-feature p {
+    color: var(--lv-muted);
+    line-height: 1.9;
+}
+
+
+
+
+
+/* 25. CONTACT PAGE */
+.contact-wrapper {
+    width: min(1050px, 90%);
+    margin: 60px auto;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 45px;
+}
+
+.contact-intro {
+    padding-top: 20px;
+}
+
+.contact-card {
+    padding: 30px;
+
+    border: 1px solid var(--lv-border);
+    border-radius: var(--lv-radius-lg);
+
+    background: var(--lv-white);
+    box-shadow: var(--lv-shadow);
+
+    transition: box-shadow var(--lv-transition);
+}
+
+.contact-card:hover {
+    box-shadow: var(--lv-shadow-hover);
+}
+
+.contact-card h2 {
+    margin: 0 0 20px;
+    color: var(--lv-heading);
+    font-family: "Manrope", sans-serif;
+    font-size: 24px;
+}
+
+
+/* 26. GENERAL FORMS */
+.livora-site input,
+.livora-site textarea,
+.livora-site select {
+    max-width: 100%;
+}
+
+.livora-site input:not([type="checkbox"]):not([type="radio"]),
+.livora-site textarea,
+.livora-site select {
+    border: 1px solid var(--lv-border);
+    border-radius: 8px;
+    background: #fffdfb;
+    color: var(--lv-text);
+
+    transition:
+        border-color var(--lv-transition),
+        box-shadow var(--lv-transition);
+}
+
+.livora-site input:not([type="checkbox"]):not([type="radio"]):focus,
+.livora-site textarea:focus,
+.livora-site select:focus {
+    border-color: #d9a58d;
+    box-shadow: 0 0 0 3px rgba(217, 165, 141, 0.14);
+    outline: none;
+}
+
+.livora-site input::placeholder,
+.livora-site textarea::placeholder {
+    color: #aa9a90;
+}
+
+
+/* 27. TABLET LAYOUT */
+@media (max-width: 1100px) {
+    .site-header-inner {
+        width: 95%;
+        gap: 18px;
+    }
+
+    .site-brand-logo {
+        width: 49px;
+        height: 49px;
+    }
+
+    .site-brand-name {
+        font-size: 23px;
+    }
+
+    .site-brand-caption {
+        font-size: 7px;
+        letter-spacing: 1.3px;
+    }
+
+    .primary-navigation {
+        gap: 17px;
+    }
+
+    .navigation-main-links {
+        gap: 19px;
+    }
+
+    .navigation-link {
+        font-size: 12px;
+    }
+
+    .navigation-actions {
+        gap: 8px;
+    }
+
+    .navigation-icon-link {
+        width: 37px;
+        height: 37px;
+    }
+
+    .site-footer-main {
+        grid-template-columns: 1.2fr 1fr 1fr;
+        gap: 30px;
+    }
+
+    .footer-contact-column {
+        grid-column: 2 / 4;
+    }
+}
+
+
+/* 28. MOBILE NAVIGATION */
+@media (max-width: 850px) {
+    .site-header-inner {
+        position: relative;
+        min-height: 70px;
+        width: 94%;
+        gap: 12px;
+    }
+
+    .site-brand-logo {
+        width: 48px;
+        height: 48px;
+    }
+
+    .site-brand-name {
+        font-size: 23px;
+    }
+
+    .mobile-menu-toggle {
+        display: inline-flex;
+        margin-left: auto;
+    }
+
+    .primary-navigation {
+        position: absolute;
+        top: 100%;
+        left: -3.2%;
+        right: -3.2%;
+        z-index: 1000;
+
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+
+        padding: 20px 5% 24px;
+
+        background: var(--lv-white);
+        border-bottom: 1px solid var(--lv-border);
+        box-shadow: 0 12px 25px rgba(112, 78, 59, 0.09);
+    }
+
+    .primary-navigation.is-open {
+        display: flex;
+        animation: lvMenuIn 0.2s ease both;
+    }
+
+    .navigation-main-links {
+        width: 100%;
+        margin: 0;
+
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 5px;
+    }
+
+    .navigation-link {
+        width: 100%;
+        min-height: 45px;
+        padding: 11px 14px;
+        justify-content: flex-start;
+        border-radius: 8px;
+    }
+
+    .navigation-link:hover,
+    .navigation-link.is-active {
+        background: var(--lv-accent-light);
+    }
+
+    .navigation-link::after {
+        display: none;
+    }
+
+    .navigation-actions {
+        width: 100%;
+        padding-top: 15px;
+
+        display: flex;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 12px;
+
+        border-top: 1px solid var(--lv-border);
+    }
+
+    .account-dropdown {
+        right: auto;
+        left: 0;
+    }
+
+    .site-footer-main {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+    }
+
+    .footer-contact-column {
+        grid-column: auto;
+    }
+
+    .hero,
+    .home-feature,
+    .about-content,
+    .contact-wrapper {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 48px 7%;
+        gap: 30px;
+    }
+
+    .hero-art {
+        min-height: 285px;
+    }
+
+    .intro-section {
+        padding: 60px 7%;
+    }
+}
+
+
+/* 29. SMALL PHONES */
+@media (max-width: 520px) {
+    .site-announcement {
+        min-height: 34px;
+        padding: 7px 10px;
+        gap: 7px 13px;
+        font-size: 9px;
+    }
+
+    .site-header-inner {
+        width: 94%;
+        min-height: 65px;
+        gap: 8px;
+    }
+
+    .site-brand {
+        gap: 6px;
+    }
+
+    .site-brand-logo {
+        width: 42px;
+        height: 42px;
+    }
+
+    .site-brand-name {
+        font-size: 21px;
+        letter-spacing: -1px;
+    }
+
+    .site-brand-caption {
+        font-size: 6px;
+        letter-spacing: 1.2px;
+    }
+
+    .mobile-menu-toggle {
+        width: 38px;
+        height: 38px;
+    }
+
+    .navigation-actions {
+        gap: 8px;
+    }
+
+    .navigation-icon-link {
+        width: 37px;
+        height: 37px;
+    }
+
+    .account-menu-trigger {
+        min-height: 39px;
+        padding-right: 7px;
+    }
+
+    .account-avatar {
+        width: 30px;
+        height: 30px;
+    }
+
+    .account-menu-text {
+        display: none;
+    }
+
+    .account-dropdown {
+        width: min(245px, 85vw);
+    }
+
+    .navigation-register {
+        min-height: 38px;
+        padding: 0 12px;
+    }
+
+    .site-footer {
+        margin-top: 48px;
+    }
+
+    .site-footer-main {
+        width: 88%;
+        padding: 42px 0 32px;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px 20px;
+    }
+
+    .footer-brand-column {
+        grid-column: 1 / -1;
+        max-width: 100%;
+    }
+
+    .footer-contact-column {
+        grid-column: 1 / -1;
+    }
+
+    .footer-brand {
+        font-size: 29px;
+    }
+
+    .site-footer-bottom {
+        width: 88%;
+        min-height: auto;
+        padding: 17px 0;
+
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+
+    .hero {
+        padding: 38px 6%;
+        gap: 23px;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(33px, 9vw, 44px);
+    }
+
+    .hero-art {
+        min-height: 235px;
+        border-radius: 95px 95px 13px 13px;
+    }
+
+    .intro-section {
+        padding: 48px 6%;
+    }
+
+    .home-feature,
+    .about-content {
+        padding: 48px 7%;
+        gap: 25px;
+    }
+
+    .about-hero {
+        padding: 58px 7%;
+    }
+
+    .contact-wrapper {
+        margin: 38px auto;
+        gap: 25px;
+    }
+
+    .contact-card {
+        padding: 22px;
+    }
+}
+
+
+/* 30. FOCUS AND ACCESSIBILITY */
+.livora-site a:focus-visible,
+.livora-site button:focus-visible,
+.livora-site input:focus-visible,
+.livora-site textarea:focus-visible,
+.livora-site select:focus-visible {
+    outline: 3px solid #e8b49c;
+    outline-offset: 3px;
+}
+
+
+/* 31. REDUCED MOTION */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto !important;
+    }
+
+    .livora-site *,
+    .livora-site *::before,
+    .livora-site *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+
+/* ==========================================================
+   LIVORA — CLEARER NAVIGATION SPACING
+   Only affects the header and navigation
+   ========================================================== */
+
+.site-header-inner {
+    width: min(1400px, 96%);
+    min-height: 86px;
+    gap: clamp(28px, 4vw, 65px);
+}
+
+.site-brand {
+    gap: 12px;
+    margin-right: auto;
+}
+
+.site-brand-logo {
+    width: 62px;
+    height: 62px;
+}
+
+.primary-navigation {
+    flex: 0 1 auto;
+    justify-content: flex-end;
+    gap: clamp(32px, 4vw, 65px);
+}
+
+.navigation-main-links {
+    flex: 0 1 auto;
+    gap: clamp(25px, 3vw, 42px);
+    margin: 0;
+}
+
+.navigation-link {
+    min-height: 48px;
+    font-size: 13px;
+    letter-spacing: 0.15px;
+}
+
+.navigation-actions {
+    gap: 14px;
+    padding-left: clamp(18px, 2vw, 30px);
+    border-left: 1px solid var(--lv-border);
+}
+
+.navigation-icon-link {
+    width: auto;
+    min-width: 46px;
+    height: 46px;
+    padding: 0 12px;
+    gap: 8px;
+    border-radius: 24px;
+    white-space: nowrap;
+}
+
+.navigation-action-label {
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.account-menu-trigger {
+    min-height: 46px;
+    padding: 5px 13px 5px 5px;
+    gap: 10px;
+}
+
+.account-avatar {
+    width: 34px;
+    height: 34px;
+}
+
+.account-menu-text strong {
+    max-width: 115px;
+}
+
+.account-dropdown {
+    top: calc(100% + 13px);
+}
+
+/* Medium desktop screens */
+@media (max-width: 1100px) and (min-width: 851px) {
+    .site-header-inner {
+        width: 97%;
+        gap: 18px;
+    }
+
+    .site-brand-logo {
+        width: 49px;
+        height: 49px;
+    }
+
+    .site-brand-name {
+        font-size: 21px;
+    }
+
+    .primary-navigation {
+        gap: 18px;
+    }
+
+    .navigation-main-links {
+        gap: 17px;
+    }
+
+    .navigation-actions {
+        gap: 7px;
+        padding-left: 12px;
+    }
+
+    .navigation-icon-link {
+        min-width: 40px;
+        height: 40px;
+        padding: 0 9px;
+    }
+
+    .navigation-action-label {
+        font-size: 10px;
+    }
+
+    .account-menu-text {
+        display: none;
+    }
+}
+
+/* Mobile and tablet navigation */
+@media (max-width: 850px) {
+    .site-header-inner {
+        min-height: 72px;
+        width: 94%;
+        gap: 12px;
+    }
+
+    .site-brand {
+        margin-right: 0;
+    }
+
+    .site-brand-logo {
+        width: 48px;
+        height: 48px;
+    }
+
+    .primary-navigation {
+        gap: 18px;
+        padding: 22px 5% 25px;
+    }
+
+    .navigation-main-links {
+        gap: 5px;
+    }
+
+    .navigation-link {
+        min-height: 45px;
+        padding: 12px 14px;
+    }
+
+    .navigation-actions {
+        gap: 12px;
+        padding-top: 17px;
+        padding-left: 0;
+        border-left: 0;
+        border-top: 1px solid var(--lv-border);
+    }
+
+    .navigation-icon-link {
+        min-width: 44px;
+        height: 42px;
+        padding: 0 12px;
+    }
+
+    .account-menu-trigger {
+        min-height: 42px;
+    }
+}
+
+/* Small phones */
+@media (max-width: 520px) {
+    .site-header-inner {
+        min-height: 65px;
+        gap: 8px;
+    }
+
+    .site-brand {
+        gap: 6px;
+    }
+
+    .site-brand-logo {
+        width: 42px;
+        height: 42px;
+    }
+
+    .navigation-actions {
+        gap: 9px;
+    }
+
+    .navigation-icon-link {
+        min-width: 40px;
+        height: 40px;
+        padding: 0 10px;
+    }
+
+    .navigation-action-label {
+        font-size: 10px;
+    }
+}

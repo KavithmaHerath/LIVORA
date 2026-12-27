@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}{{ category.name }} | LIVORA{% endblock %}
+
+{% block content %}
+
+<section class="section">
+    <div class="container">
+
+        <div class="category-heading">
+            <h1>{{ category.name }}</h1>
+
+            {% if category.description %}
+                <p>{{ category.description }}</p>
+            {% endif %}
+        </div>
+
+        <div class="product-grid">
+
+            {% for product in products %}
+
+                <article class="product-card">
+
+                    <a href="{% url 'products:product_detail' product.slug %}">
+
+                        {% if product.image %}
+                            <img
+                                src="{{ product.image.url }}"
+                                alt="{{ product.name }}"
+                                loading="lazy"
+                            >
+                        {% endif %}
+
+                        <h3>{{ product.name }}</h3>
+
+                    </a>
+
+                    <p>{{ product.short_description }}</p>
+
+                    <strong>
+                        Rs. {{ product.price }}
+                    </strong>
+
+                    {% if product.compare_at_price and product.compare_at_price > product.price %}
+                        <del>Rs. {{ product.compare_at_price }}</del>
+                    {% endif %}
+
+                </article>
+
+            {% empty %}
+
+                <p>No products are currently available in this category.</p>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

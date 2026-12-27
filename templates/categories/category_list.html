@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Categories | LIVORA{% endblock %}
+
+{% block content %}
+
+<section class="management-page">
+
+    <div class="management-heading">
+
+        <div>
+            <span class="eyebrow">LIVORA MANAGEMENT</span>
+            <h1>Categories</h1>
+            <p>Organise your products into meaningful collections.</p>
+        </div>
+
+        <a href="{% url 'categories:category_create' %}"
+           class="primary-button">
+            + Add Category
+        </a>
+
+    </div>
+
+    <div class="category-management-grid">
+
+        {% for category in categories %}
+
+        <article class="category-management-card">
+
+            {% if category.image %}
+                <img
+                    src="{{ category.image.url }}"
+                    alt="{{ category.name }}"
+                >
+            {% else %}
+                <div class="category-placeholder">LIVORA</div>
+            {% endif %}
+
+            <div class="category-card-content">
+
+                <h2>{{ category.name }}</h2>
+
+                <p>{{ category.description|default:"No description added." }}</p>
+
+                {% if category.is_active %}
+                    <span class="status-active">Active</span>
+                {% else %}
+                    <span class="status-inactive">Inactive</span>
+                {% endif %}
+
+                <div class="table-actions">
+
+                    <a href="{% url 'categories:category_edit' category.id %}">
+                        Edit
+                    </a>
+
+                    <form
+                        method="POST"
+                        action="{% url 'categories:category_delete' category.id %}"
+                        onsubmit="return confirm('Delete this category?');"
+                    >
+                        {% csrf_token %}
+
+                        <button type="submit" class="delete-button">
+                            Delete
+                        </button>
+                    </form>
+
+                </div>
+
+            </div>
+
+        </article>
+
+        {% empty %}
+
+            <p>No categories created yet. Add your first category.</p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

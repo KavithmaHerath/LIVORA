@@ -1,0 +1,120 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}My Orders | LIVORA{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/orders.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="orders-page">
+
+    <div class="orders-container">
+
+        <header class="orders-page-heading">
+            <span class="orders-eyebrow">YOUR LIVORA ACCOUNT</span>
+            <h1>My Orders</h1>
+            <p>View your purchases and keep track of your orders.</p>
+        </header>
+
+        {% if orders %}
+
+            <div class="orders-list">
+
+                {% for order in orders %}
+
+                    <article class="order-card">
+
+                        <div class="order-card-header">
+
+                            <div>
+                                <span class="order-label">ORDER NUMBER</span>
+                                <h2>{{ order.order_number }}</h2>
+                            </div>
+
+                            <span class="order-status">
+                                {{ order.get_status_display }}
+                            </span>
+
+                        </div>
+
+                        <div class="order-card-details">
+
+                            <div class="order-detail-column">
+                                <span>Order Date</span>
+                                <strong>
+                                    {{ order.created_at|date:"d M Y" }}
+                                </strong>
+                            </div>
+
+                            <div class="order-detail-column">
+                                <span>Order Total</span>
+                                <strong>
+                                    {{ currency }} {{ order.total_amount|floatformat:2 }}
+                                </strong>
+                            </div>
+
+                            <div class="order-detail-column">
+                                <span>Payment Method</span>
+                                <strong>
+                                    {{ order.get_payment_method_display }}
+                                </strong>
+                            </div>
+
+                        </div>
+
+                        <div class="order-card-footer">
+
+                            <a
+                                href="{% url 'orders:order_detail' order.order_number %}"
+                                class="order-primary-button"
+                            >
+                                View Order Details
+                            </a>
+
+                            <a
+                                href="{% url 'orders:download_receipt' order.order_number %}"
+                                class="order-secondary-button"
+                            >
+                                Download Receipt
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="order-empty-state">
+
+                <div class="empty-order-icon">
+                    <span>▤</span>
+                </div>
+
+                <h2>No orders yet</h2>
+
+                <p>
+                    You haven't placed an order yet.
+                    Your purchases will appear here once you shop with LIVORA.
+                </p>
+
+                <a href="{% url 'products:shop' %}" class="order-primary-button">
+                    Explore Products
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

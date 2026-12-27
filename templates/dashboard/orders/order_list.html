@@ -1,0 +1,220 @@
+
+{% extends "dashboard/base_admin.html" %}
+
+{% block title %}Order Management | LIVORA{% endblock %}
+{% block page_heading %}Order Management{% endblock %}
+{% block page_subheading %}Track customer orders, payment information and fulfilment progress.{% endblock %}
+
+{% block content %}
+
+<section class="management-stats">
+
+    <div class="management-stat stat-purple">
+        <span><i class="fa-solid fa-receipt"></i></span>
+        <div><small>Total Orders</small><strong>{{ summary.total }}</strong></div>
+    </div>
+
+    <div class="management-stat stat-orange">
+        <span><i class="fa-solid fa-clock"></i></span>
+        <div><small>Pending Orders</small><strong>{{ summary.pending }}</strong></div>
+    </div>
+
+    <div class="management-stat stat-blue">
+        <span><i class="fa-solid fa-truck-fast"></i></span>
+        <div><small>In Progress</small><strong>{{ summary.processing }}</strong></div>
+    </div>
+
+    <div class="management-stat stat-green">
+        <span><i class="fa-solid fa-circle-check"></i></span>
+        <div><small>Delivered Orders</small><strong>{{ summary.delivered }}</strong></div>
+    </div>
+
+</section>
+
+
+<section class="admin-panel management-panel">
+
+    <div class="management-toolbar">
+        <div>
+            <span class="panel-kicker">SALES & FULFILMENT</span>
+            <h2>All Orders</h2>
+            <p>Review orders and open an order to manage its progress.</p>
+        </div>
+
+        <span class="panel-count">
+            <i class="fa-solid fa-ban"></i>
+            {{ summary.cancelled }} cancelled
+        </span>
+    </div>
+
+
+    <form method="get" class="management-filters">
+
+        <div class="filter-search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input
+                type="search"
+                name="q"
+                value="{{ search_query }}"
+                placeholder="Search order number, customer, email or phone..."
+            >
+        </div>
+
+        <select name="status" class="filter-select">
+            <option value="">All Order Statuses</option>
+            {% for value, label in status_choices %}
+                <option value="{{ value }}" {% if status_filter == value %}selected{% endif %}>
+                    {{ label }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <select name="payment" class="filter-select">
+            <option value="">All Payment Methods</option>
+            {% for value, label in payment_choices %}
+                <option value="{{ value }}" {% if payment_filter == value %}selected{% endif %}>
+                    {{ label }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <button type="submit" class="filter-button">
+            <i class="fa-solid fa-filter"></i> Filter
+        </button>
+
+        <a href="{% url 'dashboard:admin_order_list' %}" class="clear-filter">Clear</a>
+
+    </form>
+
+
+    <div class="management-table-wrap">
+        <table class="management-table order-management-table">
+
+            <thead>
+                <tr>
+                    <th>Order</th>
+                    <th>Customer</th>
+                    <th>Date</th>
+                    <th>Items</th>
+                    <th>Total</th>
+                    <th>Payment</th>
+                    <th>Order Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for order in orders %}
+                    <tr>
+
+                        <td>
+                            <strong class="order-number">{{ order.order_number }}</strong>
+                            <small class="table-subtext">LIVORA Order</small>
+                        </td>
+
+                        <td>
+                            <div class="order-customer">
+                                <span class="customer-avatar">
+                                    {{ order.recipient_name|first|upper }}
+                                </span>
+                                <span>
+                                    <strong>{{ order.recipient_name }}</strong>
+                                    <small>{{ order.email }}</small>
+                                </span>
+                            </div>
+                        </td>
+
+                        <td>
+                            {{ order.created_at|date:"d M Y" }}
+                            <small class="table-subtext">{{ order.created_at|date:"h:i A" }}</small>
+                        </td>
+
+                        <td>{{ order.items.count }}</td>
+
+                        <td>
+                            <strong class="table-price">Rs. {{ order.total_amount|floatformat:2 }}</strong>
+                        </td>
+
+                        <td>
+                            <span class="payment-method-label">
+                                {% if order.payment_method == "COD" %}
+                                    <i class="fa-solid fa-money-bill-wave"></i>
+                                {% else %}
+                                    <i class="fa-regular fa-credit-card"></i>
+                                {% endif %}
+                                {{ order.get_payment_method_display }}
+                            </span>
+                            <small class="table-subtext">{{ order.get_payment_status_display }}</small>
+                        </td>
+
+                        <td>
+                            <span class="order-status status-{{ order.status|lower }}">
+                                {{ order.get_status_display }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <a href="{% url 'dashboard:admin_order_detail' order.id %}"
+                               class="order-view-btn">
+                                View Order <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                        </td>
+
+                    </tr>
+
+                {% empty %}
+                    <tr>
+                        <td colspan="8">
+                            <div class="management-empty">
+                                <i class="fa-solid fa-receipt"></i>
+                                <strong>No orders found</strong>
+                                <span>There are no orders matching your search or filters.</span>
+                            </div>
+                        </td>
+                    </tr>
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+    </div>
+
+
+    {% if page_obj.paginator.num_pages > 1 %}
+        <div class="management-pagination">
+
+            <span>
+                Showing {{ page_obj.start_index }}–{{ page_obj.end_index }}
+                of {{ page_obj.paginator.count }} orders
+            </span>
+
+            <div class="pagination-controls">
+
+                {% if page_obj.has_previous %}
+                    <a href="?q={{ search_query|urlencode }}&status={{ status_filter|urlencode }}&payment={{ payment_filter|urlencode }}&page={{ page_obj.previous_page_number }}">
+                        <i class="fa-solid fa-arrow-left"></i> Previous
+                    </a>
+                {% else %}
+                    <span class="pagination-disabled">
+                        <i class="fa-solid fa-arrow-left"></i> Previous
+                    </span>
+                {% endif %}
+
+                {% if page_obj.has_next %}
+                    <a href="?q={{ search_query|urlencode }}&status={{ status_filter|urlencode }}&payment={{ payment_filter|urlencode }}&page={{ page_obj.next_page_number }}">
+                        Next <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                {% else %}
+                    <span class="pagination-disabled">
+                        Next <i class="fa-solid fa-arrow-right"></i>
+                    </span>
+                {% endif %}
+
+            </div>
+        </div>
+    {% endif %}
+
+</section>
+
+{% endblock %}

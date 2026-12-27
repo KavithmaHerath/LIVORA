@@ -1,0 +1,380 @@
+.insights-page {
+    display: grid;
+    gap: 24px;
+    padding-bottom: 30px;
+}
+
+.insights-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.insight-card,
+.insight-panel {
+    background: #fff;
+    border: 1px solid #eceaf2;
+    border-radius: 17px;
+    box-shadow: 0 8px 28px rgba(35, 29, 65, .045);
+}
+
+.insight-card {
+    padding: 23px;
+    display: grid;
+    gap: 10px;
+    animation: insightRise .55s ease both;
+}
+
+.insight-card span {
+    color: #77758a;
+    font-size: 13px;
+}
+
+.insight-card strong {
+    color: #28243b;
+    font-size: 27px;
+    font-weight: 800;
+}
+
+.insight-panel {
+    padding: 25px;
+    min-width: 0;
+    animation: insightRise .55s ease both;
+}
+
+.insight-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.insight-heading h2,
+.insight-panel h2 {
+    margin: 0 0 7px;
+    color: #29263b;
+    font-size: 19px;
+}
+
+.insight-heading p,
+.insight-panel > p,
+.report-date-range {
+    color: #858296;
+    font-size: 13px;
+}
+
+.filter-bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.admin-input {
+    width: 100%;
+    min-height: 43px;
+    padding: 10px 12px;
+    border: 1px solid #dedbe8;
+    border-radius: 9px;
+    background: #fff;
+    color: #302c43;
+    font: inherit;
+    outline: none;
+}
+
+.filter-bar .admin-input {
+    width: auto;
+    min-width: 190px;
+    flex: 1;
+}
+
+.admin-input:focus {
+    border-color: #8063d8;
+    box-shadow: 0 0 0 3px rgba(128, 99, 216, .12);
+}
+
+.insight-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 41px;
+    padding: 10px 17px;
+    border: 0;
+    border-radius: 9px;
+    background: #7655cf;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.insight-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 17px rgba(118, 85, 207, .2);
+}
+
+.insight-button.secondary {
+    background: #f0edfa;
+    color: #6549b7;
+}
+
+.table-scroll {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.insight-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 780px;
+}
+
+.insight-table th {
+    padding: 14px 12px;
+    background: #f7f6fb;
+    color: #777489;
+    font-size: 11px;
+    text-align: left;
+    text-transform: uppercase;
+    letter-spacing: .045em;
+}
+
+.insight-table td {
+    padding: 15px 12px;
+    border-bottom: 1px solid #f0eef5;
+    color: #454156;
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.insight-table td small {
+    display: block;
+    margin-top: 5px;
+    color: #9692a4;
+}
+
+.insight-table tbody tr {
+    transition: background .2s ease;
+}
+
+.insight-table tbody tr:hover {
+    background: #faf9fd;
+}
+
+.rating-stars {
+    color: #d28a25 !important;
+    font-weight: 800;
+}
+
+.status-pill {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.status-pill.pending {
+    background: #fff4dc;
+    color: #a76b0b;
+}
+
+.status-pill.approved {
+    background: #e4f7ef;
+    color: #16845e;
+}
+
+.status-pill.rejected {
+    background: #ffebed;
+    color: #c44d5b;
+}
+
+.action-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-width: 160px;
+}
+
+.action-stack form {
+    margin: 0;
+}
+
+.small-action {
+    display: inline-block;
+    padding: 6px 9px;
+    border: 0;
+    border-radius: 6px;
+    background: #eeeafb;
+    color: #6549b7;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.small-action.approve {
+    background: #e4f7ef;
+    color: #16845e;
+}
+
+.small-action.reject {
+    background: #ffebed;
+    color: #bd4a58;
+}
+
+.empty-row {
+    padding: 30px !important;
+    color: #89869a !important;
+    text-align: center;
+}
+
+.pagination-bar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding-top: 22px;
+    color: #777489;
+    font-size: 13px;
+}
+
+.pagination-bar a {
+    padding: 9px 13px;
+    border-radius: 8px;
+    background: #f0edfa;
+    color: #6549b7;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.pagination-bar .disabled {
+    color: #aaa7b4;
+}
+
+.form-panel {
+    max-width: 850px;
+}
+
+.form-panel form {
+    display: grid;
+    gap: 17px;
+}
+
+.form-field {
+    display: grid;
+    gap: 8px;
+}
+
+.form-field > label {
+    color: #49455d;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.form-field .check-field {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.form-field input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    accent-color: #7655cf;
+}
+
+.field-error {
+    color: #c44d5b;
+}
+
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.settings-shortcuts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.settings-shortcuts a {
+    padding: 12px 16px;
+    border-radius: 9px;
+    background: #eeeafb;
+    color: #6549b7;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.form-panel hr {
+    width: 100%;
+    border: 0;
+    border-top: 1px solid #eeecf3;
+    margin: 10px 0;
+}
+
+.chart-area {
+    position: relative;
+    width: 100%;
+    height: 330px;
+}
+
+.report-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.report-grid .insight-panel {
+    min-width: 0;
+}
+
+@keyframes insightRise {
+    from {
+        opacity: 0;
+        transform: translateY(13px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 1050px) {
+    .insights-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .insights-stats,
+    .report-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .insight-panel {
+        padding: 17px;
+    }
+
+    .filter-bar {
+        align-items: stretch;
+    }
+
+    .filter-bar .admin-input,
+    .filter-bar .insight-button {
+        width: 100%;
+    }
+
+    .chart-area {
+        height: 260px;
+    }
+}

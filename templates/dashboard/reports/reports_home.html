@@ -1,0 +1,207 @@
+{% extends "dashboard/base_admin.html" %}
+{% load static %}
+
+{% block title %}Reports & Analytics | LIVORA{% endblock %}
+{% block page_heading %}Reports & Analytics{% endblock %}
+{% block page_subheading %}Sales, product, category, customer and order performance.{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/admin-insights.css' %}">
+
+<div class="insights-page">
+
+    <section class="insight-panel">
+        <form method="get" class="filter-bar">
+            <label for="period">Report period</label>
+            <select class="admin-input" name="period" id="period">
+                <option value="daily" {% if period == "daily" %}selected{% endif %}>Daily — last 7 days</option>
+                <option value="weekly" {% if period == "weekly" %}selected{% endif %}>Weekly — last 8 weeks</option>
+                <option value="monthly" {% if period == "monthly" %}selected{% endif %}>Monthly — last 12 months</option>
+                <option value="yearly" {% if period == "yearly" %}selected{% endif %}>Yearly — last 5 years</option>
+            </select>
+            <button class="insight-button" type="submit">Generate Report</button>
+        </form>
+        <p class="report-date-range">
+            From {{ start_date|date:"d M Y" }} to {{ end_date|date:"d M Y" }}.
+            Cancelled orders are excluded from revenue and performance totals.
+        </p>
+    </section>
+
+    <div class="insights-stats">
+        <div class="insight-card">
+            <span>Recorded sales value</span>
+            <strong>Rs. {{ revenue|floatformat:2 }}</strong>
+        </div>
+        <div class="insight-card">
+            <span>Non-cancelled orders</span>
+            <strong>{{ order_count }}</strong>
+        </div>
+        <div class="insight-card">
+            <span>Cancelled orders</span>
+            <strong>{{ cancelled_count }}</strong>
+        </div>
+    </div>
+
+    <section class="insight-panel">
+        <div class="insight-heading">
+            <div>
+                <h2>Sales trend</h2>
+                <p>Revenue and order count for the selected period.</p>
+            </div>
+        </div>
+        <div class="chart-area">
+            <canvas id="salesChart"></canvas>
+        </div>
+    </section>
+
+    <div class="report-grid">
+        <section class="insight-panel">
+            <h2>Product Performance</h2>
+            <div class="table-scroll">
+                <table class="insight-table">
+                    <thead><tr><th>Product</th><th>Units</th><th>Revenue</th></tr></thead>
+                    <tbody>
+                    {% for item in products %}
+                        <tr>
+                            <td>{{ item.product__name }}</td>
+                            <td>{{ item.units }}</td>
+                            <td>Rs. {{ item.revenue|floatformat:2 }}</td>
+                        </tr>
+                    {% empty %}
+                        <tr><td colspan="3">No product sales in this period.</td></tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            <a class="insight-button secondary" href="?period={{ period }}&export=products">Export products CSV</a>
+        </section>
+
+        <section class="insight-panel">
+            <h2>Category Performance</h2>
+            <div class="table-scroll">
+                <table class="insight-table">
+                    <thead><tr><th>Category</th><th>Units</th><th>Revenue</th></tr></thead>
+                    <tbody>
+                    {% for item in categories %}
+                        <tr>
+                            <td>{{ item.product__category__name }}</td>
+                            <td>{{ item.units }}</td>
+                            <td>Rs. {{ item.revenue|floatformat:2 }}</td>
+                        </tr>
+                    {% empty %}
+                        <tr><td colspan="3">No category sales in this period.</td></tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <section class="insight-panel">
+        <div class="insight-heading">
+            <div>
+                <h2>Customer Purchase Reports</h2>
+                <p>Top customers by recorded order value.</p>
+            </div>
+            <a class="insight-button secondary" href="?period={{ period }}&export=customers">Export customers CSV</a>
+        </div>
+        <div class="table-scroll">
+            <table class="insight-table">
+                <thead><tr><th>Customer</th><th>Orders</th><th>Total spent</th></tr></thead>
+                <tbody>
+                {% for item in customers %}
+                    <tr>
+                        <td>{{ item.customer__first_name }} {{ item.customer__last_name }}<small>{{ item.customer__email }}</small></td>
+                        <td>{{ item.order_count }}</td>
+                        <td>Rs. {{ item.total_spent|floatformat:2 }}</td>
+                    </tr>
+                {% empty %}
+                    <tr><td colspan="3">No customer orders in this period.</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="insight-panel">
+        <div class="insight-heading">
+            <h2>Order Reports</h2>
+            <a class="insight-button secondary" href="?period={{ period }}&export=orders">Export orders CSV</a>
+        </div>
+        <div class="table-scroll">
+            <table class="insight-table">
+                <thead><tr><th>Order</th><th>Customer</th><th>Date</th><th>Status</th><th>Total</th></tr></thead>
+                <tbody>
+                {% for order in recent_orders %}
+                    <tr>
+                        <td>{{ order.order_number }}</td>
+                        <td>{{ order.customer.email }}</td>
+                        <td>{{ order.created_at|date:"d M Y" }}</td>
+                        <td>{{ order.get_status_display }}</td>
+                        <td>Rs. {{ order.total_amount|floatformat:2 }}</td>
+                    </tr>
+                {% empty %}
+                    <tr><td colspan="5">No orders in this period.</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <p class="report-date-range">Showing up to 50 orders in this table. The CSV export includes all matching orders.</p>
+    </section>
+
+</div>
+
+{{ chart_labels|json_script:"sales-labels" }}
+{{ chart_revenue|json_script:"sales-revenue" }}
+{{ chart_orders|json_script:"sales-orders" }}
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const canvas = document.getElementById("salesChart");
+    if (!canvas || typeof Chart === "undefined") return;
+
+    const labels = JSON.parse(document.getElementById("sales-labels").textContent);
+    const revenue = JSON.parse(document.getElementById("sales-revenue").textContent);
+    const orders = JSON.parse(document.getElementById("sales-orders").textContent);
+
+    new Chart(canvas, {
+        type: "line",
+        data: {
+            labels: labels,
+            datasets: [
+                {
+                    label: "Revenue (Rs.)",
+                    data: revenue,
+                    borderColor: "#7655CF",
+                    backgroundColor: "rgba(118,85,207,.13)",
+                    fill: true,
+                    tension: .38,
+                    yAxisID: "y"
+                },
+                {
+                    label: "Orders",
+                    data: orders,
+                    borderColor: "#19A68C",
+                    backgroundColor: "#19A68C",
+                    tension: .38,
+                    yAxisID: "y1"
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            animation: { duration: 1300, easing: "easeOutQuart" },
+            interaction: { mode: "index", intersect: false },
+            scales: {
+                y: { beginAtZero: true, position: "left" },
+                y1: { beginAtZero: true, position: "right", grid: { drawOnChartArea: false } }
+            }
+        }
+    });
+});
+</script>
+{% endblock %}

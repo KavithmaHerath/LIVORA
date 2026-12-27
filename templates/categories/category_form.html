@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page_title }} | LIVORA{% endblock %}
+
+{% block content %}
+
+<section class="management-page form-page">
+
+    <div class="management-heading">
+
+        <div>
+            <span class="eyebrow">PRODUCT ORGANISATION</span>
+            <h1>{{ page_title }}</h1>
+            <p>Create or update a product category.</p>
+        </div>
+
+    </div>
+
+    <form method="POST"
+          enctype="multipart/form-data"
+          class="management-form">
+
+        {% csrf_token %}
+
+        {% for field in form %}
+
+            {% if field.field.widget.input_type == "checkbox" %}
+
+                <div class="checkbox-field">
+                    {{ field }}
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                    </label>
+
+                    {% for error in field.errors %}
+                        <small class="field-error">{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+            {% else %}
+
+                <div class="form-field">
+
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                    </label>
+
+                    {{ field }}
+
+                    {% for error in field.errors %}
+                        <small class="field-error">{{ error }}</small>
+                    {% endfor %}
+
+                </div>
+
+            {% endif %}
+
+        {% endfor %}
+
+        <div class="form-actions">
+
+            <button type="submit" class="primary-button">
+                Save Category
+            </button>
+
+            <a href="{% url 'categories:category_list' %}"
+               class="secondary-button">
+                Cancel
+            </a>
+
+        </div>
+
+    </form>
+
+</section>
+
+{% endblock %}

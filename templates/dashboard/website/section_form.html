@@ -1,0 +1,66 @@
+{% extends "dashboard/base_admin.html" %}
+{% load static %}
+
+{% block title %}{{ page_title }} | LIVORA{% endblock %}
+
+{% block content %}
+<div class="website-admin">
+
+    <div class="website-heading">
+        <div>
+            <span class="eyebrow">HOMEPAGE CONTENT</span>
+            <h1>{{ page_title }}</h1>
+            <p>Update the content displayed in a homepage section.</p>
+        </div>
+    </div>
+
+    <div class="website-form-card">
+
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="website-form-grid">
+
+                {% for field in form %}
+                    <div class="website-field
+                        {% if field.name == 'description' %}full-width{% endif %}">
+
+                        <label for="{{ field.id_for_label }}">
+                            {{ field.label }}
+                            {% if field.field.required %}<span>*</span>{% endif %}
+                        </label>
+
+                        {{ field }}
+
+                        {% for error in field.errors %}
+                            <small class="field-error">{{ error }}</small>
+                        {% endfor %}
+
+                    </div>
+                {% endfor %}
+
+            </div>
+
+            <div class="website-form-actions">
+
+                <a href="{% url 'dashboard:website_section_list' %}"
+                   class="website-secondary-button">
+                    Cancel
+                </a>
+
+                <button type="submit" class="website-primary-button">
+                    Save Section
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/admin-website.css' %}">
+{% endblock %}

@@ -1,0 +1,462 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ page_title }} | LIVORA{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/manager-dashboard.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="manager-section-page">
+
+    <a href="{% url 'manager_dashboard' %}" class="manager-section-back">
+        ← Back to Manager Dashboard
+    </a>
+
+    <div class="manager-section-heading">
+        <div>
+            <span class="section-eyebrow">LIVORA MANAGEMENT</span>
+            <h2>{{ page_title }}</h2>
+            <p>Manage the records available to your account.</p>
+        </div>
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="manager-message {{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    {% if section == "products" %}
+
+        <div class="manager-section-toolbar">
+            <form method="get" class="manager-search-form">
+                <input type="search" name="q" value="{{ search }}"
+                       placeholder="Search products or SKU">
+                <select name="status">
+                    <option value="">All products</option>
+                    <option value="active" {% if selected_status == "active" %}selected{% endif %}>Active</option>
+                    <option value="inactive" {% if selected_status == "inactive" %}selected{% endif %}>Inactive</option>
+                    <option value="low_stock" {% if selected_status == "low_stock" %}selected{% endif %}>Low stock</option>
+                    <option value="out_of_stock" {% if selected_status == "out_of_stock" %}selected{% endif %}>Out of stock</option>
+                </select>
+                <button type="submit" class="manager-primary-button">Search</button>
+            </form>
+
+            {% if request.manager_permissions.can_add_products %}
+                <a href="{% url 'manager_product_create' %}" class="manager-primary-button">Add Product</a>
+            {% endif %}
+        </div>
+
+        <div class="manager-section-table-wrap">
+            <table class="manager-section-table">
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>SKU</th>
+                        <th>Category</th>
+                        <th>Price</th>
+                        <th>Stock</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for product in products %}
+                    <tr>
+                        <td>
+                            <div class="manager-product-cell">
+                                {% if product.image %}
+                                    <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                                {% endif %}
+                                <strong>{{ product.name }}</strong>
+                            </div>
+                        </td>
+                        <td>{{ product.sku }}</td>
+                        <td>{{ product.category.name }}</td>
+                        <td>Rs. {{ product.price|floatformat:2 }}</td>
+                        <td>{{ product.stock_quantity }}</td>
+                        <td>
+                            {% if product.is_active %}
+                                <span class="manager-status manager-status-active">Active</span>
+                            {% else %}
+                                <span class="manager-status manager-status-inactive">Inactive</span>
+                            {% endif %}
+                        </td>
+                        <td class="manager-actions">
+                            {% if request.manager_permissions.can_edit_products %}
+                                <a href="{% url 'manager_product_edit' product.id %}">Edit</a>
+                            {% endif %}
+                            {% if request.manager_permissions.can_delete_products %}
+                                <form method="post" action="{% url 'manager_product_delete' product.id %}"
+                                      onsubmit="return confirm('Delete this product?');">
+                                    {% csrf_token %}
+                                    <button type="submit" class="manager-delete-link">Delete</button>
+                                </form>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="7" class="manager-section-empty">No products found.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    {% elif section == "inventory" %}
+
+        <div class="manager-report-grid">
+            <article class="manager-report-card">
+                <span>Low Stock</span>
+                <strong>{{ low_stock_count|default:0 }}</strong>
+            </article>
+            <article class="manager-report-card">
+                <span>Out of Stock</span>
+                <strong>{{ out_of_stock_count|default:0 }}</strong>
+            </article>
+        </div>
+
+        <div class="manager-section-table-wrap">
+            <table class="manager-section-table">
+                <thead>
+                    <tr><th>Product</th><th>SKU</th><th>Current Stock</th><th>Update Stock</th></tr>
+                </thead>
+                <tbody>
+                    {% for product in products %}
+                    <tr>
+                        <td>{{ product.name }}</td>
+                        <td>{{ product.sku }}</td>
+                        <td>{{ product.stock_quantity }}</td>
+                        <td>
+                            {% if request.manager_permissions.can_edit_inventory %}
+                                <form method="post" action="{% url 'manager_update_stock' product.id %}" class="manager-inline-form">
+                                    {% csrf_token %}
+                                    <input type="number" name="stock_quantity" min="0"
+                                           value="{{ product.stock_quantity }}" required>
+                                    <button type="submit" class="manager-primary-button">Save</button>
+                                </form>
+                            {% else %}
+                                View only
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="4" class="manager-section-empty">No products found.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    {% elif section == "categories" %}
+
+        <div class="manager-section-toolbar">
+            {% if request.manager_permissions.can_add_categories %}
+                <a href="{% url 'manager_category_create' %}" class="manager-primary-button">Add Category</a>
+            {% endif %}
+        </div>
+
+        <div class="manager-section-table-wrap">
+            <table class="manager-section-table">
+                <thead>
+                    <tr><th>Category</th><th>Parent</th><th>Products</th><th>Status</th><th>Actions</th></tr>
+                </thead>
+                <tbody>
+                    {% for category in categories %}
+                    <tr>
+                        <td>{{ category.name }}</td>
+                        <td>{{ category.parent.name|default:"Main category" }}</td>
+                        <td>{{ category.product_count|default:0 }}</td>
+                        <td>
+                            {% if category.is_active %}
+                                <span class="manager-status manager-status-active">Active</span>
+                            {% else %}
+                                <span class="manager-status manager-status-inactive">Inactive</span>
+                            {% endif %}
+                        </td>
+                        <td class="manager-actions">
+                            {% if request.manager_permissions.can_edit_categories %}
+                                <a href="{% url 'manager_category_edit' category.id %}">Edit</a>
+                            {% endif %}
+                            {% if request.manager_permissions.can_delete_categories %}
+                                <form method="post" action="{% url 'manager_category_delete' category.id %}"
+                                      onsubmit="return confirm('Delete this category?');">
+                                    {% csrf_token %}
+                                    <button type="submit" class="manager-delete-link">Delete</button>
+                                </form>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="5" class="manager-section-empty">No categories found.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    {% elif section == "orders" %}
+
+        <form method="get" class="manager-search-form">
+            <input type="search" name="q" value="{{ search }}" placeholder="Search order or customer">
+            <select name="status">
+                <option value="">All statuses</option>
+                {% for value, label in status_choices %}
+                    <option value="{{ value }}" {% if selected_status == value %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+            <button type="submit" class="manager-primary-button">Filter</button>
+        </form>
+
+        <div class="manager-section-table-wrap">
+            <table class="manager-section-table">
+                <thead>
+                    <tr><th>Order</th><th>Customer</th><th>Date</th><th>Status</th><th>Total</th><th>Details</th></tr>
+                </thead>
+                <tbody>
+                    {% for order in orders %}
+                    <tr>
+                        <td>{{ order.order_number }}</td>
+                        <td>{{ order.recipient_name }}</td>
+                        <td>{{ order.created_at|date:"d M Y" }}</td>
+                        <td>{{ order.get_status_display }}</td>
+                        <td>Rs. {{ order.total_amount|floatformat:2 }}</td>
+                        <td><a href="{% url 'manager_order_detail' order.id %}">View</a></td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="6" class="manager-section-empty">No orders found.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    {% elif section == "order_detail" and order %}
+
+        <div class="manager-detail-panel">
+            <h3>Order {{ order.order_number }}</h3>
+            <p><strong>Customer:</strong> {{ order.recipient_name }}</p>
+            <p><strong>Email:</strong> {{ order.email }}</p>
+            <p><strong>Phone:</strong> {{ order.phone_number }}</p>
+            <p><strong>Delivery address:</strong>
+                {{ order.address_line_1 }} {{ order.address_line_2 }},
+                {{ order.city }}, {{ order.district }}, {{ order.postal_code }},
+                {{ order.country }}
+            </p>
+            <p><strong>Payment:</strong> {{ order.get_payment_method_display }}</p>
+
+            <h3>Payment Summary</h3>
+
+            <div class="manager-detail-payment-summary">
+                <p>
+                    <strong>Subtotal:</strong>
+                    Rs. {{ order.subtotal|floatformat:2 }}
+                </p>
+                <p>
+                    <strong>Shipping:</strong>
+                    Rs. {{ order.shipping_fee|floatformat:2 }}
+                </p>
+                <p>
+                    <strong>Discount:</strong>
+                    Rs. {{ order.discount_amount|floatformat:2 }}
+                </p>
+                <p>
+                    <strong>Tax:</strong>
+                    Rs. {{ order.tax_amount|floatformat:2 }}
+                </p>
+                <p>
+                    <strong>Order total:</strong>
+                    Rs. {{ order.total_amount|floatformat:2 }}
+                </p>
+            </div>
+
+            <h3>Items</h3>
+            <div class="manager-section-table-wrap">
+                <table class="manager-section-table">
+                    <thead><tr><th>Product</th><th>Quantity</th><th>Unit Price</th><th>Total</th></tr></thead>
+                    <tbody>
+                        {% for item in items %}
+                        <tr>
+                            <td>{{ item.product_name }}</td>
+                            <td>{{ item.quantity }}</td>
+                            <td>Rs. {{ item.unit_price|floatformat:2 }}</td>
+                            <td>Rs. {{ item.line_total|floatformat:2 }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="4" class="manager-section-empty">No items found.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            {% if request.manager_permissions.can_edit_orders %}
+                <form method="post" action="{% url 'manager_update_order_status' order.id %}" class="manager-inline-form">
+                    {% csrf_token %}
+                    <label for="order-status">Update status</label>
+                    <select name="status" id="order-status">
+                        {% for value, label in status_choices %}
+                            <option value="{{ value }}" {% if order.status == value %}selected{% endif %}>{{ label }}</option>
+                        {% endfor %}
+                    </select>
+                    <button type="submit" class="manager-primary-button">Update Status</button>
+                </form>
+            {% endif %}
+
+            <a href="{% url 'manager_order_invoice' order.id %}" class="manager-secondary-button">View Invoice</a>
+        </div>
+
+    {% elif section == "customers" %}
+
+        <form method="get" class="manager-search-form">
+            <input type="search" name="q" value="{{ search }}" placeholder="Search customers">
+            <button type="submit" class="manager-primary-button">Search</button>
+        </form>
+
+        <div class="manager-section-table-wrap">
+            <table class="manager-section-table">
+                <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Orders</th><th>Joined</th><th>Details</th></tr></thead>
+                <tbody>
+                    {% for customer in customers %}
+                    <tr>
+                        <td>{{ customer.get_full_name|default:customer.email }}</td>
+                        <td>{{ customer.email }}</td>
+                        <td>{{ customer.phone|default:"—" }}</td>
+                        <td>{{ customer.order_count|default:0 }}</td>
+                        <td>{{ customer.date_joined|date:"d M Y" }}</td>
+                        <td><a href="{% url 'manager_customer_detail' customer.id %}">View</a></td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="6" class="manager-section-empty">No customers found.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    {% elif section == "customer_detail" and customer %}
+
+        <div class="manager-detail-panel">
+            <h3>{{ customer.get_full_name|default:customer.email }}</h3>
+            <p><strong>Email:</strong> {{ customer.email }}</p>
+            <p><strong>Phone:</strong> {{ customer.phone|default:"—" }}</p>
+            <p><strong>Joined:</strong> {{ customer.date_joined|date:"d M Y" }}</p>
+
+            <h3>Order History</h3>
+            <div class="manager-section-table-wrap">
+                <table class="manager-section-table">
+                    <thead><tr><th>Order</th><th>Date</th><th>Status</th><th>Total</th></tr></thead>
+                    <tbody>
+                        {% for order in orders %}
+                        <tr>
+                            <td><a href="{% url 'manager_order_detail' order.id %}">{{ order.order_number }}</a></td>
+                            <td>{{ order.created_at|date:"d M Y" }}</td>
+                            <td>{{ order.get_status_display }}</td>
+                            <td>Rs. {{ order.total_amount|floatformat:2 }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="4" class="manager-section-empty">No orders for this customer.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    {% elif section == "inquiries" %}
+
+        <div class="manager-section-table-wrap">
+            <table class="manager-section-table">
+                <thead><tr><th>Name</th><th>Email</th><th>Subject</th><th>Status</th><th>Received</th></tr></thead>
+                <tbody>
+                    {% for inquiry in inquiries %}
+                    <tr>
+                        <td>{{ inquiry.name }}</td>
+                        <td>{{ inquiry.email }}</td>
+                        <td>{{ inquiry.subject }}</td>
+                        <td>{{ inquiry.get_status_display }}</td>
+                        <td>{{ inquiry.created_at|date:"d M Y, H:i" }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="5" class="manager-section-empty">No inquiries found.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    {% elif section == "reports" %}
+
+        <div class="manager-report-grid">
+            <article class="manager-report-card">
+                <span>Orders Today</span>
+                <strong>{{ today_order_count|default:0 }}</strong>
+            </article>
+            <article class="manager-report-card">
+                <span>Total Orders</span>
+                <strong>{{ total_orders|default:0 }}</strong>
+            </article>
+            <article class="manager-report-card">
+                <span>Revenue</span>
+                <strong>Rs. {{ revenue|default:0|floatformat:2 }}</strong>
+            </article>
+        </div>
+
+        <h3>Best-Selling Products</h3>
+        <div class="manager-section-table-wrap">
+            <table class="manager-section-table">
+                <thead><tr><th>Product</th><th>Units Sold</th><th>Revenue</th></tr></thead>
+                <tbody>
+                    {% for item in best_sellers %}
+                    <tr>
+                        <td>{{ item.product_name }}</td>
+                        <td>{{ item.units_sold }}</td>
+                        <td>Rs. {{ item.revenue|floatformat:2 }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="3" class="manager-section-empty">No sales data available.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    {% elif section == "profile" %}
+
+        <div class="manager-form-panel">
+            <form method="post">
+                {% csrf_token %}
+                <div class="manager-form-field">
+                    <label for="first_name">First name</label>
+                    <input id="first_name" type="text" name="first_name" value="{{ request.user.first_name }}" required>
+                </div>
+                <div class="manager-form-field">
+                    <label for="last_name">Last name</label>
+                    <input id="last_name" type="text" name="last_name" value="{{ request.user.last_name }}">
+                </div>
+                <div class="manager-form-field">
+                    <label for="phone">Phone</label>
+                    <input id="phone" type="text" name="phone" value="{{ request.user.phone|default:'' }}">
+                </div>
+                <div class="manager-form-field">
+                    <label>Email</label>
+                    <input type="email" value="{{ request.user.email }}" disabled>
+                </div>
+                <button type="submit" class="manager-primary-button">Save Profile</button>
+            </form>
+        </div>
+
+    {% else %}
+        <div class="manager-section-empty">
+            This section has no display configured.
+        </div>
+    {% endif %}
+
+    {% if page_obj and page_obj.has_other_pages %}
+        <nav class="manager-pagination">
+            {% if page_obj.has_previous %}
+                <a href="?page={{ page_obj.previous_page_number }}&q={{ search|urlencode }}&status={{ selected_status|urlencode }}">Previous</a>
+            {% endif %}
+            <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+            {% if page_obj.has_next %}
+                <a href="?page={{ page_obj.next_page_number }}&q={{ search|urlencode }}&status={{ selected_status|urlencode }}">Next</a>
+            {% endif %}
+        </nav>
+    {% endif %}
+
+</section>
+{% endblock %}

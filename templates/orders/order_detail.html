@@ -1,0 +1,168 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Order Details | LIVORA{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/orders.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="orders-page">
+    <div class="orders-container">
+
+        <header class="orders-page-heading">
+            <span class="orders-eyebrow">YOUR LIVORA ACCOUNT</span>
+            <h1>Order Details</h1>
+            <p>Review your order, purchased products and delivery information.</p>
+        </header>
+
+        <div class="order-detail-card">
+
+            <div class="order-card-header order-detail-top">
+                <div>
+                    <span class="order-label">ORDER NUMBER</span>
+                    <h2>{{ order.order_number }}</h2>
+                    <p class="order-date">
+                        Placed on {{ order.created_at|date:"d M Y, h:i A" }}
+                    </p>
+                </div>
+
+                <span class="order-status">
+                    {{ order.get_status_display }}
+                </span>
+            </div>
+
+            <div class="order-content-section">
+                <h3>Purchased Products</h3>
+
+                <div class="order-products-list">
+                    {% for item in order.items.all %}
+                        <div class="order-product-row">
+                            <div class="order-product-information">
+                                <strong>{{ item.product_name }}</strong>
+                                <span>SKU: {{ item.product_sku }}</span>
+                                <span>Quantity: {{ item.quantity }}</span>
+                            </div>
+
+                            <strong class="order-product-price">
+                                {{ currency }} {{ item.line_total|floatformat:2 }}
+                            </strong>
+                        </div>
+                    {% empty %}
+                        <p class="order-muted-text">
+                            No product information is available.
+                        </p>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="order-content-section">
+                <h3>Delivery Address</h3>
+
+                <div class="order-address-box">
+                    <strong>{{ order.recipient_name }}</strong>
+                    <p>{{ order.phone_number }}</p>
+                    <p>{{ order.email }}</p>
+                    <p>{{ order.address_line_1 }}</p>
+
+                    {% if order.address_line_2 %}
+                        <p>{{ order.address_line_2 }}</p>
+                    {% endif %}
+
+                    <p>
+                        {{ order.city }}, {{ order.district }}
+                        {{ order.postal_code }}
+                    </p>
+
+                    <p>{{ order.country }}</p>
+                </div>
+            </div>
+
+            <div class="order-content-section">
+                <h3>Payment Summary</h3>
+
+                <div class="order-total-list">
+                    <div>
+                        <span>Subtotal</span>
+                        <strong>
+                            {{ currency }} {{ order.subtotal|floatformat:2 }}
+                        </strong>
+                    </div>
+
+                    <div>
+                        <span>Shipping</span>
+                        <strong>
+                            {{ currency }} {{ order.shipping_fee|floatformat:2 }}
+                        </strong>
+                    </div>
+
+                    <div>
+                        <span>Discount</span>
+                        <strong>
+                            {{ currency }} {{ order.discount_amount|floatformat:2 }}
+                        </strong>
+                    </div>
+
+                    <!-- TAX -->
+                    <div>
+                        <span>Tax</span>
+                        <strong>
+                            {{ currency }} {{ order.tax_amount|floatformat:2 }}
+                        </strong>
+                    </div>
+
+                    <div class="order-grand-total">
+                        <span>Order Total</span>
+                        <strong>
+                            {{ currency }} {{ order.total_amount|floatformat:2 }}
+                        </strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="order-content-section">
+                <h3>Payment Information</h3>
+
+                <div class="payment-information-box">
+                    <p>
+                        <span>Payment Method</span>
+                        <strong>{{ order.get_payment_method_display }}</strong>
+                    </p>
+
+                    <p>
+                        <span>Payment Information</span>
+                        <strong>
+                            {% if order.payment_method == "CARD_DEMO" %}
+                                Card Payment Selected.
+                            {% else %}
+                                Payment due on delivery.
+                            {% endif %}
+                        </strong>
+                    </p>
+                </div>
+            </div>
+
+            <div class="order-detail-actions">
+                <a
+                    href="{% url 'orders:download_receipt' order.order_number %}"
+                    class="order-primary-button"
+                >
+                    Download PDF Receipt
+                </a>
+
+                <a
+                    href="/orders/history/"
+                    class="order-secondary-button"
+                >
+                    Back to My Orders
+                </a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}

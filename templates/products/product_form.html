@@ -1,0 +1,312 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ page_title }} | LIVORA{% endblock %}
+
+{% block content %}
+
+<section class="management-page form-page">
+
+    <div class="management-heading">
+        <div>
+            <span class="eyebrow">LIVORA PRODUCT CATALOGUE</span>
+            <h1>{{ page_title }}</h1>
+            <p>Add or update product information, pricing and inventory.</p>
+        </div>
+
+        <a href="{% url 'products:product_list' %}"
+           class="secondary-button">
+            ← Back to Products
+        </a>
+    </div>
+
+    {% if messages %}
+        <div class="product-messages">
+            {% for message in messages %}
+                <div class="product-message {{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <form
+        method="POST"
+        enctype="multipart/form-data"
+        class="management-form product-management-form"
+    >
+
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+            <div class="form-errors">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+
+        <!-- SECTION 1: BASIC INFORMATION -->
+        <div class="product-form-section">
+
+            <div class="product-form-section-heading">
+                <span class="form-section-number">01</span>
+
+                <div>
+                    <h2>Basic Information</h2>
+                    <p>Enter the essential information about your product.</p>
+                </div>
+            </div>
+
+            <div class="product-form-grid">
+
+                {% for field in form %}
+
+                    {% if field.name == "name" or field.name == "sku" or field.name == "category" or field.name == "short_description" or field.name == "description" or field.name == "specifications" %}
+
+                        <div class="form-field {% if field.name == 'description' or field.name == 'specifications' %}full-width{% endif %}">
+
+                            <label for="{{ field.id_for_label }}">
+                                {{ field.label }}
+
+                                {% if field.field.required %}
+                                    <span class="required-star">*</span>
+                                {% endif %}
+                            </label>
+
+                            {{ field }}
+
+                            {% if field.help_text %}
+                                <small>{{ field.help_text }}</small>
+                            {% endif %}
+
+                            {% for error in field.errors %}
+                                <small class="field-error">{{ error }}</small>
+                            {% endfor %}
+
+                        </div>
+
+                    {% endif %}
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+        <!-- SECTION 2: PRICING -->
+        <div class="product-form-section">
+
+            <div class="product-form-section-heading">
+                <span class="form-section-number">02</span>
+
+                <div>
+                    <h2>Pricing & Discounts</h2>
+                    <p>Set your selling price and optional original price.</p>
+                </div>
+            </div>
+
+            <div class="product-form-grid">
+
+                {% for field in form %}
+
+                    {% if field.name == "price" or field.name == "compare_at_price" %}
+
+                        <div class="form-field">
+
+                            <label for="{{ field.id_for_label }}">
+                                {{ field.label }}
+
+                                {% if field.field.required %}
+                                    <span class="required-star">*</span>
+                                {% endif %}
+                            </label>
+
+                            {{ field }}
+
+                            {% if field.name == "compare_at_price" %}
+                                <small>
+                                    Optional. The original price must be higher than the selling price.
+                                </small>
+                            {% endif %}
+
+                            {% for error in field.errors %}
+                                <small class="field-error">{{ error }}</small>
+                            {% endfor %}
+
+                        </div>
+
+                    {% endif %}
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+        <!-- SECTION 3: IMAGES -->
+        <div class="product-form-section">
+
+            <div class="product-form-section-heading">
+                <span class="form-section-number">03</span>
+
+                <div>
+                    <h2>Product Images</h2>
+                    <p>Upload an attractive image to represent your product.</p>
+                </div>
+            </div>
+
+            {% for field in form %}
+
+                {% if field.name == "image" %}
+
+                    <div class="form-field image-upload-field">
+
+                        <label for="{{ field.id_for_label }}">
+                            Main Product Image
+                        </label>
+
+                        {% if product and product.image %}
+                            <div class="existing-product-image">
+                                <img src="{{ product.image.url }}"
+                                     alt="{{ product.name }}">
+
+                                <div>
+                                    <strong>Current main image</strong>
+                                    <small>
+                                        Upload a new image if you want to replace it.
+                                    </small>
+                                </div>
+                            </div>
+                        {% endif %}
+
+                        <div class="image-upload-box">
+                            <span class="image-upload-icon">＋</span>
+
+                            <strong>Choose a product image</strong>
+
+                            <small>
+                                Select an image from your computer.
+                            </small>
+
+                            {{ field }}
+                        </div>
+
+                        {% for error in field.errors %}
+                            <small class="field-error">{{ error }}</small>
+                        {% endfor %}
+
+                    </div>
+
+                {% endif %}
+
+            {% endfor %}
+
+        </div>
+
+        <!-- SECTION 4: STOCK -->
+        <div class="product-form-section">
+
+            <div class="product-form-section-heading">
+                <span class="form-section-number">04</span>
+
+                <div>
+                    <h2>Inventory Management</h2>
+                    <p>Control how many units are available for purchase.</p>
+                </div>
+            </div>
+
+            {% for field in form %}
+
+                {% if field.name == "stock_quantity" %}
+
+                    <div class="form-field inventory-field">
+
+                        <label for="{{ field.id_for_label }}">
+                            {{ field.label }}
+                        </label>
+
+                        {{ field }}
+
+                        {% for error in field.errors %}
+                            <small class="field-error">{{ error }}</small>
+                        {% endfor %}
+
+                    </div>
+
+                {% endif %}
+
+            {% endfor %}
+
+        </div>
+
+        <!-- SECTION 5: VISIBILITY -->
+        <div class="product-form-section">
+
+            <div class="product-form-section-heading">
+                <span class="form-section-number">05</span>
+
+                <div>
+                    <h2>Visibility & Promotion</h2>
+                    <p>Choose how the product appears in your online store.</p>
+                </div>
+            </div>
+
+            <div class="product-checkbox-grid">
+
+                {% for field in form %}
+
+                    {% if field.name == "is_active" or field.name == "is_featured" %}
+
+                        <label class="product-checkbox-card">
+
+                            {{ field }}
+
+                            <span class="checkbox-card-content">
+
+                                {% if field.name == "is_active" %}
+                                    <strong>Active Product</strong>
+                                    <small>
+                                        Make this product visible in the public shop.
+                                    </small>
+                                {% else %}
+                                    <strong>Featured Product</strong>
+                                    <small>
+                                        Mark this product as featured for promotional sections.
+                                    </small>
+                                {% endif %}
+
+                            </span>
+
+                        </label>
+
+                        {% for error in field.errors %}
+                            <small class="field-error">{{ error }}</small>
+                        {% endfor %}
+
+                    {% endif %}
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+        <!-- FORM ACTIONS -->
+        <div class="product-form-actions">
+
+            <a href="{% url 'products:product_list' %}"
+               class="secondary-button">
+                Cancel
+            </a>
+
+            <button type="submit" class="primary-button">
+                Save Product
+            </button>
+
+        </div>
+
+    </form>
+
+</section>
+
+{% endblock %}

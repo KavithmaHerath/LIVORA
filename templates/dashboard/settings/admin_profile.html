@@ -1,0 +1,28 @@
+{% extends "dashboard/base_admin.html" %}
+{% load static %}
+
+{% block title %}Admin Profile | LIVORA{% endblock %}
+{% block page_heading %}Administrator Profile{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/admin-insights.css' %}">
+
+<section class="insight-panel form-panel">
+    <form method="post">
+        {% csrf_token %}
+
+        {% for field in form %}
+            <div class="form-field">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% for error in field.errors %}
+                    <small class="field-error">{{ error }}</small>
+                {% endfor %}
+            </div>
+        {% endfor %}
+
+        <button class="insight-button" type="submit">Save Profile</button>
+        <a class="insight-button secondary" href="{% url 'dashboard:system_settings' %}">Back</a>
+    </form>
+</section>
+{% endblock %}

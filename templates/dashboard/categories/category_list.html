@@ -1,0 +1,206 @@
+
+{% extends "dashboard/base_admin.html" %}
+
+{% block title %}Category Management | LIVORA{% endblock %}
+{% block page_heading %}Category Management{% endblock %}
+{% block page_subheading %}Organise your products with main categories and subcategories.{% endblock %}
+
+{% block content %}
+
+<section class="management-stats">
+
+    <div class="management-stat stat-purple">
+        <span><i class="fa-solid fa-layer-group"></i></span>
+        <div><small>Total Categories</small><strong>{{ total_categories }}</strong></div>
+    </div>
+
+    <div class="management-stat stat-green">
+        <span><i class="fa-solid fa-circle-check"></i></span>
+        <div><small>Active Categories</small><strong>{{ active_categories }}</strong></div>
+    </div>
+
+    <div class="management-stat stat-orange">
+        <span><i class="fa-solid fa-eye-slash"></i></span>
+        <div><small>Inactive Categories</small><strong>{{ inactive_categories }}</strong></div>
+    </div>
+
+    <div class="management-stat stat-blue">
+        <span><i class="fa-solid fa-sitemap"></i></span>
+        <div><small>Main / Subcategories</small><strong>{{ main_categories }} / {{ subcategory_count }}</strong></div>
+    </div>
+
+</section>
+
+
+<section class="admin-panel management-panel">
+
+    <div class="management-toolbar">
+        <div>
+            <span class="panel-kicker">PRODUCT ORGANISATION</span>
+            <h2>All Categories</h2>
+            <p>Create and organise the categories shown in your store.</p>
+        </div>
+
+        <a href="{% url 'dashboard:admin_category_create' %}" class="admin-primary-btn">
+            <i class="fa-solid fa-plus"></i>
+            Add Category
+        </a>
+    </div>
+
+
+    <form method="get" class="management-filters">
+
+        <div class="filter-search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="search" name="q" value="{{ search_query }}" placeholder="Search category name or description...">
+        </div>
+
+        <select name="status" class="filter-select">
+            <option value="">All Statuses</option>
+            <option value="active" {% if status_filter == "active" %}selected{% endif %}>Active</option>
+            <option value="inactive" {% if status_filter == "inactive" %}selected{% endif %}>Inactive</option>
+        </select>
+
+        <select name="type" class="filter-select">
+            <option value="">All Types</option>
+            <option value="main" {% if type_filter == "main" %}selected{% endif %}>Main Categories</option>
+            <option value="sub" {% if type_filter == "sub" %}selected{% endif %}>Subcategories</option>
+        </select>
+
+        <button type="submit" class="filter-button">
+            <i class="fa-solid fa-filter"></i> Filter
+        </button>
+
+        <a href="{% url 'dashboard:admin_category_list' %}" class="clear-filter">Clear</a>
+
+    </form>
+
+
+    <div class="management-table-wrap">
+        <table class="management-table">
+            <thead>
+                <tr>
+                    <th>Category</th>
+                    <th>Type</th>
+                    <th>Parent Category</th>
+                    <th>Products</th>
+                    <th>Subcategories</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for category in categories %}
+                    <tr>
+                        <td>
+                            <div class="catalogue-product">
+                                <div class="catalogue-image category-image">
+                                    {% if category.image %}
+                                        <img src="{{ category.image.url }}" alt="{{ category.name }}">
+                                    {% else %}
+                                        <i class="fa-solid fa-layer-group"></i>
+                                    {% endif %}
+                                </div>
+                                <div>
+                                    <strong>{{ category.name }}</strong>
+                                    <small>{{ category.slug }}</small>
+                                </div>
+                            </div>
+                        </td>
+
+                        <td>
+                            {% if category.parent %}
+                                <span class="type-pill type-sub">Subcategory</span>
+                            {% else %}
+                                <span class="type-pill type-main">Main Category</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if category.parent %}
+                                {{ category.parent.name }}
+                            {% else %}
+                                <span class="muted-dash">—</span>
+                            {% endif %}
+                        </td>
+
+                        <td><strong>{{ category.product_count }}</strong></td>
+                        <td><strong>{{ category.subcategory_count }}</strong></td>
+
+                        <td>
+                            {% if category.is_active %}
+                                <span class="status-pill status-active">Active</span>
+                            {% else %}
+                                <span class="status-pill status-inactive">Inactive</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            <div class="table-actions">
+                                <a href="{% url 'dashboard:admin_category_edit' category.id %}"
+                                   class="action-icon action-edit"
+                                   title="Edit category">
+                                    <i class="fa-solid fa-pen"></i>
+                                </a>
+
+                                <form method="post"
+                                      action="{% url 'dashboard:admin_category_delete' category.id %}"
+                                      onsubmit="return confirm('Delete {{ category.name|escapejs }}? Categories containing products or subcategories cannot be deleted.');">
+                                    {% csrf_token %}
+                                    <button type="submit" class="action-icon action-delete" title="Delete category">
+                                        <i class="fa-solid fa-trash"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="7">
+                            <div class="management-empty">
+                                <i class="fa-solid fa-layer-group"></i>
+                                <strong>No categories found</strong>
+                                <span>Try changing your filters or create your first category.</span>
+                                <a href="{% url 'dashboard:admin_category_create' %}" class="admin-primary-btn">
+                                    <i class="fa-solid fa-plus"></i> Create Category
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+
+    {% if page_obj.paginator.num_pages > 1 %}
+        <div class="management-pagination">
+            <span>
+                Showing page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+                · {{ page_obj.paginator.count }} categories
+            </span>
+
+            <div class="pagination-controls">
+                {% if page_obj.has_previous %}
+                    <a href="?q={{ search_query|urlencode }}&status={{ status_filter|urlencode }}&type={{ type_filter|urlencode }}&page={{ page_obj.previous_page_number }}">
+                        <i class="fa-solid fa-arrow-left"></i> Previous
+                    </a>
+                {% else %}
+                    <span class="pagination-disabled"><i class="fa-solid fa-arrow-left"></i> Previous</span>
+                {% endif %}
+
+                {% if page_obj.has_next %}
+                    <a href="?q={{ search_query|urlencode }}&status={{ status_filter|urlencode }}&type={{ type_filter|urlencode }}&page={{ page_obj.next_page_number }}">
+                        Next <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                {% else %}
+                    <span class="pagination-disabled">Next <i class="fa-solid fa-arrow-right"></i></span>
+                {% endif %}
+            </div>
+        </div>
+    {% endif %}
+
+</section>
+
+{% endblock %}

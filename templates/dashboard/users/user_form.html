@@ -1,0 +1,120 @@
+{% extends "dashboard/base_admin.html" %}
+{% load static %}
+
+{% block title %}{{ page_title }} | LIVORA{% endblock %}
+
+{% block content %}
+<div class="user-management">
+
+    <div class="management-heading">
+        <div>
+            <span class="eyebrow">ACCOUNT MANAGEMENT</span>
+            <h1>{{ page_title }}</h1>
+            <p>Enter the account information below.</p>
+        </div>
+
+        <a href="{% url cancel_url %}" class="secondary-action">
+            <i class="fa-solid fa-arrow-left"></i>
+            Back
+        </a>
+    </div>
+
+    <section class="user-form-panel">
+
+        <form method="post">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="form-error">{{ form.non_field_errors }}</div>
+            {% endif %}
+
+            <div class="form-section-title">
+                <i class="fa-solid fa-user"></i>
+                <div>
+                    <h2>Personal information</h2>
+                    <p>Basic details for this {{ role_label|default:"account" }}.</p>
+                </div>
+            </div>
+
+            <div class="form-grid">
+
+                {% for field in form %}
+                    {% if field.name != "password" and field.name != "confirm_password" and field.name != "is_active" %}
+                        <div class="form-field">
+                            <label for="{{ field.id_for_label }}">
+                                {{ field.label }}
+                            </label>
+                            {{ field }}
+                            {% if field.help_text %}
+                                <small>{{ field.help_text }}</small>
+                            {% endif %}
+                            {% for error in field.errors %}
+                                <span class="field-error">{{ error }}</span>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                {% endfor %}
+
+            </div>
+
+            <div class="form-section-title password-section">
+                <i class="fa-solid fa-lock"></i>
+                <div>
+                    <h2>Account password</h2>
+                    <p>
+                        {% if account %}
+                            Leave both password fields blank to keep the current password.
+                        {% else %}
+                            Set a password for the new account.
+                        {% endif %}
+                    </p>
+                </div>
+            </div>
+
+            <div class="form-grid">
+                <div class="form-field">
+                    <label for="{{ form.password.id_for_label }}">Password</label>
+                    {{ form.password }}
+                    {% for error in form.password.errors %}
+                        <span class="field-error">{{ error }}</span>
+                    {% endfor %}
+                </div>
+
+                <div class="form-field">
+                    <label for="{{ form.confirm_password.id_for_label }}">
+                        Confirm password
+                    </label>
+                    {{ form.confirm_password }}
+                    {% for error in form.confirm_password.errors %}
+                        <span class="field-error">{{ error }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="active-account-control">
+                <div>
+                    <strong>Account status</strong>
+                    <p>Inactive accounts cannot sign in.</p>
+                </div>
+
+                <label class="switch-control">
+                    {{ form.is_active }}
+                    <span></span>
+                </label>
+            </div>
+
+            <div class="form-actions">
+                <a href="{% url cancel_url %}" class="secondary-action">
+                    Cancel
+                </a>
+                <button type="submit" class="primary-action">
+                    <i class="fa-solid fa-check"></i>
+                    Save account
+                </button>
+            </div>
+
+        </form>
+
+    </section>
+</div>
+{% endblock %}

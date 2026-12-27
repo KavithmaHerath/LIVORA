@@ -1,0 +1,469 @@
+
+{% extends "dashboard/base_admin.html" %}
+{% load static %}
+
+{% block title %}Dashboard Overview | LIVORA{% endblock %}
+{% block page_heading %}Dashboard Overview{% endblock %}
+{% block page_subheading %}Welcome back. Here is what is happening in your store.{% endblock %}
+
+{% block content %}
+
+<!-- =========================================
+     SUMMARY CARDS
+========================================== -->
+<section class="overview-stats">
+
+    <article class="overview-card card-revenue">
+        <div class="overview-card-top">
+            <span>Total Revenue</span>
+            <span class="overview-icon"><i class="fa-solid fa-wallet"></i></span>
+        </div>
+        <strong class="overview-value">Rs. {{ total_revenue|floatformat:2 }}</strong>
+        <small>Order value excluding cancelled orders</small>
+        <span class="card-decoration"></span>
+    </article>
+
+    <article class="overview-card card-orders">
+        <div class="overview-card-top">
+            <span>Total Orders</span>
+            <span class="overview-icon"><i class="fa-solid fa-bag-shopping"></i></span>
+        </div>
+        <strong class="overview-value">{{ total_orders }}</strong>
+        <small>All orders recorded in LIVORA</small>
+        <span class="card-decoration"></span>
+    </article>
+
+    <article class="overview-card card-customers">
+        <div class="overview-card-top">
+            <span>Total Customers</span>
+            <span class="overview-icon"><i class="fa-solid fa-users"></i></span>
+        </div>
+        <strong class="overview-value">{{ total_customers }}</strong>
+        <small>Registered customer accounts</small>
+        <span class="card-decoration"></span>
+    </article>
+
+    <article class="overview-card card-products">
+        <div class="overview-card-top">
+            <span>Total Products</span>
+            <span class="overview-icon"><i class="fa-solid fa-couch"></i></span>
+        </div>
+        <strong class="overview-value">{{ total_products }}</strong>
+        <small>Products in your catalogue</small>
+        <span class="card-decoration"></span>
+    </article>
+
+</section>
+
+
+<!-- =========================================
+     ORDER STATUS CARDS
+========================================== -->
+<section class="status-grid">
+
+    <article class="status-card">
+        <span class="status-symbol pending-symbol">
+            <i class="fa-regular fa-clock"></i>
+        </span>
+        <div>
+            <small>Pending Orders</small>
+            <strong>{{ pending_orders }}</strong>
+        </div>
+    </article>
+
+    <article class="status-card">
+        <span class="status-symbol completed-symbol">
+            <i class="fa-solid fa-circle-check"></i>
+        </span>
+        <div>
+            <small>Completed Orders</small>
+            <strong>{{ completed_orders }}</strong>
+        </div>
+    </article>
+
+    <article class="status-card">
+        <span class="status-symbol cancelled-symbol">
+            <i class="fa-solid fa-ban"></i>
+        </span>
+        <div>
+            <small>Cancelled Orders</small>
+            <strong>{{ cancelled_orders }}</strong>
+        </div>
+    </article>
+
+    <article class="status-card">
+        <span class="status-symbol stock-symbol">
+            <i class="fa-solid fa-boxes-stacked"></i>
+        </span>
+        <div>
+            <small>Low-stock Products</small>
+            <strong>{{ low_stock_count }}</strong>
+        </div>
+    </article>
+
+</section>
+
+
+<!-- =========================================
+     REVENUE CHART + MONTHLY SUMMARY
+========================================== -->
+<section class="overview-main-grid">
+
+    <article class="admin-panel revenue-panel">
+        <div class="panel-heading">
+            <div>
+                <span class="panel-kicker">PERFORMANCE</span>
+                <h2>Revenue Analytics</h2>
+                <p>Daily order value for the last seven days</p>
+            </div>
+
+            <span class="chart-period">
+                <i class="fa-regular fa-calendar"></i>
+                Last 7 days
+            </span>
+        </div>
+
+        <div class="chart-container">
+            <canvas id="revenueChart"></canvas>
+        </div>
+    </article>
+
+    <article class="admin-panel monthly-panel">
+        <div class="panel-heading">
+            <div>
+                <span class="panel-kicker">THIS MONTH</span>
+                <h2>Monthly Revenue</h2>
+                <p>Current month's order value</p>
+            </div>
+            <span class="monthly-icon"><i class="fa-solid fa-chart-column"></i></span>
+        </div>
+
+        <div class="monthly-total">
+            Rs. {{ monthly_revenue|floatformat:2 }}
+        </div>
+
+        <div class="monthly-note">
+            <i class="fa-solid fa-circle-info"></i>
+            Excludes cancelled orders. This is recorded order value, not verified bank receipts.
+        </div>
+
+        <div class="monthly-decoration">
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+        </div>
+    </article>
+
+</section>
+
+
+<!-- =========================================
+     RECENT ORDERS
+========================================== -->
+<section class="admin-panel table-panel">
+
+    <div class="panel-heading">
+        <div>
+            <span class="panel-kicker">LATEST ACTIVITY</span>
+            <h2>Recent Orders</h2>
+            <p>The latest orders placed by your customers</p>
+        </div>
+        <span class="panel-count">{{ recent_orders|length }} recent</span>
+    </div>
+
+    <div class="responsive-table">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Order Reference</th>
+                    <th>Customer</th>
+                    <th>Order Date</th>
+                    <th>Payment Method</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for order in recent_orders %}
+                    <tr>
+                        <td>
+                            <strong class="order-reference">{{ order.order_number }}</strong>
+                        </td>
+
+                        <td>
+                            <div class="table-person">
+                                <span class="table-avatar">
+                                    {{ order.recipient_name|default:order.customer.first_name|slice:":1"|upper }}
+                                </span>
+                                <span>
+                                    <strong>{{ order.recipient_name }}</strong>
+                                    <small>{{ order.email }}</small>
+                                </span>
+                            </div>
+                        </td>
+
+                        <td>{{ order.created_at|date:"d M Y" }}</td>
+
+                        <td>
+                            {% if order.payment_method == "COD" %}
+                                Cash on Delivery
+                            {% else %}
+                                Card Payment
+                            {% endif %}
+                        </td>
+
+                        <td><strong>Rs. {{ order.total_amount|floatformat:2 }}</strong></td>
+
+                        <td>
+                            <span class="order-status status-{{ order.status|lower }}">
+                                {{ order.get_status_display }}
+                            </span>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="6" class="empty-table">
+                            <i class="fa-regular fa-folder-open"></i>
+                            <strong>No orders yet</strong>
+                            <span>New customer orders will appear here.</span>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</section>
+
+
+<!-- =========================================
+     BEST SELLERS + LOW STOCK + CUSTOMERS
+========================================== -->
+<section class="overview-bottom-grid">
+
+    <article class="admin-panel compact-panel">
+        <div class="panel-heading">
+            <div>
+                <span class="panel-kicker">PRODUCT PERFORMANCE</span>
+                <h2>Best-selling Products</h2>
+                <p>Based on units in non-cancelled orders</p>
+            </div>
+            <span class="heading-icon purple-heading-icon">
+                <i class="fa-solid fa-trophy"></i>
+            </span>
+        </div>
+
+        <div class="simple-list">
+            {% for item in best_selling_products %}
+                <div class="simple-list-item">
+                    <span class="rank-number">{{ forloop.counter|stringformat:"02d" }}</span>
+                    <span class="simple-list-copy">
+                        <strong>{{ item.product_name }}</strong>
+                        <small>{{ item.units_sold }} units sold</small>
+                    </span>
+                    <strong class="list-amount">Rs. {{ item.revenue|floatformat:2 }}</strong>
+                </div>
+            {% empty %}
+                <div class="empty-state">
+                    <i class="fa-solid fa-chart-simple"></i>
+                    <p>Sales data will appear here when orders are placed.</p>
+                </div>
+            {% endfor %}
+        </div>
+    </article>
+
+
+    <article class="admin-panel compact-panel">
+        <div class="panel-heading">
+            <div>
+                <span class="panel-kicker">INVENTORY ALERT</span>
+                <h2>Low-stock Products</h2>
+                <p>Active products with five or fewer units</p>
+            </div>
+            <span class="heading-icon orange-heading-icon">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </span>
+        </div>
+
+        <div class="simple-list">
+            {% for product in low_stock_products %}
+                <div class="simple-list-item">
+                    <span class="product-mini-image">
+                        {% if product.image %}
+                            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                        {% else %}
+                            <i class="fa-solid fa-box"></i>
+                        {% endif %}
+                    </span>
+                    <span class="simple-list-copy">
+                        <strong>{{ product.name }}</strong>
+                        <small>{{ product.sku }}</small>
+                    </span>
+                    <span class="stock-warning">{{ product.stock_quantity }} left</span>
+                </div>
+            {% empty %}
+                <div class="empty-state">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <p>No low-stock products at the moment.</p>
+                </div>
+            {% endfor %}
+        </div>
+    </article>
+
+
+    <article class="admin-panel compact-panel">
+        <div class="panel-heading">
+            <div>
+                <span class="panel-kicker">NEW ACCOUNTS</span>
+                <h2>Latest Customers</h2>
+                <p>Recently registered customers</p>
+            </div>
+            <span class="heading-icon green-heading-icon">
+                <i class="fa-solid fa-user-plus"></i>
+            </span>
+        </div>
+
+        <div class="simple-list">
+            {% for customer in latest_customers %}
+                <div class="simple-list-item">
+                    <span class="customer-avatar">
+                        {{ customer.first_name|default:"C"|slice:":1"|upper }}
+                    </span>
+                    <span class="simple-list-copy">
+                        <strong>{{ customer.first_name }} {{ customer.last_name }}</strong>
+                        <small>{{ customer.email }}</small>
+                    </span>
+                    <span class="customer-date">{{ customer.date_joined|date:"d M" }}</span>
+                </div>
+            {% empty %}
+                <div class="empty-state">
+                    <i class="fa-solid fa-user-group"></i>
+                    <p>New customer registrations will appear here.</p>
+                </div>
+            {% endfor %}
+        </div>
+    </article>
+
+</section>
+
+{{ chart_labels|json_script:"revenue-labels" }}
+{{ chart_values|json_script:"revenue-values" }}
+
+{% endblock %}
+
+
+{% block extra_scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const canvas = document.getElementById("revenueChart");
+
+    if (!canvas || typeof Chart === "undefined") {
+        return;
+    }
+
+    // Chart data comes from the Django database-backed view.
+    const labels = JSON.parse(
+        document.getElementById("revenue-labels").textContent
+    );
+
+    const values = JSON.parse(
+        document.getElementById("revenue-values").textContent
+    );
+
+    const context = canvas.getContext("2d");
+
+    // Soft gradient below the revenue line.
+    const gradient = context.createLinearGradient(0, 0, 0, 300);
+    gradient.addColorStop(0, "rgba(112, 83, 205, 0.25)");
+    gradient.addColorStop(1, "rgba(112, 83, 205, 0.01)");
+
+    new Chart(context, {
+        type: "line",
+
+        data: {
+            labels: labels,
+            datasets: [{
+                label: "Revenue",
+                data: values,
+                borderColor: "#7655CF",
+                backgroundColor: gradient,
+                fill: true,
+                tension: 0.42,
+                borderWidth: 3,
+                pointRadius: 4,
+                pointHoverRadius: 7,
+                pointBackgroundColor: "#FFFFFF",
+                pointBorderColor: "#7655CF",
+                pointBorderWidth: 2
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            animation: {
+                duration: 1200,
+                easing: "easeOutQuart"
+            },
+
+            plugins: {
+                legend: {
+                    display: false
+                },
+
+                tooltip: {
+                    backgroundColor: "#25233A",
+                    padding: 12,
+                    displayColors: false,
+                    callbacks: {
+                        label: function (context) {
+                            return "Rs. " +
+                                Number(context.parsed.y).toLocaleString(
+                                    "en-LK",
+                                    { minimumFractionDigits: 2 }
+                                );
+                        }
+                    }
+                }
+            },
+
+            scales: {
+                x: {
+                    grid: {
+                        display: false
+                    },
+                    border: {
+                        display: false
+                    },
+                    ticks: {
+                        color: "#9291A3"
+                    }
+                },
+
+                y: {
+                    beginAtZero: true,
+                    border: {
+                        display: false
+                    },
+                    grid: {
+                        color: "#F0EFF5",
+                        drawTicks: false
+                    },
+                    ticks: {
+                        color: "#9291A3",
+                        padding: 12,
+                        callback: function (value) {
+                            return "Rs. " + Number(value).toLocaleString("en-LK");
+                        }
+                    }
+                }
+            }
+        }
+    });
+});
+</script>
+{% endblock %}

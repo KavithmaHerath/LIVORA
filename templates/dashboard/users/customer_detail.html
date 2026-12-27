@@ -1,0 +1,120 @@
+{% extends "dashboard/base_admin.html" %}
+
+{% block title %}Customer Details | LIVORA{% endblock %}
+
+{% block content %}
+<div class="user-management">
+
+    <div class="management-heading">
+        <div>
+            <span class="eyebrow">CUSTOMER MANAGEMENT</span>
+            <h1>Customer profile</h1>
+            <p>Review customer information and previous orders.</p>
+        </div>
+
+        <a
+            href="{% url 'dashboard:admin_customer_edit' customer.pk %}"
+            class="primary-action"
+        >
+            <i class="fa-solid fa-pen"></i>
+            Edit customer
+        </a>
+    </div>
+
+    <section class="customer-profile-panel">
+        <div class="customer-profile-avatar">
+            {{ customer.first_name|first|upper }}
+        </div>
+
+        <div class="customer-profile-info">
+            <h2>{{ customer.first_name }} {{ customer.last_name }}</h2>
+            <p>{{ customer.email }}</p>
+            <span>
+                {% if customer.is_active %} Active account{% else %}Inactive account{% endif %}
+            </span>
+        </div>
+    </section>
+
+    <div class="user-stat-grid">
+        <div class="user-stat-card stat-purple">
+            <div class="stat-icon"><i class="fa-solid fa-bag-shopping"></i></div>
+            <div>
+                <span>Total orders</span>
+                <strong>{{ order_count }}</strong>
+            </div>
+        </div>
+
+        <div class="user-stat-card stat-green">
+            <div class="stat-icon"><i class="fa-solid fa-calendar"></i></div>
+            <div>
+                <span>Joined</span>
+                <strong>{{ customer.date_joined|date:"d M Y" }}</strong>
+            </div>
+        </div>
+    </div>
+
+    <section class="user-table-panel">
+        <div class="customer-orders-heading">
+            <h2>Order history</h2>
+            <span>{{ order_count }} orders</span>
+        </div>
+
+        <div class="user-table-wrap">
+            <table class="user-table">
+                <thead>
+                    <tr>
+                        <th>Order reference</th>
+                        <th>Date</th>
+                        <th>Payment method</th>
+                        <th>Payment status</th>
+                        <th>Order status</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for order in orders %}
+                    <tr>
+                        <td>
+                            <a
+                                class="order-reference"
+                                href="{% url 'dashboard:admin_order_detail' order.pk %}"
+                            >
+                                {{ order.order_number }}
+                            </a>
+                        </td>
+                        <td>{{ order.created_at|date:"d M Y" }}</td>
+                        <td>{{ order.get_payment_method_display }}</td>
+                        <td>{{ order.get_payment_status_display }}</td>
+                        <td>{{ order.get_status_display }}</td>
+                        <td>Rs. {{ order.total_amount|floatformat:2 }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="empty-table">
+                            <i class="fa-solid fa-bag-shopping"></i>
+                            <strong>No orders yet</strong>
+                            <span>This customer has not placed an order.</span>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% if page_obj.has_other_pages %}
+        <div class="user-pagination">
+            <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+            <div>
+                {% if page_obj.has_previous %}
+                    <a href="?page={{ page_obj.previous_page_number }}">Previous</a>
+                {% endif %}
+                {% if page_obj.has_next %}
+                    <a href="?page={{ page_obj.next_page_number }}">Next</a>
+                {% endif %}
+            </div>
+        </div>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

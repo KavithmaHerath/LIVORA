@@ -1,0 +1,318 @@
+
+{% extends "dashboard/base_admin.html" %}
+
+{% block title %}Import Products | LIVORA{% endblock %}
+{% block page_heading %}Import Products{% endblock %}
+{% block page_subheading %}Add multiple products to your catalogue using a CSV spreadsheet.{% endblock %}
+
+{% block content %}
+
+<style>
+    .livora-import-page {
+        max-width: 950px;
+        margin: 0 auto;
+    }
+
+    .livora-import-panel {
+        padding: 26px;
+        margin-bottom: 20px;
+        border: 1px solid #e9e2da;
+        border-radius: 12px;
+        background: #fff;
+    }
+
+    .livora-import-panel h2 {
+        margin: 0 0 10px;
+        color: #302820;
+        font-size: 19px;
+    }
+
+    .livora-import-panel p,
+    .livora-import-panel li {
+        color: #82776d;
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
+    .livora-import-panel ul {
+        padding-left: 20px;
+    }
+
+    .livora-import-field {
+        display: grid;
+        gap: 9px;
+        margin-bottom: 20px;
+    }
+
+    .livora-import-field label {
+        color: #302820;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    .livora-import-field input {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 13px;
+        border: 1px solid #e9e2da;
+        border-radius: 7px;
+        background: #faf9f7;
+        color: #302820;
+        font-size: 13px;
+    }
+
+    .livora-import-field small {
+        color: #82776d;
+        font-size: 11px;
+    }
+
+    .livora-import-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 22px;
+    }
+
+    .livora-import-submit {
+        padding: 12px 20px;
+        border: 0;
+        border-radius: 7px;
+        background: #76533f;
+        color: white;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+    .livora-import-submit:hover {
+        background: #5d4031;
+    }
+
+    .livora-import-cancel {
+        display: inline-flex;
+        align-items: center;
+        padding: 12px 18px;
+        border: 1px solid #e9e2da;
+        border-radius: 7px;
+        color: #76533f;
+        font-size: 13px;
+        text-decoration: none;
+    }
+
+    .livora-import-table-wrap {
+        overflow-x: auto;
+    }
+
+    .livora-import-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12px;
+    }
+
+    .livora-import-table th,
+    .livora-import-table td {
+        padding: 11px;
+        border: 1px solid #e9e2da;
+        text-align: left;
+        white-space: nowrap;
+    }
+
+    .livora-import-table th {
+        background: #f1ece5;
+        color: #5d4031;
+    }
+
+    .livora-import-table td {
+        color: #302820;
+    }
+
+    .livora-import-note {
+        padding: 13px 15px;
+        border-radius: 8px;
+        background: #f1ece5;
+        color: #5d4031;
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    @media (max-width: 600px) {
+        .livora-import-panel {
+            padding: 18px;
+        }
+
+        .livora-import-actions {
+            flex-direction: column;
+        }
+
+        .livora-import-submit,
+        .livora-import-cancel {
+            justify-content: center;
+            text-align: center;
+        }
+    }
+</style>
+
+
+<div class="livora-import-page">
+
+    <section class="livora-import-panel">
+
+        <h2>Upload your product spreadsheet</h2>
+
+        <p>
+            Prepare your products in a CSV file and upload it here.
+            You can import multiple products in one operation.
+        </p>
+
+        <div class="livora-import-note">
+            <strong>Price format:</strong>
+            You can enter a price as <strong>195,000</strong> or
+            <strong>195000</strong>. Both formats are accepted.
+        </div>
+
+    </section>
+
+
+    <section class="livora-import-panel">
+
+        <h2>CSV file format</h2>
+
+        <p>
+            Your CSV file must contain these required column headings:
+        </p>
+
+        <ul>
+            <li><strong>name</strong> – Product name</li>
+            <li><strong>sku</strong> – Unique product code</li>
+            <li><strong>category</strong> – Existing active category name</li>
+            <li><strong>description</strong> – Product description</li>
+            <li><strong>price</strong> – Selling price</li>
+        </ul>
+
+        <p>These additional columns are optional:</p>
+
+        <ul>
+            <li><strong>short_description</strong></li>
+            <li><strong>specifications</strong></li>
+            <li><strong>compare_at_price</strong></li>
+            <li><strong>stock_quantity</strong></li>
+            <li><strong>is_active</strong> – yes or no</li>
+            <li><strong>is_featured</strong> – yes or no</li>
+            <li><strong>image_filename</strong> – Uploaded image filename</li>
+        </ul>
+
+    </section>
+
+
+    <section class="livora-import-panel">
+
+        <h2>Example CSV data</h2>
+
+        <div class="livora-import-table-wrap">
+            <table class="livora-import-table">
+                <thead>
+                    <tr>
+                        <th>name</th>
+                        <th>sku</th>
+                        <th>category</th>
+                        <th>description</th>
+                        <th>price</th>
+                        <th>stock_quantity</th>
+                        <th>is_active</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Wooden Table</td>
+                        <td>LIV-TBL-001</td>
+                        <td>Furniture</td>
+                        <td>Modern wooden table</td>
+                        <td>195,000</td>
+                        <td>10</td>
+                        <td>yes</td>
+                    </tr>
+                    <tr>
+                        <td>Ceramic Vase</td>
+                        <td>LIV-VAS-002</td>
+                        <td>Decor</td>
+                        <td>Decorative ceramic vase</td>
+                        <td>12,500</td>
+                        <td>20</td>
+                        <td>yes</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p>
+            The category names in your CSV must match categories already
+            created in your LIVORA dashboard.
+        </p>
+
+    </section>
+
+
+    <section class="livora-import-panel">
+
+        <h2>Choose files</h2>
+
+        <form method="post"
+              enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            <div class="livora-import-field">
+                <label for="csv_file">Product CSV file *</label>
+                <input
+                    type="file"
+                    id="csv_file"
+                    name="csv_file"
+                    accept=".csv,text/csv"
+                    required
+                >
+                <small>CSV UTF-8 format. Maximum file size: 2 MB.</small>
+            </div>
+
+            <div class="livora-import-field">
+                <label for="product_images">Product images (optional)</label>
+                <input
+                    type="file"
+                    id="product_images"
+                    name="product_images"
+                    accept="image/*"
+                    multiple
+                >
+                <small>
+                    Select the images referenced by the image_filename
+                    column in your CSV.
+                </small>
+            </div>
+
+            <div class="livora-import-note">
+                Products are checked before they are imported.
+                If a row contains an error, the batch will not be imported.
+                Existing SKUs will not be overwritten.
+            </div>
+
+            <div class="livora-import-actions">
+
+                <button type="submit" class="livora-import-submit">
+                    <i class="fa-solid fa-file-import"></i>
+                    Import Products
+                </button>
+
+                <a href="{% url 'dashboard:admin_product_list' %}"
+                   class="livora-import-cancel">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </section>
+
+</div>
+
+{% endblock %}

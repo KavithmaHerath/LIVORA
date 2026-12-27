@@ -1,0 +1,133 @@
+{% extends "dashboard/base_admin.html" %}
+{% load static %}
+
+{% block title %}Website Information | LIVORA{% endblock %}
+
+{% block content %}
+<div class="website-admin">
+
+    <div class="website-heading">
+        <div>
+            <span class="eyebrow">WEBSITE CONFIGURATION</span>
+            <h1>Website Information</h1>
+            <p>Manage your store profile, About Us, contact details and footer.</p>
+        </div>
+    </div>
+
+    <div class="website-form-card">
+
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="website-form-errors">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <div class="content-form-section">
+                <h2>Store Information</h2>
+                <p>Your main store identity and business information.</p>
+
+                <div class="website-form-grid">
+                    {% for field in form %}
+                        {% if field.name in "store_name store_tagline store_logo store_email store_phone store_address business_registration" %}
+                            <div class="website-field
+                                {% if field.name == 'store_address' %}full-width{% endif %}">
+
+                                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                                {{ field }}
+
+                                {% for error in field.errors %}
+                                    <small class="field-error">{{ error }}</small>
+                                {% endfor %}
+
+                            </div>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="content-form-section">
+                <h2>About Us Content</h2>
+                <p>Tell customers about the LIVORA brand.</p>
+
+                <div class="website-form-grid">
+                    {% for field in form %}
+                        {% if field.name in "about_heading about_introduction company_story mission vision why_choose_us brand_values team_information about_image" %}
+                            <div class="website-field
+                                {% if field.name != 'about_heading' and field.name != 'about_image' %}full-width{% endif %}">
+
+                                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                                {{ field }}
+
+                                {% for error in field.errors %}
+                                    <small class="field-error">{{ error }}</small>
+                                {% endfor %}
+
+                            </div>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="content-form-section">
+                <h2>Contact Details</h2>
+                <p>These details can be displayed on the Contact Us page.</p>
+
+                <div class="website-form-grid">
+                    {% for field in form %}
+                        {% if field.name in "contact_heading contact_description contact_email contact_phone contact_address business_hours map_embed_url" %}
+                            <div class="website-field
+                                {% if field.name in 'contact_description contact_address business_hours' %}full-width{% endif %}">
+
+                                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                                {{ field }}
+
+                                {% for error in field.errors %}
+                                    <small class="field-error">{{ error }}</small>
+                                {% endfor %}
+
+                            </div>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="content-form-section">
+                <h2>Footer Content</h2>
+                <p>Manage the information shown at the bottom of your public pages.</p>
+
+                <div class="website-form-grid">
+                    {% for field in form %}
+                        {% if field.name in "footer_description footer_copyright footer_email footer_phone facebook_url instagram_url pinterest_url youtube_url" %}
+                            <div class="website-field
+                                {% if field.name == 'footer_description' %}full-width{% endif %}">
+
+                                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                                {{ field }}
+
+                                {% for error in field.errors %}
+                                    <small class="field-error">{{ error }}</small>
+                                {% endfor %}
+
+                            </div>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="website-form-actions">
+                <button type="submit" class="website-primary-button">
+                    Save Website Information
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/admin-website.css' %}">
+{% endblock %}

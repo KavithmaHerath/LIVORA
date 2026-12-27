@@ -1,0 +1,553 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Login | LIVORA{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/auth.css' %}">
+
+<section class="auth-page livora-auth-page">
+
+    <!-- ==========================================
+         LEFT VISUAL SECTION
+    =========================================== -->
+
+    <div class="auth-visual">
+
+        <img
+            src="https://sowpeace.in/cdn/shop/articles/elegant-home-decor-ideas-for-a-refined-look-7660352.webp?v=1793264770&width=360"
+            alt="Beautiful LIVORA inspired living space"
+        >
+
+        <div class="auth-visual-overlay"></div>
+
+        <div class="auth-visual-content">
+
+            <span class="visual-eyebrow">
+                THE LIVORA EXPERIENCE
+            </span>
+
+            <h1>
+                Make room for<br>
+                <em>beautiful living.</em>
+            </h1>
+
+            <p>
+                Thoughtfully chosen pieces for the spaces
+                and moments that matter.
+            </p>
+
+            <span class="visual-signature">LIVORA</span>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==========================================
+         RIGHT AUTHENTICATION SECTION
+    =========================================== -->
+
+    <div class="auth-content">
+
+        <div class="auth-card">
+
+            <div class="auth-brand">
+                <span>LIVORA</span>
+                <small>LIVE BEAUTIFULLY</small>
+            </div>
+
+
+            <div class="auth-heading">
+
+                <span class="eyebrow">YOUR ACCOUNT</span>
+
+                <h2>Welcome back.</h2>
+
+                <p>
+                    Sign in to continue your LIVORA experience.
+                </p>
+
+            </div>
+
+
+            <!-- DJANGO MESSAGES -->
+
+            {% if messages %}
+
+                <div class="auth-messages">
+
+                    {% for message in messages %}
+
+                        <div class="auth-message {{ message.tags }}">
+                            {{ message }}
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% endif %}
+
+
+            <!-- ==================================
+                 LOGIN FORM
+            =================================== -->
+
+            <form method="POST" class="auth-form">
+
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+
+                    <div class="form-error">
+                        {{ form.non_field_errors }}
+                    </div>
+
+                {% endif %}
+
+
+                <!-- EMAIL -->
+
+                <div class="field">
+
+                    <label for="{{ form.email.id_for_label }}">
+                        Email address
+                    </label>
+
+                    {{ form.email }}
+
+                    {% for error in form.email.errors %}
+
+                        <small class="field-error">
+                            {{ error }}
+                        </small>
+
+                    {% endfor %}
+
+                </div>
+
+
+                <!-- PASSWORD -->
+
+                <div class="field">
+
+                    <div class="field-label-row">
+
+                        <label for="{{ form.password.id_for_label }}">
+                            Password
+                        </label>
+
+                        <a
+                            href="{% url 'password_reset' %}"
+                            class="forgot-link"
+                        >
+                            Forgot password?
+                        </a>
+
+                    </div>
+
+                    {{ form.password }}
+
+                    {% for error in form.password.errors %}
+
+                        <small class="field-error">
+                            {{ error }}
+                        </small>
+
+                    {% endfor %}
+
+                </div>
+
+
+                <button type="submit" class="primary-button">
+
+                    Sign in
+
+                    <span aria-hidden="true">→</span>
+
+                </button>
+
+            </form>
+
+
+            <!-- DIVIDER -->
+
+            <div class="auth-divider">
+                <span>NEW TO LIVORA?</span>
+            </div>
+
+
+            <!-- REGISTER LINK -->
+
+            <div class="auth-bottom">
+
+                Don't have a Account?
+
+                <a href="{% url 'register' %}">
+                    Create An Account
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <p class="auth-footer-note">
+            Thoughtfully chosen. Beautifully lived.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =================================================
+     PASSWORD RESET MODAL
+================================================== -->
+
+{% if reset_step %}
+
+<div class="reset-modal-backdrop">
+
+    <section
+        class="reset-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="reset-title"
+    >
+
+        <a
+            href="{% url 'login' %}"
+            class="modal-close"
+            aria-label="Close"
+        >
+            &times;
+        </a>
+
+
+        <!-- ======================================
+             STEP 1: EMAIL
+        ======================================= -->
+
+        {% if reset_step == "email" %}
+
+            <div class="reset-icon">✉</div>
+
+            <span class="eyebrow">
+                ACCOUNT RECOVERY
+            </span>
+
+            <h2 id="reset-title">
+                Forgot your password?
+            </h2>
+
+            <p class="reset-description">
+                Enter the email address associated with your
+                LIVORA account. We'll send you a six-digit
+                verification code.
+            </p>
+
+
+            <form
+                method="POST"
+                action="{% url 'password_reset' %}"
+                class="auth-form reset-form"
+            >
+
+                {% csrf_token %}
+
+
+                {% if reset_form.non_field_errors %}
+
+                    <div class="form-error">
+                        {{ reset_form.non_field_errors }}
+                    </div>
+
+                {% endif %}
+
+
+                <div class="field">
+
+                    <label for="{{ reset_form.email.id_for_label }}">
+                        Email address
+                    </label>
+
+                    {{ reset_form.email }}
+
+                    {% for error in reset_form.email.errors %}
+
+                        <small class="field-error">
+                            {{ error }}
+                        </small>
+
+                    {% endfor %}
+
+                </div>
+
+
+                <button type="submit" class="primary-button">
+
+                    Send verification code
+
+                    <span aria-hidden="true">→</span>
+
+                </button>
+
+            </form>
+
+
+        <!-- ======================================
+             STEP 2: VERIFY OTP
+        ======================================= -->
+
+        {% elif reset_step == "verify" %}
+
+            <div class="reset-icon">✧</div>
+
+            <span class="eyebrow">
+                EMAIL VERIFICATION
+            </span>
+
+            <h2 id="reset-title">
+                Check your inbox.
+            </h2>
+
+            <p class="reset-description">
+                Enter the six-digit verification code sent to
+                your email address. The code expires after
+                five minutes.
+            </p>
+
+
+            <form
+                method="POST"
+                action="{% url 'password_reset' %}?step=verify"
+                class="auth-form reset-form"
+            >
+
+                {% csrf_token %}
+
+
+                {% if reset_form.non_field_errors %}
+
+                    <div class="form-error">
+                        {{ reset_form.non_field_errors }}
+                    </div>
+
+                {% endif %}
+
+
+                <div class="field">
+
+                    <label for="{{ reset_form.otp.id_for_label }}">
+                        Verification code
+                    </label>
+
+                    {{ reset_form.otp }}
+
+                    {% for error in reset_form.otp.errors %}
+
+                        <small class="field-error">
+                            {{ error }}
+                        </small>
+
+                    {% endfor %}
+
+                </div>
+
+
+                <button type="submit" class="primary-button">
+
+                    Verify code
+
+                    <span aria-hidden="true">→</span>
+
+                </button>
+
+            </form>
+
+
+            <a
+                href="{% url 'password_reset' %}"
+                class="reset-back-link"
+            >
+                Use a different email address
+            </a>
+
+
+        <!-- ======================================
+             STEP 3: NEW PASSWORD
+        ======================================= -->
+
+        {% elif reset_step == "new-password" %}
+
+            <div class="reset-icon">◇</div>
+
+            <span class="eyebrow">
+                CREATE NEW PASSWORD
+            </span>
+
+            <h2 id="reset-title">
+                Choose a new password.
+            </h2>
+
+            <p class="reset-description">
+                Create a new password for your LIVORA account.
+            </p>
+
+
+            <form
+                method="POST"
+                action="{% url 'password_reset' %}?step=new-password"
+                class="auth-form reset-form"
+            >
+
+                {% csrf_token %}
+
+
+                {% if reset_form.non_field_errors %}
+
+                    <div class="form-error">
+                        {{ reset_form.non_field_errors }}
+                    </div>
+
+                {% endif %}
+
+
+                <div class="field">
+
+                    <label for="{{ reset_form.password1.id_for_label }}">
+                        New password
+                    </label>
+
+                    {{ reset_form.password1 }}
+
+                    {% for error in reset_form.password1.errors %}
+
+                        <small class="field-error">
+                            {{ error }}
+                        </small>
+
+                    {% endfor %}
+
+                </div>
+
+
+                <div class="field">
+
+                    <label for="{{ reset_form.password2.id_for_label }}">
+                        Confirm new password
+                    </label>
+
+                    {{ reset_form.password2 }}
+
+                    {% for error in reset_form.password2.errors %}
+
+                        <small class="field-error">
+                            {{ error }}
+                        </small>
+
+                    {% endfor %}
+
+                </div>
+
+
+                <button type="submit" class="primary-button">
+
+                    Update password
+
+                    <span aria-hidden="true">→</span>
+
+                </button>
+
+            </form>
+
+        {% endif %}
+
+    </section>
+
+</div>
+
+{% endif %}
+
+
+<!-- =================================================
+     DEVELOPMENT OTP NOTIFICATION POPUP
+================================================== -->
+
+{% if dev_otp %}
+
+<div
+    class="otp-notification-overlay"
+    id="otpNotification"
+    role="presentation"
+>
+
+    <section
+        class="otp-notification"
+        role="alertdialog"
+        aria-modal="true"
+        aria-labelledby="otp-notification-title"
+        aria-describedby="otp-notification-description"
+    >
+
+        <button
+            type="button"
+            class="otp-notification-close"
+            onclick="document.getElementById('otpNotification').remove()"
+            aria-label="Close notification"
+        >
+            &times;
+        </button>
+
+
+        <div class="otp-notification-icon">
+            ✓
+        </div>
+
+
+        <span class="eyebrow">
+            LIVORA VERIFICATION
+        </span>
+
+
+        <h3 id="otp-notification-title">
+            Your reset code is ready.
+        </h3>
+
+
+        <p id="otp-notification-description">
+            Use this six-digit code to verify your email address.
+        </p>
+
+
+        <div class="otp-notification-code">
+            {{ dev_otp }}
+        </div>
+
+
+        <p class="otp-notification-note">
+            Development mode only. This code expires after
+            five minutes.
+        </p>
+
+
+        <button
+            type="button"
+            class="otp-notification-button"
+            onclick="document.getElementById('otpNotification').remove()"
+        >
+            Continue to verification
+            <span aria-hidden="true">→</span>
+        </button>
+
+    </section>
+
+</div>
+
+{% endif %}
+
+{% endblock %}

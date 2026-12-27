@@ -1,0 +1,286 @@
+{% extends "dashboard/base_admin.html" %}
+
+{% block title %}Notifications | LIVORA{% endblock %}
+
+{% block page_heading %}Notifications{% endblock %}
+
+{% block page_subheading %}
+Stay updated with important activity in your LIVORA store.
+{% endblock %}
+
+{% block content %}
+
+<section class="notification-stats">
+
+    <article class="notification-stat stat-purple">
+        <span class="notification-stat-icon">
+            <i class="fa-solid fa-bell"></i>
+        </span>
+        <div>
+            <small>Total notifications</small>
+            <strong>{{ total_count }}</strong>
+        </div>
+    </article>
+
+    <article class="notification-stat stat-orange">
+        <span class="notification-stat-icon">
+            <i class="fa-solid fa-envelope"></i>
+        </span>
+        <div>
+            <small>Unread notifications</small>
+            <strong>{{ unread_count }}</strong>
+        </div>
+    </article>
+
+    <article class="notification-stat stat-green">
+        <span class="notification-stat-icon">
+            <i class="fa-solid fa-envelope-open"></i>
+        </span>
+        <div>
+            <small>Read notifications</small>
+            <strong>{{ read_count }}</strong>
+        </div>
+    </article>
+
+</section>
+
+
+<section class="admin-panel notification-panel">
+
+    <div class="notification-toolbar">
+
+        <div>
+            <span class="panel-kicker">STORE ACTIVITY</span>
+            <h2>All notifications</h2>
+            <p>Review and manage your store notifications.</p>
+        </div>
+
+        {% if notifications %}
+            <form
+                method="post"
+                action="{% url 'dashboard:notification_clear_all' %}"
+                onsubmit="return confirm('Delete all notifications? This cannot be undone.');"
+            >
+                {% csrf_token %}
+
+                <button type="submit" class="notification-clear-button">
+                    <i class="fa-solid fa-trash"></i>
+                    Clear all
+                </button>
+            </form>
+        {% endif %}
+
+    </div>
+
+
+    <!-- Filters -->
+
+    <form method="get" class="notification-filters">
+
+        <select name="type">
+            <option value="">All notification types</option>
+
+            {% for value, label in notification_types %}
+                <option
+                    value="{{ value }}"
+                    {% if selected_type == value %}selected{% endif %}
+                >
+                    {{ label }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <select name="status">
+            <option value="">All notifications</option>
+
+            <option value="unread"
+                {% if selected_status == "unread" %}selected{% endif %}
+            >
+                Unread
+            </option>
+
+            <option value="read"
+                {% if selected_status == "read" %}selected{% endif %}
+            >
+                Read
+            </option>
+        </select>
+
+        <button type="submit" class="notification-filter-button">
+            <i class="fa-solid fa-filter"></i>
+            Apply filters
+        </button>
+
+<a href="{% url 'dashboard:admin_notification_list' %}"
+   class="notification-reset-button">
+    Reset
+</a>
+
+    </form>
+
+
+    <!-- Notification list -->
+
+    <div class="notification-list">
+
+        {% for notification in notifications %}
+
+            <article class="notification-item
+                {% if not notification.is_read %}notification-unread{% endif %}"
+            >
+
+                <div class="notification-type-icon
+                    {% if notification.notification_type == 'ORDER' %}
+                        notification-order
+                    {% elif notification.notification_type == 'REVIEW' %}
+                        notification-review
+                    {% elif notification.notification_type == 'STOCK' %}
+                        notification-stock
+                    {% elif notification.notification_type == 'CUSTOMER' %}
+                        notification-customer
+                    {% else %}
+                        notification-system
+                    {% endif %}
+                ">
+
+                    {% if notification.notification_type == "ORDER" %}
+                        <i class="fa-solid fa-bag-shopping"></i>
+                    {% elif notification.notification_type == "REVIEW" %}
+                        <i class="fa-solid fa-star"></i>
+                    {% elif notification.notification_type == "STOCK" %}
+                        <i class="fa-solid fa-box-open"></i>
+                    {% elif notification.notification_type == "CUSTOMER" %}
+                        <i class="fa-solid fa-user-plus"></i>
+                    {% else %}
+                        <i class="fa-solid fa-circle-info"></i>
+                    {% endif %}
+
+                </div>
+
+
+                <div class="notification-copy">
+
+                    <div class="notification-title-row">
+
+                        <h3>{{ notification.title }}</h3>
+
+                        {% if not notification.is_read %}
+                            <span class="notification-new-label">New</span>
+                        {% endif %}
+
+                    </div>
+
+                    <p>{{ notification.message }}</p>
+
+                    <small>
+                        <i class="fa-regular fa-clock"></i>
+                        {{ notification.created_at|date:"d M Y, h:i A" }}
+                    </small>
+
+                    {% if notification.link %}
+                        <a href="{{ notification.link }}"
+                           class="notification-view-link">
+                            View details
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    {% endif %}
+
+                </div>
+
+
+                <div class="notification-actions">
+
+                    {% if not notification.is_read %}
+                        <form
+                            method="post"
+                            action="{% url 'dashboard:notification_mark_read' notification.id %}"
+                        >
+                            {% csrf_token %}
+
+                            <button
+                                type="submit"
+                                class="notification-action-button"
+                                title="Mark as read"
+                            >
+                                <i class="fa-solid fa-check"></i>
+                            </button>
+                        </form>
+                    {% endif %}
+
+                    <form
+                        method="post"
+                        action="{% url 'dashboard:notification_delete' notification.id %}"
+                        onsubmit="return confirm('Delete this notification?');"
+                    >
+                        {% csrf_token %}
+
+                        <button
+                            type="submit"
+                            class="notification-action-button notification-delete-button"
+                            title="Delete notification"
+                        >
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </form>
+
+                </div>
+
+            </article>
+
+        {% empty %}
+
+            <div class="notification-empty">
+
+                <span>
+                    <i class="fa-regular fa-bell-slash"></i>
+                </span>
+
+                <h3>No notifications found</h3>
+
+                <p>
+                    New orders and customer reviews will appear here.
+                </p>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    <!-- Pagination -->
+
+    {% if page_obj.paginator.num_pages > 1 %}
+
+        <div class="notification-pagination">
+
+            <span>
+                Page {{ page_obj.number }}
+                of {{ page_obj.paginator.num_pages }}
+            </span>
+
+            <div>
+
+                {% if page_obj.has_previous %}
+                    <a href="?page={{ page_obj.previous_page_number }}&type={{ selected_type }}&status={{ selected_status }}">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        Previous
+                    </a>
+                {% endif %}
+
+                {% if page_obj.has_next %}
+                    <a href="?page={{ page_obj.next_page_number }}&type={{ selected_type }}&status={{ selected_status }}">
+                        Next
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

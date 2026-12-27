@@ -1,0 +1,55 @@
+{% extends "dashboard/base_admin.html" %}
+{% load static %}
+
+{% block title %}Activity Logs | LIVORA{% endblock %}
+{% block page_heading %}Administrator Activity Logs{% endblock %}
+{% block page_subheading %}A record of important administration changes.{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/admin-insights.css' %}">
+
+<section class="insight-panel">
+    <div class="table-scroll">
+        <table class="insight-table">
+            <thead>
+                <tr>
+                    <th>Date and Time</th>
+                    <th>Administrator</th>
+                    <th>Action</th>
+                    <th>Details</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for log in logs %}
+                <tr>
+                    <td>{{ log.created_at|date:"d M Y, h:i A" }}</td>
+                    <td>{{ log.actor.email|default:"Deleted account" }}</td>
+                    <td>{{ log.action }}</td>
+                    <td>{{ log.details }}</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="4">No activity has been recorded yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% if page_obj.paginator.num_pages > 1 %}
+    <nav class="pagination-bar">
+        {% if page_obj.has_previous %}
+            <a href="?page={{ page_obj.previous_page_number }}">← Previous</a>
+        {% else %}
+            <span class="disabled">← Previous</span>
+        {% endif %}
+
+        <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+
+        {% if page_obj.has_next %}
+            <a href="?page={{ page_obj.next_page_number }}">Next →</a>
+        {% else %}
+            <span class="disabled">Next →</span>
+        {% endif %}
+    </nav>
+    {% endif %}
+</section>
+{% endblock %}

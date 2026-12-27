@@ -1,0 +1,235 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}My Wishlist | LIVORA{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/wishlist.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="livora-wishlist">
+
+    <div class="wishlist-container">
+
+        <!-- PAGE HEADER -->
+        <header class="wishlist-header">
+
+            <div class="wishlist-heading-content">
+                <span class="wishlist-eyebrow">
+                    LIVORA / YOUR PERSONAL COLLECTION
+                </span>
+
+                <h1>My Wishlist</h1>
+
+                <p>
+                    A collection of pieces you've saved and love.
+                </p>
+            </div>
+
+            {% if wishlist_items %}
+                <div class="wishlist-count">
+                    {{ wishlist_items|length }}
+                    {% if wishlist_items|length == 1 %}
+                        SAVED ITEM
+                    {% else %}
+                        SAVED ITEMS
+                    {% endif %}
+                </div>
+            {% endif %}
+
+        </header>
+
+        {% if wishlist_items %}
+
+        <!-- WISHLIST CONTENT -->
+        <div class="wishlist-content">
+
+            <div class="wishlist-section-heading">
+                <h2>Your saved pieces</h2>
+                <span>Keep your favourites close.</span>
+            </div>
+
+            <!-- PRODUCT GRID -->
+            <div class="wishlist-grid">
+
+                {% for item in wishlist_items %}
+
+                <article class="wishlist-card">
+
+                    <!-- PRODUCT IMAGE -->
+                    <a
+                        href="{% url 'products:product_detail' item.product.slug %}"
+                        class="wishlist-image"
+                    >
+
+                        {% if item.product.image %}
+
+                            <img
+                                src="{{ item.product.image.url }}"
+                                alt="{{ item.product.name }}"
+                                loading="lazy"
+                            >
+
+                        {% else %}
+
+                            <div class="wishlist-image-placeholder">
+                                <span>LIVORA</span>
+                            </div>
+
+                        {% endif %}
+
+                        {% if item.product.stock_quantity <= 0 %}
+                            <span class="wishlist-image-status">
+                                OUT OF STOCK
+                            </span>
+                        {% endif %}
+
+                    </a>
+
+                    <!-- PRODUCT DETAILS -->
+                    <div class="wishlist-info">
+
+                        <span class="wishlist-category">
+                            {{ item.product.category.name }}
+                        </span>
+
+                        <h3>
+                            <a href="{% url 'products:product_detail' item.product.slug %}">
+                                {{ item.product.name }}
+                            </a>
+                        </h3>
+
+                        <div class="wishlist-price">
+                            LKR {{ item.product.price|floatformat:2 }}
+                        </div>
+
+                        <!-- STOCK STATUS -->
+                        <div class="wishlist-stock">
+
+                            {% if item.product.stock_quantity > 0 %}
+
+                                <span class="stock-indicator available"></span>
+                                <span>In stock</span>
+
+                            {% else %}
+
+                                <span class="stock-indicator unavailable"></span>
+                                <span>Currently unavailable</span>
+
+                            {% endif %}
+
+                        </div>
+
+                        <!-- PRODUCT ACTIONS -->
+                        <div class="wishlist-actions">
+
+                            {% if item.product.stock_quantity > 0 %}
+
+                                <form
+                                    method="POST"
+                                    action="{% url 'wishlist:move_to_cart' item.id %}"
+                                    class="wishlist-cart-form"
+                                >
+                                    {% csrf_token %}
+
+                                    <button
+                                        type="submit"
+                                        class="wishlist-add-button"
+                                    >
+                                        Add to Cart
+                                        <span aria-hidden="true">→</span>
+                                    </button>
+
+                                </form>
+
+                            {% else %}
+
+                                <button
+                                    type="button"
+                                    class="wishlist-add-button unavailable-button"
+                                    disabled
+                                >
+                                    Out of Stock
+                                </button>
+
+                            {% endif %}
+
+                            <!-- REMOVE -->
+                            <form
+                                method="POST"
+                                action="{% url 'wishlist:remove_from_wishlist' item.id %}"
+                                class="wishlist-remove-form"
+                            >
+                                {% csrf_token %}
+
+                                <button
+                                    type="submit"
+                                    class="wishlist-remove-button"
+                                    aria-label="Remove {{ item.product.name }} from wishlist"
+                                    title="Remove from wishlist"
+                                >
+                                    <span aria-hidden="true">×</span>
+                                    Remove
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+                {% endfor %}
+
+            </div>
+
+            <!-- CONTINUE SHOPPING -->
+            <div class="wishlist-footer">
+                <a href="{% url 'products:shop' %}" class="wishlist-back-link">
+                    <span aria-hidden="true">←</span>
+                    Continue exploring
+                </a>
+            </div>
+
+        </div>
+
+        {% else %}
+
+        <!-- EMPTY WISHLIST -->
+        <div class="wishlist-empty">
+
+            <div class="wishlist-empty-icon" aria-hidden="true">
+                ♡
+            </div>
+
+            <span class="wishlist-eyebrow">
+                YOUR COLLECTION STARTS HERE
+            </span>
+
+            <h2>Your wishlist is waiting.</h2>
+
+            <p>
+                Save the pieces you love and they will be waiting
+                here whenever you're ready.
+            </p>
+
+            <a
+                href="{% url 'products:shop' %}"
+                class="wishlist-explore-button"
+            >
+                Discover the Collection
+                <span aria-hidden="true">→</span>
+            </a>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

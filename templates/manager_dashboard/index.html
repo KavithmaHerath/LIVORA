@@ -1,0 +1,355 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Manager Workspace | LIVORA{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/manager-dashboard.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="manager-layout">
+
+    <aside class="manager-sidebar" id="managerSidebar">
+
+        <a href="{% url 'manager_dashboard' %}" class="manager-brand">
+            <span class="manager-brand-symbol">L</span>
+            <span>
+                <strong>LIVORA</strong>
+                <small>MANAGER WORKSPACE</small>
+            </span>
+        </a>
+
+        <div class="manager-user">
+            <div class="manager-avatar">
+                {{ request.user.first_name|first|upper }}
+            </div>
+            <div>
+                <strong>{{ request.user.first_name }}</strong>
+                <small>Store Manager</small>
+            </div>
+        </div>
+
+        <nav class="manager-navigation">
+
+            <span class="manager-nav-label">WORKSPACE</span>
+
+            <a href="{% url 'manager_dashboard' %}" class="manager-nav-link active">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>Overview</span>
+            </a>
+
+            {% if permissions.can_manage_products %}
+            <span class="manager-nav-label">CATALOGUE</span>
+
+            <a href="{% url 'manager_products' %}" class="manager-nav-link">
+                <i class="fa-solid fa-box"></i>
+                <span>Products</span>
+            </a>
+
+            <a href="{% url 'manager_inventory' %}" class="manager-nav-link">
+                <i class="fa-solid fa-warehouse"></i>
+                <span>Inventory</span>
+            </a>
+            {% endif %}
+
+            {% if permissions.can_manage_categories %}
+            <a href="{% url 'manager_categories' %}" class="manager-nav-link">
+                <i class="fa-solid fa-layer-group"></i>
+                <span>Categories</span>
+            </a>
+            {% endif %}
+
+            {% if permissions.can_manage_orders %}
+            <span class="manager-nav-label">OPERATIONS</span>
+
+            <a href="{% url 'manager_orders' %}" class="manager-nav-link">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span>Orders</span>
+            </a>
+            {% endif %}
+
+            {% if permissions.can_manage_customers %}
+            <span class="manager-nav-label">CUSTOMER CARE</span>
+
+            <a href="{% url 'manager_customers' %}" class="manager-nav-link">
+                <i class="fa-solid fa-users"></i>
+                <span>Customers</span>
+            </a>
+
+            <a href="{% url 'manager_inquiries' %}" class="manager-nav-link">
+                <i class="fa-solid fa-envelope"></i>
+                <span>Inquiries</span>
+            </a>
+            {% endif %}
+
+            {% if permissions.can_view_reports %}
+            <span class="manager-nav-label">ANALYTICS</span>
+
+            <a href="{% url 'manager_reports' %}" class="manager-nav-link">
+                <i class="fa-solid fa-chart-line"></i>
+                <span>Reports</span>
+            </a>
+            {% endif %}
+
+            <span class="manager-nav-label">ACCOUNT</span>
+
+            <a href="{% url 'manager_profile' %}" class="manager-nav-link">
+                <i class="fa-solid fa-user"></i>
+                <span>My Profile</span>
+            </a>
+
+            <a href="{% url 'manager_password' %}" class="manager-nav-link">
+                <i class="fa-solid fa-lock"></i>
+                <span>Change Password</span>
+            </a>
+
+        </nav>
+
+        <div class="manager-sidebar-bottom">
+            <a href="{% url 'home' %}">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                Visit Website
+            </a>
+
+            <a href="{% url 'logout' %}">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Sign Out
+            </a>
+        </div>
+
+    </aside>
+
+
+    <main class="manager-main">
+
+        <header class="manager-topbar">
+            <button class="manager-menu-toggle"
+                    type="button"
+                    id="managerMenuToggle"
+                    aria-label="Toggle manager menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <div>
+                <span class="manager-topbar-caption">LIVORA / OPERATIONS</span>
+                <h1>Good day, {{ request.user.first_name }}.</h1>
+            </div>
+
+            <div class="manager-topbar-date">
+                <i class="fa-regular fa-calendar"></i>
+                {% now "d M Y" %}
+            </div>
+        </header>
+
+
+        <div class="manager-content">
+
+            <div class="manager-welcome">
+                <div>
+                    <span>YOUR STORE AT A GLANCE</span>
+                    <h2>Business Overview</h2>
+                    <p>Monitor daily activity and manage your assigned operations.</p>
+                </div>
+
+                <div class="manager-welcome-mark">L</div>
+            </div>
+
+
+            {% if not permissions %}
+                <div class="manager-alert">
+                    Your administrator has not assigned dashboard permissions yet.
+                </div>
+            {% endif %}
+
+
+            {% if permissions.can_manage_orders %}
+            <section class="manager-metrics">
+
+                <article class="manager-metric metric-violet">
+                    <span>Total Orders</span>
+                    <strong>{{ total_orders }}</strong>
+                    <small>All received orders</small>
+                    <i class="fa-solid fa-bag-shopping"></i>
+                </article>
+
+                <article class="manager-metric metric-amber">
+                    <span>Pending</span>
+                    <strong>{{ pending_orders }}</strong>
+                    <small>Waiting for processing</small>
+                    <i class="fa-regular fa-clock"></i>
+                </article>
+
+                <article class="manager-metric metric-blue">
+                    <span>Processing</span>
+                    <strong>{{ processing_orders }}</strong>
+                    <small>Currently in progress</small>
+                    <i class="fa-solid fa-arrows-rotate"></i>
+                </article>
+
+                <article class="manager-metric metric-green">
+                    <span>Shipped</span>
+                    <strong>{{ shipped_orders }}</strong>
+                    <small>Orders dispatched</small>
+                    <i class="fa-solid fa-truck"></i>
+                </article>
+
+                <article class="manager-metric metric-teal">
+                    <span>Completed</span>
+                    <strong>{{ completed_orders }}</strong>
+                    <small>Successfully delivered</small>
+                    <i class="fa-solid fa-circle-check"></i>
+                </article>
+
+            </section>
+            {% endif %}
+
+
+            <div class="manager-overview-grid">
+
+                {% if permissions.can_manage_products %}
+                <section class="manager-panel stock-panel">
+                    <div class="manager-panel-heading">
+                        <div>
+                            <span>PRODUCT CATALOGUE</span>
+                            <h3>Stock Overview</h3>
+                        </div>
+                        <a href="{% url 'manager_inventory' %}">View inventory →</a>
+                    </div>
+
+                    <div class="stock-summary">
+                        <div>
+                            <small>Total Products</small>
+                            <strong>{{ total_products }}</strong>
+                        </div>
+
+                        <div>
+                            <small>Low Stock</small>
+                            <strong class="stock-warning">{{ low_stock_products }}</strong>
+                        </div>
+
+                        <div>
+                            <small>Out of Stock</small>
+                            <strong class="stock-danger">{{ out_of_stock_products }}</strong>
+                        </div>
+                    </div>
+                </section>
+                {% endif %}
+
+
+                {% if permissions.can_view_reports %}
+                <section class="manager-panel sales-panel">
+                    <div class="manager-panel-heading">
+                        <div>
+                            <span>BUSINESS PERFORMANCE</span>
+                            <h3>Sales Summary</h3>
+                        </div>
+                        <a href="{% url 'manager_reports' %}">Reports →</a>
+                    </div>
+
+                    <div class="sales-total">
+                        <small>Recorded order value</small>
+                        <strong>Rs. {{ sales_total|floatformat:2 }}</strong>
+                        <p>Excludes cancelled orders.</p>
+                    </div>
+                </section>
+                {% endif %}
+
+            </div>
+
+
+            {% if permissions.can_manage_orders %}
+            <section class="manager-panel manager-recent-panel">
+
+                <div class="manager-panel-heading">
+                    <div>
+                        <span>RECENT ACTIVITY</span>
+                        <h3>Latest Orders</h3>
+                    </div>
+
+                    <a href="{% url 'manager_orders' %}">All orders →</a>
+                </div>
+
+                <div class="manager-table-wrap">
+                    <table class="manager-table">
+                        <thead>
+                            <tr>
+                                <th>Order</th>
+                                <th>Customer</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for order in recent_orders %}
+                            <tr>
+                                <td>
+                                    <a href="{% url 'manager_order_detail' order.id %}">
+                                        {{ order.order_number }}
+                                    </a>
+                                </td>
+                                <td>{{ order.recipient_name }}</td>
+                                <td>{{ order.created_at|date:"d M Y" }}</td>
+                                <td>
+                                    <span class="manager-status">
+                                        {{ order.get_status_display }}
+                                    </span>
+                                </td>
+                                <td>Rs. {{ order.total_amount|floatformat:2 }}</td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="5" class="manager-empty">
+                                    No orders have been received.
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+            {% endif %}
+
+            <footer class="manager-footer">
+                LIVORA MANAGEMENT WORKSPACE
+                <span>Access is controlled by administrator-assigned permissions.</span>
+            </footer>
+
+        </div>
+
+    </main>
+
+</div>
+
+<div class="manager-mobile-overlay" id="managerOverlay"></div>
+
+{% endblock %}
+
+
+{% block extra_js %}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const sidebar = document.getElementById("managerSidebar");
+    const toggle = document.getElementById("managerMenuToggle");
+    const overlay = document.getElementById("managerOverlay");
+
+    if (!sidebar || !toggle || !overlay) return;
+
+    function closeMenu() {
+        sidebar.classList.remove("is-open");
+        overlay.classList.remove("is-visible");
+    }
+
+    toggle.addEventListener("click", function () {
+        sidebar.classList.toggle("is-open");
+        overlay.classList.toggle("is-visible");
+    });
+
+    overlay.addEventListener("click", closeMenu);
+});
+</script>
+{% endblock %}

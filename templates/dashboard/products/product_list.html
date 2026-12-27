@@ -1,0 +1,347 @@
+
+{% extends "dashboard/base_admin.html" %}
+{% load price_format %}
+
+{% block title %}Product Management | LIVORA{% endblock %}
+{% block page_heading %}Product Management{% endblock %}
+{% block page_subheading %}Manage your catalogue, prices, stock and featured products.{% endblock %}
+
+{% block content %}
+
+<section class="management-stats">
+
+    <div class="management-stat stat-purple">
+        <span><i class="fa-solid fa-boxes-stacked"></i></span>
+        <div>
+            <small>Total Products</small>
+            <strong>{{ total_products }}</strong>
+        </div>
+    </div>
+
+    <div class="management-stat stat-green">
+        <span><i class="fa-solid fa-circle-check"></i></span>
+        <div>
+            <small>Active Products</small>
+            <strong>{{ active_products }}</strong>
+        </div>
+    </div>
+
+    <div class="management-stat stat-orange">
+        <span><i class="fa-solid fa-eye-slash"></i></span>
+        <div>
+            <small>Inactive Products</small>
+            <strong>{{ inactive_products }}</strong>
+        </div>
+    </div>
+
+    <div class="management-stat stat-red">
+        <span><i class="fa-solid fa-triangle-exclamation"></i></span>
+        <div>
+            <small>Low Stock</small>
+            <strong>{{ low_stock_products }}</strong>
+        </div>
+    </div>
+
+</section>
+
+
+<section class="admin-panel management-panel">
+
+    <div class="management-toolbar">
+        <div>
+            <span class="panel-kicker">CATALOGUE</span>
+            <h2>All Products</h2>
+            <p>Search, filter and manage your store products.</p>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a href="{% url 'dashboard:admin_product_import' %}"
+               class="admin-primary-btn"
+               style="background:#f1ece5;color:#76533f;">
+                <i class="fa-solid fa-file-import"></i>
+                Import CSV
+            </a>
+
+            <a href="{% url 'dashboard:admin_product_create' %}"
+               class="admin-primary-btn">
+                <i class="fa-solid fa-plus"></i>
+                Add New Product
+            </a>
+        </div>
+    </div>
+
+
+    <form method="get" class="management-filters">
+
+        <div class="filter-search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input
+                type="search"
+                name="q"
+                value="{{ search_query }}"
+                placeholder="Search product name, SKU or category..."
+            >
+        </div>
+
+        <select name="category" class="filter-select">
+            <option value="">All Categories</option>
+
+            {% for category_id, category_name in categories %}
+                <option
+                    value="{{ category_id }}"
+                    {% if category_filter == category_id|stringformat:"s" %}selected{% endif %}
+                >
+                    {{ category_name }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <select name="status" class="filter-select">
+            <option value="">All Statuses</option>
+            <option value="active" {% if status_filter == "active" %}selected{% endif %}>Active</option>
+            <option value="inactive" {% if status_filter == "inactive" %}selected{% endif %}>Inactive</option>
+            <option value="featured" {% if status_filter == "featured" %}selected{% endif %}>Featured</option>
+            <option value="low_stock" {% if status_filter == "low_stock" %}selected{% endif %}>Low Stock</option>
+        </select>
+
+        <button type="submit" class="filter-button">
+            <i class="fa-solid fa-filter"></i>
+            Filter
+        </button>
+
+        <a href="{% url 'dashboard:admin_product_list' %}" class="clear-filter">
+            Clear
+        </a>
+
+    </form>
+
+
+    <div class="management-table-wrap">
+
+        <table class="management-table">
+
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>SKU</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Stock</th>
+                    <th>Visibility</th>
+                    <th>Featured</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for product in products %}
+
+                    <tr>
+
+                        <td>
+                            <div class="catalogue-product">
+
+                                <div class="catalogue-image">
+                                    {% if product.display_image_url %}
+                                        <img
+                                            src="{{ product.display_image_url }}"
+                                            alt="{{ product.name }}"
+                                            loading="lazy"
+                                        >
+                                    {% else %}
+                                        <i class="fa-solid fa-image"></i>
+                                    {% endif %}
+                                </div>
+
+                                <div>
+                                    <strong>{{ product.name }}</strong>
+                                    <small>
+                                        {{ product.short_description|default:"No short description"|truncatechars:48 }}
+                                    </small>
+                                </div>
+
+                            </div>
+                        </td>
+
+                        <td>
+                            <span class="sku-label">{{ product.sku }}</span>
+                        </td>
+
+                        <td>
+                            {% if product.category %}
+                                {{ product.category.name }}
+                            {% else %}
+                                —
+                            {% endif %}
+                        </td>
+
+<td>
+    <strong class="table-price">
+        LKR {{ product.price|price_format }}
+    </strong>
+
+    {% if product.compare_at_price %}
+        <small class="original-price">
+            LKR {{ product.compare_at_price|price_format }}
+        </small>
+    {% endif %}
+</td>
+
+                        <td>
+                            {% if product.stock_quantity <= 5 %}
+                                <span class="stock-pill stock-low">
+                                    {{ product.stock_quantity }} left
+                                </span>
+                            {% else %}
+                                <span class="stock-pill stock-normal">
+                                    {{ product.stock_quantity }}
+                                </span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if product.is_active %}
+                                <span class="status-pill status-active">Active</span>
+                            {% else %}
+                                <span class="status-pill status-inactive">Inactive</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if product.is_featured %}
+                                <span class="featured-label">
+                                    <i class="fa-solid fa-star"></i>
+                                    Featured
+                                </span>
+                            {% else %}
+                                <span class="not-featured">—</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            <div class="table-actions">
+
+                                <a
+                                    href="{% url 'dashboard:admin_product_edit' product.id %}"
+                                    class="action-icon action-edit"
+                                    title="Edit product"
+                                    aria-label="Edit {{ product.name }}"
+                                >
+                                    <i class="fa-solid fa-pen"></i>
+                                </a>
+
+                                <form
+                                    method="post"
+                                    action="{% url 'dashboard:admin_product_delete' product.id %}"
+                                    onsubmit="return confirm('Delete {{ product.name|escapejs }}? This action cannot be undone.');"
+                                >
+                                    {% csrf_token %}
+
+                                    <button
+                                        type="submit"
+                                        class="action-icon action-delete"
+                                        title="Delete product"
+                                        aria-label="Delete {{ product.name }}"
+                                    >
+                                        <i class="fa-solid fa-trash"></i>
+                                    </button>
+
+                                </form>
+
+                            </div>
+                        </td>
+
+                    </tr>
+
+                {% empty %}
+
+                    <tr>
+                        <td colspan="8">
+
+                            <div class="management-empty">
+
+                                <i class="fa-solid fa-box-open"></i>
+
+                                <strong>No products found</strong>
+
+                                <span>
+                                    Try changing your filters or add a new product.
+                                </span>
+
+                                <a
+                                    href="{% url 'dashboard:admin_product_create' %}"
+                                    class="admin-primary-btn"
+                                >
+                                    <i class="fa-solid fa-plus"></i>
+                                    Add Product
+                                </a>
+
+                            </div>
+
+                        </td>
+                    </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    {% if page_obj.paginator.num_pages > 1 %}
+
+        <div class="management-pagination">
+
+            <span>
+                Showing page {{ page_obj.number }}
+                of {{ page_obj.paginator.num_pages }}
+                · {{ page_obj.paginator.count }} products
+            </span>
+
+            <div class="pagination-controls">
+
+                {% if page_obj.has_previous %}
+
+                    <a href="?q={{ search_query|urlencode }}&category={{ category_filter|urlencode }}&status={{ status_filter|urlencode }}&page={{ page_obj.previous_page_number }}">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        Previous
+                    </a>
+
+                {% else %}
+
+                    <span class="pagination-disabled">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        Previous
+                    </span>
+
+                {% endif %}
+
+
+                {% if page_obj.has_next %}
+
+                    <a href="?q={{ search_query|urlencode }}&category={{ category_filter|urlencode }}&status={{ status_filter|urlencode }}&page={{ page_obj.next_page_number }}">
+                        Next
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                {% else %}
+
+                    <span class="pagination-disabled">
+                        Next
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </span>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

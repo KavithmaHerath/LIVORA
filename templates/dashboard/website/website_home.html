@@ -1,0 +1,118 @@
+{% extends "dashboard/base_admin.html" %}
+{% load static %}
+
+{% block title %}Website Management | LIVORA{% endblock %}
+
+{% block content %}
+<div class="website-admin">
+
+    <div class="website-heading">
+        <div>
+            <span class="eyebrow">CONTENT CONTROL CENTER</span>
+            <h1>Website Management</h1>
+            <p>Manage the content and appearance of your LIVORA website.</p>
+        </div>
+    </div>
+
+    <div class="website-stats">
+
+        <div class="website-stat-card">
+            <div class="stat-icon purple">▧</div>
+            <div>
+                <span>Total banners</span>
+                <h2>{{ total_banners }}</h2>
+            </div>
+        </div>
+
+        <div class="website-stat-card">
+            <div class="stat-icon green">✓</div>
+            <div>
+                <span>Active banners</span>
+                <h2>{{ active_banners }}</h2>
+            </div>
+        </div>
+
+        <div class="website-stat-card">
+            <div class="stat-icon orange">▤</div>
+            <div>
+                <span>Homepage sections</span>
+                <h2>{{ total_sections }}</h2>
+            </div>
+        </div>
+
+        <div class="website-stat-card">
+            <div class="stat-icon blue">◈</div>
+            <div>
+                <span>Visible sections</span>
+                <h2>{{ active_sections }}</h2>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="website-management-grid">
+
+        <a href="{% url 'dashboard:website_banner_list' %}"
+           class="website-management-card">
+
+            <div class="management-card-icon purple">▧</div>
+            <h3>Homepage & Promotional Banners</h3>
+            <p>Add, edit, reorder and deactivate website banners.</p>
+            <span class="management-link">Manage banners →</span>
+
+        </a>
+
+        <a href="{% url 'dashboard:website_section_list' %}"
+           class="website-management-card">
+
+            <div class="management-card-icon orange">▤</div>
+            <h3>Homepage Sections</h3>
+            <p>Control section headings, descriptions and visibility.</p>
+            <span class="management-link">Manage sections →</span>
+
+        </a>
+
+        <a href="{% url 'dashboard:website_content_edit' %}"
+           class="website-management-card">
+
+            <div class="management-card-icon green">◈</div>
+            <h3>Store & Website Information</h3>
+            <p>Edit About Us, contact details, footer and store information.</p>
+            <span class="management-link">Edit information →</span>
+
+        </a>
+
+    </div>
+
+    <div class="website-information-panel">
+        <h3>Current Store Information</h3>
+
+        <div class="store-information-grid">
+            <div>
+                <span>Store name</span>
+                <strong>{{ website_content.store_name }}</strong>
+            </div>
+
+            <div>
+                <span>Email</span>
+                <strong>{{ website_content.store_email|default:"Not set" }}</strong>
+            </div>
+
+            <div>
+                <span>Phone</span>
+                <strong>{{ website_content.store_phone|default:"Not set" }}</strong>
+            </div>
+
+            <div>
+                <span>Last updated</span>
+                <strong>{{ website_content.updated_at|date:"d M Y, h:i A" }}</strong>
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/admin-website.css' %}">
+{% endblock %}

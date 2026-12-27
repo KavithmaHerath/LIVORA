@@ -1,0 +1,98 @@
+{% extends "dashboard/base_admin.html" %}
+{% load static %}
+
+{% block title %}Homepage Sections | LIVORA{% endblock %}
+
+{% block content %}
+<div class="website-admin">
+
+    <div class="website-heading">
+        <div>
+            <span class="eyebrow">HOMEPAGE CONTENT</span>
+            <h1>Homepage Sections</h1>
+            <p>Manage the titles, descriptions and visibility of homepage sections.</p>
+        </div>
+
+        <a href="{% url 'dashboard:website_section_create' %}"
+           class="website-primary-button">
+            + Add Section
+        </a>
+    </div>
+
+    <div class="website-table-card">
+        <div class="website-table-scroll">
+
+            <table class="website-table">
+                <thead>
+                    <tr>
+                        <th>Section</th>
+                        <th>Heading</th>
+                        <th>Display order</th>
+                        <th>Visibility</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for section in sections %}
+                    <tr>
+
+                        <td>{{ section.get_section_type_display }}</td>
+
+                        <td>
+                            <strong>{{ section.heading }}</strong>
+                            <small class="table-subtitle">
+                                {{ section.subtitle }}
+                            </small>
+                        </td>
+
+                        <td>{{ section.display_order }}</td>
+
+                        <td>
+                            {% if section.is_active %}
+                                <span class="website-status active">Visible</span>
+                            {% else %}
+                                <span class="website-status inactive">Hidden</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            <div class="website-actions">
+
+                                <a href="{% url 'dashboard:website_section_edit' section.id %}"
+                                   class="website-edit-button">Edit</a>
+
+                                <form method="post"
+                                      action="{% url 'dashboard:website_section_delete' section.id %}"
+                                      onsubmit="return confirm('Delete this homepage section?');">
+                                    {% csrf_token %}
+                                    <button type="submit"
+                                            class="website-delete-button">
+                                        Delete
+                                    </button>
+                                </form>
+
+                            </div>
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="website-empty">
+                            No homepage sections have been added.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/admin-website.css' %}">
+{% endblock %}

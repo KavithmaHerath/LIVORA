@@ -1,0 +1,213 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ website_content.about_heading|default:"About Us" }} | LIVORA{% endblock %}
+
+{% block content %}
+
+<main class="livora-about">
+
+    <!-- HERO -->
+    <section class="about-hero">
+
+        <div class="about-hero-copy">
+            <span class="about-eyebrow">THE STORY OF LIVORA</span>
+
+            <h1>{{ website_content.about_heading|default:"A little more about us." }}</h1>
+
+            <p>
+                {{ website_content.about_introduction }}
+            </p>
+
+            <a href="{% url 'products:shop' %}" class="about-closing-link">
+                Discover our story
+                <span aria-hidden="true">→</span>
+            </a>
+        </div>
+
+        <div class="about-hero-media">
+            {% if website_content.about_image %}
+                <img
+                    src="{{ website_content.about_image.url }}"
+                    alt="Discover LIVORA"
+                >
+            {% else %}
+                <div class="about-image-placeholder">
+                    <span>LIVORA</span>
+                </div>
+            {% endif %}
+        </div>
+
+    </section>
+
+
+    <!-- STORY -->
+    <section class="about-story" id="about-story">
+
+        <div class="about-story-heading">
+            <span class="about-eyebrow">OUR STORY</span>
+            <h2>Created with<br><em>purpose.</em></h2>
+        </div>
+
+        <div class="about-story-content">
+            <span class="about-story-mark" aria-hidden="true">“</span>
+
+            <div class="about-body-copy">
+                {{ website_content.company_story|linebreaks }}
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- MISSION AND VISION -->
+    <section class="about-purpose">
+
+        <div class="about-purpose-heading">
+            <span class="about-eyebrow">WHAT DRIVES US</span>
+            <h2>A clear purpose.<br><em>A meaningful vision.</em></h2>
+            <p>
+                Everything we do is guided by what we believe
+                and the experience we want to create.
+            </p>
+        </div>
+
+        <div class="about-purpose-grid">
+
+            <article class="about-purpose-card">
+                <div class="about-card-symbol" aria-hidden="true">✦</div>
+
+                <span class="about-eyebrow">OUR MISSION</span>
+
+                <h3>Our Mission</h3>
+
+                <div class="about-body-copy">
+                    {{ website_content.mission|linebreaks }}
+                </div>
+            </article>
+
+
+            <article class="about-purpose-card about-vision-card">
+                <div class="about-card-symbol" aria-hidden="true">◇</div>
+
+                <span class="about-eyebrow">OUR VISION</span>
+
+                <h3>Our Vision</h3>
+
+                <div class="about-body-copy">
+                    {{ website_content.vision|linebreaks }}
+                </div>
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- WHY LIVORA -->
+    <section class="about-difference">
+
+        <div class="about-difference-media">
+            {% if website_content.about_image %}
+                <img
+                    src="{{ website_content.about_image.url }}"
+                    alt="The LIVORA experience"
+                    loading="lazy"
+                >
+            {% else %}
+                <div class="about-image-placeholder">
+                    <span>LIVORA</span>
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="about-difference-content">
+
+            <span class="about-eyebrow">THE LIVORA EXPERIENCE</span>
+
+            <h2>Thoughtfully chosen.<br><em>Made for living.</em></h2>
+
+            <div class="about-body-copy">
+                {{ website_content.why_choose_us|linebreaks }}
+            </div>
+
+            <a href="{% url 'products:shop' %}" class="about-shop-link">
+                Explore our collection
+                <span aria-hidden="true">→</span>
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- BRAND VALUES -->
+    <section class="about-values">
+
+        <div class="about-values-heading">
+            <span class="about-eyebrow">WHAT WE BELIEVE</span>
+            <h2>The values behind<br><em>everything.</em></h2>
+        </div>
+
+        <div class="about-values-content">
+
+            <div class="about-values-decoration" aria-hidden="true">
+                LIVORA
+            </div>
+
+            <div class="about-body-copy">
+                {{ website_content.brand_values|linebreaks }}
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- TEAM -->
+    <section class="about-team">
+
+        <div class="about-team-heading">
+            <span class="about-eyebrow">BEHIND THE BRAND</span>
+            <h2>People make<br><em>LIVORA.</em></h2>
+        </div>
+
+        <div class="about-team-content">
+
+            <div class="about-team-icon" aria-hidden="true">
+                ✧
+            </div>
+
+            <h3>Our Team</h3>
+
+            <div class="about-body-copy">
+                {{ website_content.team_information|linebreaks }}
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CLOSING SECTION -->
+    <section class="about-closing">
+
+        <span class="about-eyebrow">THANK YOU FOR BEING HERE</span>
+
+        <h2>Welcome to <em>LIVORA.</em></h2>
+
+        <p>
+            Thoughtfully chosen. Beautifully lived.
+        </p>
+
+        <a href="{% url 'products:shop' %}">
+            <br>
+            Discover LIVORA
+            <span aria-hidden="true">→</span>
+        </a>
+
+    </section>
+
+</main>
+
+{% endblock %}

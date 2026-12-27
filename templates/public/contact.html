@@ -1,0 +1,222 @@
+
+{% extends "base.html" %}
+
+{% block title %}{{ website_content.contact_heading|default:"Contact Us" }} | LIVORA{% endblock %}
+
+{% block content %}
+
+<div class="livora-contact">
+
+    <!-- CONTACT HERO -->
+    <section class="contact-hero">
+
+        <div class="contact-hero-copy">
+            <span class="contact-eyebrow">WE ARE HERE TO HELP</span>
+
+            <h1>{{ website_content.contact_heading|default:"Get in Touch" }}</h1>
+
+            <p>
+                {{ website_content.contact_description|default:"Have a question or need assistance? We'd love to hear from you. Send us a message and our team will be happy to help." }}
+            </p>
+
+            <div class="contact-quick-note">
+                <span class="contact-note-icon" aria-hidden="true">✦</span>
+                <span>We're always happy to hear from you.</span>
+            </div>
+        </div>
+
+        <div class="contact-hero-decoration" aria-hidden="true">
+            <span class="contact-decoration-large">L</span>
+            <span class="contact-decoration-small">LIVORA</span>
+        </div>
+
+    </section>
+
+
+    <!-- CONTACT CONTENT -->
+    <section class="contact-main">
+
+        <!-- CONTACT INFORMATION -->
+        <div class="contact-details">
+
+            <div class="contact-section-heading">
+                <span class="contact-eyebrow">CONTACT INFORMATION</span>
+                <h2>Let's start a conversation.</h2>
+                <p>
+                    Choose the most convenient way to reach us.
+                    We'll be glad to assist.
+                </p>
+            </div>
+
+
+            <div class="contact-info-list">
+
+                {% if website_content.contact_email %}
+                <article class="contact-info-item">
+                    <div class="contact-info-icon" aria-hidden="true">
+                        <span>✉</span>
+                    </div>
+
+                    <div>
+                        <span class="contact-info-label">EMAIL</span>
+                        <a href="mailto:{{ website_content.contact_email }}">
+                            {{ website_content.contact_email }}
+                        </a>
+                    </div>
+                </article>
+                {% endif %}
+
+
+                {% if website_content.contact_phone %}
+                <article class="contact-info-item">
+                    <div class="contact-info-icon" aria-hidden="true">
+                        <span>☎</span>
+                    </div>
+
+                    <div>
+                        <span class="contact-info-label">PHONE</span>
+                        <a href="tel:{{ website_content.contact_phone }}">
+                            {{ website_content.contact_phone }}
+                        </a>
+                    </div>
+                </article>
+                {% endif %}
+
+
+                {% if website_content.contact_address %}
+                <article class="contact-info-item">
+                    <div class="contact-info-icon" aria-hidden="true">
+                        <span>⌖</span>
+                    </div>
+
+                    <div>
+                        <span class="contact-info-label">BUSINESS ADDRESS</span>
+                        <p>{{ website_content.contact_address|linebreaksbr }}</p>
+                    </div>
+                </article>
+                {% endif %}
+
+
+                {% if website_content.business_hours %}
+                <article class="contact-info-item">
+                    <div class="contact-info-icon" aria-hidden="true">
+                        <span>◷</span>
+                    </div>
+
+                    <div>
+                        <span class="contact-info-label">BUSINESS HOURS</span>
+                        <p>{{ website_content.business_hours|linebreaksbr }}</p>
+                    </div>
+                </article>
+                {% endif %}
+
+            </div>
+
+        </div>
+
+
+        <!-- CONTACT FORM -->
+        <div class="contact-form-card">
+
+            <div class="contact-form-heading">
+                <span class="contact-eyebrow">SEND AN ENQUIRY</span>
+                <h2>Send us a message</h2>
+                <p>Fill in the details below and we'll get back to you.</p>
+            </div>
+
+
+            <form method="POST" class="contact-form">
+
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                    <div class="contact-form-errors">
+                        {% for error in form.non_field_errors %}
+                            <p>{{ error }}</p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+
+                {% for field in form %}
+
+                    <div class="contact-field {% if field.errors %}has-error{% endif %}">
+
+                        <label for="{{ field.id_for_label }}">
+                            {{ field.label }}
+                            {% if field.field.required %}
+                                <span class="required-mark">*</span>
+                            {% endif %}
+                        </label>
+
+                        {{ field }}
+
+                        {% if field.help_text %}
+                            <small class="contact-help-text">
+                                {{ field.help_text }}
+                            </small>
+                        {% endif %}
+
+                        {% for error in field.errors %}
+                            <small class="contact-field-error">
+                                {{ error }}
+                            </small>
+                        {% endfor %}
+
+                    </div>
+
+                {% endfor %}
+
+
+                <button type="submit" class="contact-submit-button">
+                    <span>Submit message</span>
+                    <span aria-hidden="true">→</span>
+                </button>
+
+                <p class="contact-form-note">
+                    Thank you for getting in touch with LIVORA.
+                </p>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- MAP -->
+    {% if website_content.map_embed_url %}
+
+    <section class="contact-map-section">
+
+        <div class="contact-map-heading">
+            <div>
+                <span class="contact-eyebrow">OUR LOCATION</span>
+                <h2>Find Us</h2>
+            </div>
+
+            {% if website_content.contact_address %}
+                <p>{{ website_content.contact_address }}</p>
+            {% endif %}
+        </div>
+
+        <div class="contact-map-frame">
+            <iframe
+                src="{{ website_content.map_embed_url }}"
+                title="LIVORA business location map"
+                width="100%"
+                height="380"
+                style="border:0;"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen>
+            </iframe>
+        </div>
+
+    </section>
+
+    {% endif %}
+
+</main>
+
+{% endblock %}

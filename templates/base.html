@@ -1,0 +1,500 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}LIVORA | Home & Living{% endblock %}</title>
+
+    <meta name="description"
+          content="{% block meta_description %}Discover thoughtfully selected home and living products at LIVORA.{% endblock %}">
+
+    <meta name="theme-color" content="#f8f7f3">
+
+    <!-- Google fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Shared stylesheets -->
+    <link rel="stylesheet" href="{% static 'css/auth.css' %}">
+    <link rel="stylesheet" href="{% static 'css/public.css' %}">
+    <link rel="stylesheet" href="{% static 'css/catalogue.css' %}">
+    <link rel="stylesheet" href="{% static 'css/website-content.css' %}">
+
+    <!-- Page-specific CSS -->
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body class="livora-site">
+
+    <!-- ANNOUNCEMENT BAR -->
+    <div class="site-announcement">
+        <p>
+            <i class="fa-solid fa-sparkles" aria-hidden="true"></i>
+            Thoughtful living begins with the little things.
+        </p>
+
+        <a href="{% url 'products:shop' %}">
+            Explore the collection
+            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+    </div>
+
+    <!-- MAIN HEADER -->
+    <header class="site-header" id="siteHeader">
+        <div class="site-header-inner">
+
+            <!-- BRAND -->
+            <a href="{% url 'home' %}"
+               class="site-brand"
+               aria-label="LIVORA home">
+
+                <img
+                    src="{% static 'images/livora-logo.jpg' %}"
+                    alt="LIVORA logo"
+                    class="site-brand-logo"
+                >
+
+                <span class="site-brand-text">
+                    <span class="site-brand-name">
+                        {{ website_content.store_name|default:"LIVORA" }}
+                    </span>
+
+                    <span class="site-brand-caption">
+                        HOME & LIVING
+                    </span>
+                </span>
+            </a>
+
+            <!-- MOBILE MENU BUTTON -->
+            <button
+                type="button"
+                class="mobile-menu-toggle"
+                id="mobileMenuToggle"
+                aria-label="Open navigation"
+                aria-expanded="false"
+                aria-controls="primaryNavigation"
+            >
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <!-- PRIMARY NAVIGATION -->
+            <nav class="primary-navigation" id="primaryNavigation">
+
+                <!-- MAIN LINKS -->
+                <div class="navigation-main-links">
+
+                    <a href="{% url 'home' %}"
+                       class="navigation-link {% if request.resolver_match.url_name == 'home' %}is-active{% endif %}">
+                        Home
+                    </a>
+
+                    <a href="{% url 'products:shop' %}"
+                       class="navigation-link {% if request.resolver_match.url_name == 'shop' %}is-active{% endif %}">
+                        Shop
+                    </a>
+
+                    <a href="{% url 'about' %}"
+                       class="navigation-link {% if request.resolver_match.url_name == 'about' %}is-active{% endif %}">
+                        About Us
+                    </a>
+
+                    <a href="{% url 'contact:contact' %}"
+                       class="navigation-link {% if request.resolver_match.url_name == 'contact' %}is-active{% endif %}">
+                        Contact
+                    </a>
+
+                </div>
+
+                <!-- NAVIGATION ACTIONS -->
+                <div class="navigation-actions">
+
+                    <!-- CART -->
+                    <a href="{% url 'cart:cart_detail' %}"
+                       class="navigation-icon-link"
+                       aria-label="Shopping cart"
+                       title="Shopping cart">
+
+                        <i class="fa-solid fa-bag-shopping"
+                           aria-hidden="true"></i>
+
+                        <span class="navigation-action-label">
+                            Cart
+                        </span>
+                    </a>
+
+                    <!-- WISHLIST -->
+                    <a href="{% url 'wishlist:wishlist_detail' %}"
+                       class="navigation-icon-link"
+                       aria-label="Wishlist"
+                       title="Wishlist">
+
+                        <i class="fa-regular fa-heart"
+                           aria-hidden="true"></i>
+
+                        <span class="navigation-action-label">
+                            Wishlist
+                        </span>
+                    </a>
+
+                    <!-- PROFILE DROPDOWN -->
+                    <div class="account-menu">
+
+                        <button
+                            type="button"
+                            class="account-menu-trigger"
+                            id="accountMenuTrigger"
+                            aria-expanded="false"
+                            aria-controls="accountDropdown"
+                        >
+
+                            {% if user.is_authenticated %}
+                                <span class="account-avatar">
+                                    {{ user.first_name|default:user.email|slice:":1"|upper }}
+                                </span>
+                            {% else %}
+                                <span class="account-avatar">
+                                    <i class="fa-regular fa-user"
+                                       aria-hidden="true"></i>
+                                </span>
+                            {% endif %}
+
+                            <span class="account-menu-text">
+                                <small>Welcome</small>
+
+                                <strong>
+                                    {% if user.is_authenticated %}
+                                        {{ user.first_name|default:"Profile" }}
+                                    {% else %}
+                                        Profile
+                                    {% endif %}
+                                </strong>
+                            </span>
+
+                            <i class="fa-solid fa-chevron-down account-chevron"
+                               aria-hidden="true"></i>
+
+                        </button>
+
+                        <!-- ACCOUNT DROPDOWN -->
+                        <div class="account-dropdown" id="accountDropdown">
+
+                            {% if user.is_authenticated %}
+
+                                <div class="account-dropdown-heading">
+                                    <strong>
+                                        {{ user.get_full_name|default:user.email }}
+                                    </strong>
+
+                                    <small>
+                                        {% if user.role == "ADMIN" %}
+                                            Administrator
+                                        {% elif user.role == "MANAGER" %}
+                                            Store Manager
+                                        {% else %}
+                                            LIVORA Customer
+                                        {% endif %}
+                                    </small>
+                                </div>
+
+                                {% if user.role == "ADMIN" %}
+
+                                    <a href="{% url 'dashboard:admin_overview' %}">
+                                        <i class="fa-solid fa-gauge-high"
+                                           aria-hidden="true"></i>
+                                        Admin workspace
+                                    </a>
+
+                                {% elif user.role == "MANAGER" %}
+
+                                    <a href="{% url 'manager_dashboard' %}">
+                                        <i class="fa-solid fa-gauge-high"
+                                           aria-hidden="true"></i>
+                                        Manager workspace
+                                    </a>
+
+                                {% else %}
+
+                                    <a href="{% url 'customer_dashboard' %}">
+                                        <i class="fa-regular fa-user"
+                                           aria-hidden="true"></i>
+                                        My account
+                                    </a>
+
+                                    <a href="{% url 'orders:order_history' %}">
+                                        <i class="fa-solid fa-box"
+                                           aria-hidden="true"></i>
+                                        My orders
+                                    </a>
+
+                                    <a href="{% url 'wishlist:wishlist_detail' %}">
+                                        <i class="fa-regular fa-heart"
+                                           aria-hidden="true"></i>
+                                        My wishlist
+                                    </a>
+
+                                    <a href="{% url 'cart:cart_detail' %}">
+                                        <i class="fa-solid fa-bag-shopping"
+                                           aria-hidden="true"></i>
+                                        Shopping cart
+                                    </a>
+
+                                {% endif %}
+
+                                <div class="account-dropdown-divider"></div>
+
+                                <form method="post" action="{% url 'logout' %}">
+                                    {% csrf_token %}
+
+                                    <button type="submit" class="account-logout">
+                                        <i class="fa-solid fa-arrow-right-from-bracket"
+                                           aria-hidden="true"></i>
+                                        Sign out
+                                    </button>
+                                </form>
+
+                            {% else %}
+
+                                <div class="account-dropdown-heading">
+                                    <strong>Welcome to LIVORA</strong>
+                                    <small>Your home, your style.</small>
+                                </div>
+
+                                <a href="{% url 'login' %}">
+                                    <i class="fa-solid fa-right-to-bracket"
+                                       aria-hidden="true"></i>
+                                    Sign in
+                                </a>
+
+                                <a href="{% url 'register' %}">
+                                    <i class="fa-regular fa-user"
+                                       aria-hidden="true"></i>
+                                    Sign up
+                                </a>
+
+                            {% endif %}
+
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- DJANGO MESSAGES -->
+    {% if messages %}
+        <div class="site-messages">
+            {% for message in messages %}
+                <div class="site-message {{ message.tags }}">
+                    <i class="fa-solid fa-circle-info"
+                       aria-hidden="true"></i>
+                    <span>{{ message }}</span>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <!-- PAGE CONTENT -->
+    <main class="site-main">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="site-footer-main">
+
+            <!-- BRAND COLUMN -->
+            <div class="footer-brand-column">
+                <a href="{% url 'home' %}" class="footer-brand">
+                    {{ website_content.store_name|default:"LIVORA" }}<span>.</span>
+                </a>
+
+                <p>
+                    {{ website_content.footer_description|default:"Thoughtfully selected pieces for beautiful, comfortable and meaningful everyday living." }}
+                </p>
+
+                <div class="footer-social-links">
+
+                    {% if website_content.facebook_url %}
+                        <a href="{{ website_content.facebook_url }}"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           aria-label="Facebook">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                    {% endif %}
+
+                    {% if website_content.instagram_url %}
+                        <a href="{{ website_content.instagram_url }}"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           aria-label="Instagram">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                    {% endif %}
+
+                    {% if website_content.pinterest_url %}
+                        <a href="{{ website_content.pinterest_url }}"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           aria-label="Pinterest">
+                            <i class="fa-brands fa-pinterest-p"></i>
+                        </a>
+                    {% endif %}
+
+                    {% if website_content.youtube_url %}
+                        <a href="{{ website_content.youtube_url }}"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           aria-label="YouTube">
+                            <i class="fa-brands fa-youtube"></i>
+                        </a>
+                    {% endif %}
+
+                </div>
+            </div>
+
+            <!-- EXPLORE -->
+            <div class="footer-link-column">
+                <h3>Explore</h3>
+
+                <a href="{% url 'home' %}">Home</a>
+                <a href="{% url 'products:shop' %}">Shop</a>
+                <a href="{% url 'about' %}">About US</a>
+                <a href="{% url 'contact:contact' %}">Contact US</a>
+            </div>
+
+            <!-- CUSTOMER CARE -->
+            <div class="footer-link-column">
+                <h3>Customer care</h3>
+
+                <a href="{% url 'contact:contact' %}">Get Help</a>
+                <a href="{% url 'orders:order_history' %}">Order History</a>
+                <a href="{% url 'cart:cart_detail' %}">Shopping Cart</a>
+
+                {% if user.is_authenticated and user.role == "CUSTOMER" %}
+                    <a href="{% url 'wishlist:wishlist_detail' %}">Wishlist</a>
+                {% else %}
+                    <a href="{% url 'login' %}">My Account</a>
+                {% endif %}
+            </div>
+
+            <!-- CONTACT -->
+            <div class="footer-contact-column">
+                <h3>Get in touch</h3>
+
+                {% if website_content.footer_email %}
+                    <a href="mailto:{{ website_content.footer_email }}">
+                        <i class="fa-regular fa-envelope"></i>
+                        {{ website_content.footer_email }}
+                    </a>
+                {% endif %}
+
+                {% if website_content.footer_phone %}
+                    <a href="tel:{{ website_content.footer_phone }}">
+                        <i class="fa-solid fa-phone"></i>
+                        {{ website_content.footer_phone }}
+                    </a>
+                {% endif %}
+
+                {% if website_content.store_address %}
+                    <p>
+                        <i class="fa-solid fa-location-dot"></i>
+                        {{ website_content.store_address|linebreaksbr }}
+                    </p>
+                {% endif %}
+            </div>
+
+        </div>
+
+        <div class="site-footer-bottom">
+            <p>
+                {{ website_content.footer_copyright|default:"© LIVORA. All rights reserved." }}
+            </p>
+
+            <p>Made for thoughtful living.</p>
+        </div>
+    </footer>
+
+    <!-- SHARED NAVIGATION INTERACTIONS -->
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        /* MOBILE NAVIGATION */
+        const menuButton = document.getElementById("mobileMenuToggle");
+        const navigation = document.getElementById("primaryNavigation");
+
+        if (menuButton && navigation) {
+            menuButton.addEventListener("click", function () {
+                const isOpen = navigation.classList.toggle("is-open");
+
+                menuButton.classList.toggle("is-open", isOpen);
+                menuButton.setAttribute("aria-expanded", String(isOpen));
+                menuButton.setAttribute(
+                    "aria-label",
+                    isOpen ? "Close navigation" : "Open navigation"
+                );
+            });
+        }
+
+        /* PROFILE DROPDOWN */
+        const accountButton = document.getElementById("accountMenuTrigger");
+        const accountDropdown = document.getElementById("accountDropdown");
+
+        if (accountButton && accountDropdown) {
+            accountButton.addEventListener("click", function (event) {
+                event.stopPropagation();
+
+                const isOpen = accountDropdown.classList.toggle("is-open");
+                accountButton.setAttribute("aria-expanded", String(isOpen));
+            });
+
+            document.addEventListener("click", function (event) {
+                if (!event.target.closest(".account-menu")) {
+                    accountDropdown.classList.remove("is-open");
+                    accountButton.setAttribute("aria-expanded", "false");
+                }
+            });
+
+            document.addEventListener("keydown", function (event) {
+                if (event.key === "Escape") {
+                    accountDropdown.classList.remove("is-open");
+                    accountButton.setAttribute("aria-expanded", "false");
+                    accountButton.focus();
+                }
+            });
+        }
+
+        /* HEADER SCROLL EFFECT */
+        const header = document.getElementById("siteHeader");
+
+        if (header) {
+            function updateHeader() {
+                header.classList.toggle("is-scrolled", window.scrollY > 20);
+            }
+
+            updateHeader();
+
+            window.addEventListener("scroll", updateHeader, {
+                passive: true
+            });
+        }
+
+    });
+    </script>
+
+    {% block extra_js %}{% endblock %}
+
+</body>
+</html>

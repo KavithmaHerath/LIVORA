@@ -1,0 +1,370 @@
+
+{% extends "dashboard/base_admin.html" %}
+
+{% block title %}{{ page_title }} | LIVORA{% endblock %}
+{% block page_heading %}{{ page_title }}{% endblock %}
+{% block page_subheading %}
+Enter product details, upload images, and manage pricing and inventory.
+{% endblock %}
+
+{% block content %}
+
+<form method="post" enctype="multipart/form-data" class="editor-form">
+    {% csrf_token %}
+
+    <div class="editor-layout">
+
+        <div class="editor-main">
+
+            <!-- PRODUCT INFORMATION -->
+            <section class="admin-panel editor-panel">
+                <div class="editor-section-heading">
+                    <span class="editor-section-icon purple-bg">
+                        <i class="fa-solid fa-box-open"></i>
+                    </span>
+                    <div>
+                        <h2>Product Information</h2>
+                        <p>Basic details customers will see in your store.</p>
+                    </div>
+                </div>
+
+                {% if form.non_field_errors %}
+                    <div class="editor-errors">
+                        {{ form.non_field_errors }}
+                    </div>
+                {% endif %}
+
+                <div class="editor-field">
+                    <label for="{{ form.name.id_for_label }}">
+                        Product Name <b>*</b>
+                    </label>
+                    {{ form.name }}
+                    {% for error in form.name.errors %}
+                        <small class="field-error">{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+                <div class="editor-two-columns">
+                    <div class="editor-field">
+                        <label for="{{ form.sku.id_for_label }}">
+                            SKU <b>*</b>
+                        </label>
+                        {{ form.sku }}
+                        {% for error in form.sku.errors %}
+                            <small class="field-error">{{ error }}</small>
+                        {% endfor %}
+                    </div>
+
+                    <div class="editor-field">
+                        <label for="{{ form.category.id_for_label }}">
+                            Category <b>*</b>
+                        </label>
+                        {{ form.category }}
+                        {% for error in form.category.errors %}
+                            <small class="field-error">{{ error }}</small>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="editor-field">
+                    <label for="{{ form.short_description.id_for_label }}">
+                        Short Description
+                    </label>
+                    {{ form.short_description }}
+                    {% for error in form.short_description.errors %}
+                        <small class="field-error">{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+                <div class="editor-field">
+                    <label for="{{ form.description.id_for_label }}">
+                        Full Description <b>*</b>
+                    </label>
+                    {{ form.description }}
+                    {% for error in form.description.errors %}
+                        <small class="field-error">{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+                <div class="editor-field">
+                    <label for="{{ form.specifications.id_for_label }}">
+                        Specifications
+                    </label>
+                    {{ form.specifications }}
+                    <small class="field-hint">
+                        Enter one specification per line.
+                    </small>
+                    {% for error in form.specifications.errors %}
+                        <small class="field-error">{{ error }}</small>
+                    {% endfor %}
+                </div>
+            </section>
+
+
+            <!-- PRODUCT IMAGES -->
+            <section class="admin-panel editor-panel">
+                <div class="editor-section-heading">
+                    <span class="editor-section-icon orange-bg">
+                        <i class="fa-solid fa-images"></i>
+                    </span>
+                    <div>
+                        <h2>Product Images</h2>
+                        <p>Upload images directly from your device.</p>
+                    </div>
+                </div>
+
+                {% if product and product.display_image_url %}
+                    <div class="existing-main-image">
+                        <img
+                            src="{{ product.display_image_url }}"
+                            alt="{{ product.name }}"
+                        >
+                        <span>Current main image</span>
+                    </div>
+                {% endif %}
+
+                <div class="editor-field">
+                    <label for="{{ form.image.id_for_label }}">
+                        Main Product Image
+                    </label>
+
+                    {{ form.image }}
+
+                    <small class="field-hint">
+                        Choose an image from your device. Supported formats
+                        depend on your server's image configuration.
+                    </small>
+
+                    {% for error in form.image.errors %}
+                        <small class="field-error">{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+                <div class="editor-field">
+                    <label for="{{ form.image_url.id_for_label }}">
+                        Alternative Image URL
+                    </label>
+
+                    {{ form.image_url }}
+
+                    <small class="field-hint">
+                        Optional. Used when no uploaded image is available.
+                    </small>
+
+                    {% for error in form.image_url.errors %}
+                        <small class="field-error">{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+
+                <!-- ADDITIONAL GALLERY IMAGES -->
+                <div class="gallery-formset">
+                    {{ image_formset.management_form }}
+
+                    {% if image_formset.non_form_errors %}
+                        <div class="editor-errors">
+                            {{ image_formset.non_form_errors }}
+                        </div>
+                    {% endif %}
+
+                    {% for image_form in image_formset %}
+                        <div class="gallery-slot">
+
+                            <div class="gallery-slot-heading">
+                                <strong>
+                                    Additional Image {{ forloop.counter }}
+                                </strong>
+                                <span>Optional</span>
+                            </div>
+
+                            {% if image_form.instance.pk and image_form.instance.display_image_url %}
+                                <div class="existing-gallery-image">
+                                    <img
+                                        src="{{ image_form.instance.display_image_url }}"
+                                        alt="{{ image_form.instance.alt_text|default:product.name }}"
+                                    >
+                                    <span>Current image</span>
+                                </div>
+                            {% endif %}
+
+                            {% for hidden in image_form.hidden_fields %}
+                                {{ hidden }}
+                            {% endfor %}
+
+                            <div class="editor-field">
+                                <label for="{{ image_form.image.id_for_label }}">
+                                    Upload Additional Image
+                                </label>
+
+                                {{ image_form.image }}
+
+                                {% for error in image_form.image.errors %}
+                                    <small class="field-error">{{ error }}</small>
+                                {% endfor %}
+                            </div>
+
+                            <div class="editor-field">
+                                <label for="{{ image_form.image_url.id_for_label }}">
+                                    Alternative Image URL
+                                </label>
+
+                                {{ image_form.image_url }}
+
+                                {% for error in image_form.image_url.errors %}
+                                    <small class="field-error">{{ error }}</small>
+                                {% endfor %}
+                            </div>
+
+                            <div class="editor-field">
+                                <label for="{{ image_form.alt_text.id_for_label }}">
+                                    Image Description
+                                </label>
+
+                                {{ image_form.alt_text }}
+
+                                {% for error in image_form.alt_text.errors %}
+                                    <small class="field-error">{{ error }}</small>
+                                {% endfor %}
+                            </div>
+
+                            {% if image_form.instance.pk %}
+                                <label class="delete-image-option">
+                                    {{ image_form.DELETE }}
+                                    Remove this additional image
+                                </label>
+                            {% endif %}
+
+                            {% if image_form.non_field_errors %}
+                                <div class="editor-errors">
+                                    {{ image_form.non_field_errors }}
+                                </div>
+                            {% endif %}
+
+                        </div>
+                    {% endfor %}
+                </div>
+
+                <p class="field-hint">
+                    Maximum: 3 images total
+                    (1 main image + 2 additional images).
+                </p>
+            </section>
+
+        </div>
+
+
+        <!-- RIGHT SIDEBAR -->
+        <aside class="editor-side">
+
+            <!-- PRICING AND STOCK -->
+            <section class="admin-panel editor-panel">
+                <div class="editor-section-heading">
+                    <span class="editor-section-icon green-bg">
+                        <i class="fa-solid fa-tags"></i>
+                    </span>
+                    <div>
+                        <h2>Pricing & Stock</h2>
+                        <p>Set selling price and inventory.</p>
+                    </div>
+                </div>
+
+                <div class="editor-field">
+<label for="{{ form.price.id_for_label }}">
+    Selling Price (LKR) <b>*</b>
+</label>
+                    {{ form.price }}
+                    {% for error in form.price.errors %}
+                        <small class="field-error">{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+                <div class="editor-field">
+<label for="{{ form.compare_at_price.id_for_label }}">
+    Original Price (LKR)
+</label>
+                    {{ form.compare_at_price }}
+                    <small class="field-hint">
+                        Optional. Must be higher than the selling price
+                        to show a discount.
+                    </small>
+                    {% for error in form.compare_at_price.errors %}
+                        <small class="field-error">{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+                <div class="editor-field">
+                    <label for="{{ form.stock_quantity.id_for_label }}">
+                        Stock Quantity <b>*</b>
+                    </label>
+                    {{ form.stock_quantity }}
+                    {% for error in form.stock_quantity.errors %}
+                        <small class="field-error">{{ error }}</small>
+                    {% endfor %}
+                </div>
+            </section>
+
+
+            <!-- PRODUCT VISIBILITY -->
+            <section class="admin-panel editor-panel">
+                <div class="editor-section-heading">
+                    <span class="editor-section-icon blue-bg">
+                        <i class="fa-solid fa-toggle-on"></i>
+                    </span>
+                    <div>
+                        <h2>Product Visibility</h2>
+                        <p>Control how this product is displayed.</p>
+                    </div>
+                </div>
+
+                <label class="editor-switch-row">
+                    {{ form.is_active }}
+                    <span>
+                        <strong>Active Product</strong>
+                        <small>Allow customers to see this product.</small>
+                    </span>
+                </label>
+
+                <label class="editor-switch-row">
+                    {{ form.is_featured }}
+                    <span>
+                        <strong>Featured Product</strong>
+                        <small>Mark this product as featured.</small>
+                    </span>
+                </label>
+            </section>
+
+
+            <!-- HELPFUL TIP -->
+            <section class="admin-panel editor-tip">
+                <i class="fa-solid fa-lightbulb"></i>
+                <strong>Helpful tip</strong>
+                <p>
+                    Use clear product names, accurate descriptions and
+                    good-quality images to help customers understand
+                    your products.
+                </p>
+            </section>
+
+        </aside>
+
+    </div>
+
+
+    <!-- FORM ACTIONS -->
+    <div class="editor-actions">
+        <a
+            href="{% url 'dashboard:admin_product_list' %}"
+            class="admin-secondary-btn"
+        >
+            Cancel
+        </a>
+
+        <button type="submit" class="admin-primary-btn">
+            <i class="fa-solid fa-check"></i>
+            {{ submit_label }}
+        </button>
+    </div>
+
+</form>
+
+{% endblock %}

@@ -1,0 +1,229 @@
+
+{% extends "dashboard/base_admin.html" %}
+
+{% block title %}{{ page_title }} | LIVORA{% endblock %}
+
+{% block page_heading %}{{ page_title }}{% endblock %}
+
+{% block page_subheading %}
+Create or update a category in your product catalogue.
+{% endblock %}
+
+{% block content %}
+
+<form method="post" enctype="multipart/form-data" class="editor-form">
+
+    {% csrf_token %}
+
+    <div class="editor-layout">
+
+        <!-- LEFT SIDE -->
+        <div class="editor-main">
+
+            <!-- CATEGORY INFORMATION -->
+            <section class="admin-panel editor-panel">
+
+                <div class="editor-section-heading">
+                    <span class="editor-section-icon purple-bg">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </span>
+
+                    <div>
+                        <h2>Category Information</h2>
+                        <p>Enter the category name and organisation details.</p>
+                    </div>
+                </div>
+
+                {% if form.non_field_errors %}
+                    <div class="editor-errors">
+                        {{ form.non_field_errors }}
+                    </div>
+                {% endif %}
+
+                <div class="editor-field">
+                    <label for="{{ form.name.id_for_label }}">
+                        Category Name <b>*</b>
+                    </label>
+
+                    {{ form.name }}
+
+                    {% for error in form.name.errors %}
+                        <small class="field-error">{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+                <div class="editor-field">
+                    <label for="{{ form.parent.id_for_label }}">
+                        Parent Category
+                    </label>
+
+                    {{ form.parent }}
+
+                    <small class="field-hint">
+                        Leave empty to create a main category.
+                        Select another category to create a subcategory.
+                    </small>
+
+                    {% for error in form.parent.errors %}
+                        <small class="field-error">{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+                <div class="editor-field">
+                    <label for="{{ form.description.id_for_label }}">
+                        Description
+                    </label>
+
+                    {{ form.description }}
+
+                    {% for error in form.description.errors %}
+                        <small class="field-error">{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+            </section>
+
+
+            <!-- CATEGORY IMAGE -->
+            <section class="admin-panel editor-panel">
+
+                <div class="editor-section-heading">
+                    <span class="editor-section-icon orange-bg">
+                        <i class="fa-solid fa-image"></i>
+                    </span>
+
+                    <div>
+                        <h2>Category Image</h2>
+                        <p>Upload an image from your device.</p>
+                    </div>
+                </div>
+
+                {% if category and category.display_image_url %}
+                    <div class="existing-main-image">
+                        <img
+                            src="{{ category.display_image_url }}"
+                            alt="{{ category.name }}"
+                        >
+                        <span>Current category image</span>
+                    </div>
+                {% endif %}
+
+                <div class="editor-field">
+                    <label for="{{ form.image.id_for_label }}">
+                        Upload Category Image
+                    </label>
+
+                    {{ form.image }}
+
+                    <small class="field-hint">
+                        Select an image file from your device.
+                        Leave empty to keep the current image when editing.
+                    </small>
+
+                    {% for error in form.image.errors %}
+                        <small class="field-error">{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+                <div class="editor-field">
+                    <label for="{{ form.image_url.id_for_label }}">
+                        Alternative Image URL
+                    </label>
+
+                    {{ form.image_url }}
+
+                    <small class="field-hint">
+                        Optional. Used as a fallback when no uploaded image
+                        is available.
+                    </small>
+
+                    {% for error in form.image_url.errors %}
+                        <small class="field-error">{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <!-- RIGHT SIDE -->
+        <aside class="editor-side">
+
+            <!-- CATEGORY STATUS -->
+            <section class="admin-panel editor-panel">
+
+                <div class="editor-section-heading">
+                    <span class="editor-section-icon green-bg">
+                        <i class="fa-solid fa-toggle-on"></i>
+                    </span>
+
+                    <div>
+                        <h2>Category Status</h2>
+                        <p>Control public visibility.</p>
+                    </div>
+                </div>
+
+                <label class="editor-switch-row">
+                    {{ form.is_active }}
+
+                    <span>
+                        <strong>Active Category</strong>
+                        <small>
+                            Active categories can be shown in the public store.
+                        </small>
+                    </span>
+                </label>
+
+                {% for error in form.is_active.errors %}
+                    <small class="field-error">{{ error }}</small>
+                {% endfor %}
+
+            </section>
+
+
+            <!-- CATEGORY TIPS -->
+            <section class="admin-panel editor-tip">
+
+                <i class="fa-solid fa-lightbulb"></i>
+
+                <strong>Category Tips</strong>
+
+                <p>
+                    Use clear category names so customers can easily
+                    find the products they need.
+                </p>
+
+                <p>
+                    A category containing products or subcategories
+                    cannot be deleted until those items are reassigned
+                    or removed.
+                </p>
+
+            </section>
+
+        </aside>
+
+    </div>
+
+
+    <!-- FORM ACTIONS -->
+    <div class="editor-actions">
+
+        <a
+            href="{% url 'dashboard:admin_category_list' %}"
+            class="admin-secondary-btn"
+        >
+            Cancel
+        </a>
+
+        <button type="submit" class="admin-primary-btn">
+            <i class="fa-solid fa-check"></i>
+            {{ button_text }}
+        </button>
+
+    </div>
+
+</form>
+
+{% endblock %}

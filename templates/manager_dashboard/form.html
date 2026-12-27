@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ page_title }} | LIVORA{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/manager-dashboard.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="manager-section-page">
+
+    <a href="{% url 'manager_dashboard' %}" class="manager-section-back">
+        ← Back to Manager Dashboard
+    </a>
+
+    <div class="manager-section-heading">
+        <div>
+            <span class="section-eyebrow">LIVORA MANAGEMENT</span>
+            <h2>{{ page_title }}</h2>
+            <p>Complete the information below and save your changes.</p>
+        </div>
+    </div>
+
+    <div class="manager-form-panel">
+
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="manager-form-errors">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            {% for field in form %}
+                <div class="manager-form-field">
+
+                    {% if field.field.widget.input_type == "checkbox" %}
+                        <label class="manager-checkbox-label">
+                            {{ field }}
+                            <span>{{ field.label }}</span>
+                        </label>
+                    {% else %}
+                        <label for="{{ field.id_for_label }}">
+                            {{ field.label }}
+                        </label>
+                        {{ field }}
+                    {% endif %}
+
+                    {% if field.help_text %}
+                        <small>{{ field.help_text }}</small>
+                    {% endif %}
+
+                    {% for error in field.errors %}
+                        <small class="manager-field-error">
+                            {{ error }}
+                        </small>
+                    {% endfor %}
+
+                </div>
+            {% endfor %}
+
+            {% if image_formset %}
+                <div class="manager-form-divider"></div>
+
+                <h3>Additional Product Images</h3>
+
+                {{ image_formset.management_form }}
+
+                {% for image_form in image_formset %}
+                    <div class="manager-form-image-row">
+                        {% for hidden in image_form.hidden_fields %}
+                            {{ hidden }}
+                        {% endfor %}
+
+                        {% for field in image_form.visible_fields %}
+                            <div class="manager-form-field">
+                                <label for="{{ field.id_for_label }}">
+                                    {{ field.label }}
+                                </label>
+                                {{ field }}
+
+                                {% for error in field.errors %}
+                                    <small class="manager-field-error">
+                                        {{ error }}
+                                    </small>
+                                {% endfor %}
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <div class="manager-form-actions">
+                <button type="submit" class="manager-primary-button">
+                    {{ submit_label|default:"Save Changes" }}
+                </button>
+
+                <a href="javascript:history.back()" class="manager-secondary-button">
+                    Cancel
+                </a>
+            </div>
+
+        </form>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,114 @@
+
+{% extends "base.html" %}
+
+{% block title %}Staff Management | LIVORA{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-page">
+
+    <span class="eyebrow">ADMINISTRATION</span>
+    <h1>Staff Management</h1>
+
+    <p>
+        View and manage LIVORA administrator and manager accounts.
+    </p>
+
+    <a href="{% url 'manager_create' %}" class="primary-button">
+        + Create Manager
+    </a>
+
+    <div class="staff-table-wrapper">
+
+        <table class="staff-table">
+
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for member in staff_members %}
+
+                    <tr>
+                        <td>
+                            {{ member.first_name }}
+                            {{ member.last_name }}
+                        </td>
+
+                        <td>{{ member.email }}</td>
+
+                        <td>
+                            {{ member.get_role_display }}
+                        </td>
+
+                        <td>
+                            {% if member.is_active %}
+                                <span class="status-active">
+                                    Active
+                                </span>
+                            {% else %}
+                                <span class="status-inactive">
+                                    Inactive
+                                </span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+
+                            {% if member.role == "MANAGER" %}
+
+                                <form
+                                    method="POST"
+                                    action="{% url 'manager_toggle_status' member.id %}"
+                                >
+                                    {% csrf_token %}
+
+                                    <button
+                                        type="submit"
+                                        class="table-action"
+                                    >
+                                        {% if member.is_active %}
+                                            Deactivate
+                                        {% else %}
+                                            Activate
+                                        {% endif %}
+                                    </button>
+                                </form>
+
+                            {% else %}
+
+                                <span class="protected-label">
+                                    Protected
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+                    </tr>
+
+                {% empty %}
+
+                    <tr>
+                        <td colspan="5">
+                            No staff accounts found.
+                        </td>
+                    </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+{% endblock %}

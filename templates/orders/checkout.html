@@ -1,0 +1,1021 @@
+
+{% extends "base.html" %}
+{% load static price_format %}
+
+{% block title %}Checkout | LIVORA{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/orders.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="orders-page checkout-page">
+    <div class="checkout-container">
+
+        <header class="orders-page-heading">
+            <span class="orders-eyebrow">LIVORA CHECKOUT</span>
+            <h1>Complete Your Order</h1>
+            <p>Enter your delivery details and choose your preferred payment method.</p>
+        </header>
+
+        <form method="POST"
+              action="{% url 'orders:place_order' %}"
+              id="checkout-form">
+
+            {% csrf_token %}
+
+            <div class="checkout-layout">
+
+                <div class="checkout-main">
+
+                    <!-- DELIVERY INFORMATION -->
+
+                    <section class="checkout-card">
+
+                        <div class="checkout-section-heading">
+                            <span class="checkout-number">01</span>
+                            <div>
+                                <h2>Delivery Information</h2>
+                                <p>Where should we deliver your order?</p>
+                            </div>
+                        </div>
+
+                        <div class="checkout-fields">
+
+                            <div class="checkout-field">
+                                <label for="recipient_name">Recipient Name *</label>
+                                <input
+                                    type="text"
+                                    id="recipient_name"
+                                    name="recipient_name"
+                                    value="{{ customer.get_full_name }}"
+                                    maxlength="150"
+                                    autocomplete="name"
+                                    required
+                                >
+                            </div>
+
+                            <div class="checkout-field">
+                                <label for="phone_number">Phone Number *</label>
+                                <input
+                                    type="tel"
+                                    id="phone_number"
+                                    name="phone_number"
+                                    placeholder="Enter your contact number"
+                                    maxlength="25"
+                                    autocomplete="tel"
+                                    required
+                                >
+                            </div>
+
+                            <div class="checkout-field full-width">
+                                <label for="email">Email Address *</label>
+                                <input
+                                    type="email"
+                                    id="email"
+                                    name="email"
+                                    value="{{ customer.email }}"
+                                    maxlength="254"
+                                    autocomplete="email"
+                                    required
+                                >
+                            </div>
+
+                            <div class="checkout-field full-width">
+                                <label for="address_line_1">Address Line 1 *</label>
+                                <input
+                                    type="text"
+                                    id="address_line_1"
+                                    name="address_line_1"
+                                    placeholder="Address Line 1"
+                                    maxlength="255"
+                                    autocomplete="address-line1"
+                                    required
+                                >
+                            </div>
+
+                            <div class="checkout-field full-width">
+                                <label for="address_line_2">Address Line 2</label>
+                                <input
+                                    type="text"
+                                    id="address_line_2"
+                                    name="address_line_2"
+                                    placeholder="Address Line 2 (Optional)"
+                                    maxlength="255"
+                                    autocomplete="address-line2"
+                                >
+                            </div>
+
+                            <div class="checkout-field">
+                                <label for="city">City *</label>
+                                <input
+                                    type="text"
+                                    id="city"
+                                    name="city"
+                                    maxlength="100"
+                                    autocomplete="address-level2"
+                                    required
+                                >
+                            </div>
+
+                            <div class="checkout-field">
+                                <label for="district">District *</label>
+                                <input
+                                    type="text"
+                                    id="district"
+                                    name="district"
+                                    maxlength="100"
+                                    required
+                                >
+                            </div>
+
+                            <div class="checkout-field">
+                                <label for="postal_code">Postal Code *</label>
+                                <input
+                                    type="text"
+                                    id="postal_code"
+                                    name="postal_code"
+                                    maxlength="20"
+                                    autocomplete="postal-code"
+                                    required
+                                >
+                            </div>
+
+                            <div class="checkout-field">
+                                <label for="country">Country *</label>
+                                <input
+                                    type="text"
+                                    id="country"
+                                    name="country"
+                                    value="Sri Lanka"
+                                    maxlength="100"
+                                    autocomplete="country-name"
+                                    required
+                                >
+                            </div>
+
+                            <div class="checkout-field full-width">
+                                <label for="customer_note">Delivery Note</label>
+                                <textarea
+                                    id="customer_note"
+                                    name="customer_note"
+                                    rows="3"
+                                    placeholder="Any special delivery instructions? (optional)"
+                                ></textarea>
+                            </div>
+
+                        </div>
+
+                        <p class="order-muted-text" id="delivery-estimate">
+                            Enter your city and district to estimate delivery charges.
+                        </p>
+
+                    </section>
+
+
+                    <!-- PAYMENT METHOD -->
+
+                    <section class="checkout-card">
+
+                        <div class="checkout-section-heading">
+                            <span class="checkout-number">02</span>
+                            <div>
+                                <h2>Payment Method</h2>
+                                <p>Select how you would like to pay.</p>
+                            </div>
+                        </div>
+
+                        <div class="payment-options">
+
+                            <!-- CARD PAYMENT -->
+
+                            <label class="payment-option">
+
+                                <input
+                                    type="radio"
+                                    name="payment_method"
+                                    value="CARD_DEMO"
+                                    id="card-payment"
+                                    checked
+                                    {% if not allow_demo_card %}disabled{% endif %}
+                                >
+
+                                <span class="payment-option-content">
+                                    <span class="payment-option-title">
+                                        Card Payment
+                                    </span>
+
+                                    <span class="payment-option-description">
+                                        Visa or Mastercard
+                                    </span>
+
+                                    <span class="card-brand-labels">
+                                        VISA &nbsp; | &nbsp; MASTERCARD
+                                    </span>
+                                </span>
+
+                            </label>
+
+
+                            <!-- CASH ON DELIVERY -->
+
+                            <label class="payment-option">
+
+                                <input
+                                    type="radio"
+                                    name="payment_method"
+                                    value="COD"
+                                    id="cod-payment"
+                                    {% if not allow_demo_card and allow_cash_on_delivery %}checked{% endif %}
+                                    {% if not allow_cash_on_delivery %}disabled{% endif %}
+                                >
+
+                                <span class="payment-option-content">
+                                    <span class="payment-option-title">
+                                        Cash on Delivery
+                                    </span>
+
+                                    <span class="payment-option-description">
+                                        Pay when your order is delivered.
+                                    </span>
+                                </span>
+
+                            </label>
+
+                        </div>
+
+
+                        <!-- CARD DETAILS -->
+
+                        <div id="card-details-panel" class="card-details-panel">
+
+                            <div class="checkout-fields">
+
+                                <div class="checkout-field full-width">
+                                    <label for="cardholder">Cardholder Name *</label>
+
+                                    <input
+                                        type="text"
+                                        id="cardholder"
+                                        autocomplete="off"
+                                        placeholder="Enter cardholder name"
+                                        maxlength="100"
+                                    >
+                                </div>
+
+                                <div class="checkout-field full-width">
+                                    <label for="bank_name">Bank Name *</label>
+
+                                    <select
+                                        id="bank_name"
+                                        name="bank_name"
+                                        required
+                                    >
+                                        <option value="">Select your bank</option>
+
+                                        <option value="BOC">Bank of Ceylon (BOC)</option>
+                                        <option value="People's Bank">People's Bank</option>
+                                        <option value="Commercial Bank">Commercial Bank of Ceylon</option>
+                                        <option value="Sampath Bank">Sampath Bank</option>
+                                        <option value="HNB">Hatton National Bank (HNB)</option>
+                                        <option value="DFCC">DFCC Bank</option>
+                                        <option value="NDB">National Development Bank (NDB)</option>
+                                        <option value="Seylan Bank">Seylan Bank</option>
+                                        <option value="NTB">Nations Trust Bank (NTB)</option>
+                                        <option value="Pan Asia Bank">Pan Asia Banking Corporation</option>
+                                        <option value="Union Bank">Union Bank of Colombo</option>
+                                        <option value="Amana Bank">Amana Bank</option>
+                                        <option value="Other">Other Bank</option>
+                                    </select>
+                                    
+                                </div>
+
+                                <div class="checkout-field full-width">
+                                    <label for="card_number">Card Number *</label>
+
+                                    <input
+                                        type="text"
+                                        id="card_number"
+                                        inputmode="numeric"
+                                        autocomplete="off"
+                                        maxlength="19"
+                                        placeholder="0000 0000 0000 0000"
+                                    >
+                                </div>
+
+                                <div class="checkout-field">
+                                    <label for="expiry">Expiry Date *</label>
+
+                                    <input
+                                        type="text"
+                                        id="expiry"
+                                        autocomplete="off"
+                                        maxlength="5"
+                                        placeholder="MM/YY"
+                                        aria-describedby="expiry-error"
+                                    >
+
+                                    <small
+                                        id="expiry-error"
+                                        class="field-error"
+                                        role="alert"
+                                        hidden
+                                    ></small>
+                                </div>
+
+                                <div class="checkout-field">
+                                    <label for="cvv">CVV *</label>
+
+                                    <input
+                                        type="password"
+                                        id="cvv"
+                                        inputmode="numeric"
+                                        autocomplete="off"
+                                        maxlength="4"
+                                        placeholder="000"
+                                    >
+                                </div>
+
+                            </div>
+
+                            <p class="card-data-warning">
+                                Demonstration card fields only.
+                            </p>
+
+                        </div>
+
+
+                        <!-- CASH ON DELIVERY INFORMATION -->
+
+                        <div
+                            id="cod-information"
+                            class="cod-information"
+                            hidden
+                        >
+                            <strong>Cash on Delivery selected</strong>
+
+                            <p>
+                                You can pay the delivery person when your
+                                order arrives.
+                            </p>
+                        </div>
+
+                    </section>
+
+
+                    <!-- PLACE ORDER -->
+
+                    <div class="checkout-submit-area">
+
+                        <button
+                            type="submit"
+                            class="order-primary-button checkout-submit-button"
+                            id="place-order-button"
+                        >
+                            Place Order
+                        </button>
+
+                        <p>
+                            Please check your delivery information before
+                            placing your order.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ORDER SUMMARY -->
+
+                <aside class="checkout-summary">
+
+                    <div class="checkout-summary-heading">
+                        <span class="orders-eyebrow">YOUR PURCHASE</span>
+                        <h2>Order Summary</h2>
+                    </div>
+
+                    <div class="checkout-summary-items">
+
+                        {% for item in cart_items %}
+
+                            <div class="checkout-summary-item">
+
+                                <div class="checkout-summary-product">
+                                    <strong>{{ item.product.name }}</strong>
+                                    <span>Quantity: {{ item.quantity }}</span>
+                                </div>
+
+                                <strong class="summary-item-price">
+                                    {{ currency }} {{ item.total_price|price_format }}
+                                </strong>
+
+                            </div>
+
+                        {% empty %}
+
+                            <p class="order-muted-text">
+                                Your cart is empty.
+                            </p>
+
+                        {% endfor %}
+
+                    </div>
+
+                    <div
+                        class="checkout-summary-calculations"
+                        id="checkout-totals"
+                        data-subtotal="{{ subtotal }}"
+                        data-default-shipping="{{ shipping_fee|default:0 }}"
+                        data-tax-rate="{{ tax_rate|default:0 }}"
+                        data-tax-enabled="{{ tax_enabled|yesno:'true,false' }}"
+                        data-free-shipping-threshold="{{ free_shipping_threshold|default:0 }}"
+                        data-currency="{{ currency }}"
+                    >
+
+                        <div class="checkout-summary-row">
+                            <span>Total</span>
+                            <strong id="checkout-subtotal">
+                                {{ currency }} {{ subtotal|price_format }}
+                            </strong>
+                        </div>
+
+                        <div class="checkout-summary-row">
+                            <span>Bank Tax Rate</span>
+                            <strong id="checkout-bank-tax-rate">
+                                0%
+                            </strong>
+                        </div>
+
+                        <div class="checkout-summary-row">
+                            <span>Shipping</span>
+                            <strong id="checkout-shipping">
+                                {{ currency }} {{ shipping_fee|price_format }}
+                            </strong>
+                        </div>
+
+                        <div class="checkout-summary-row">
+                            <span>Tax</span>
+                            <strong id="checkout-tax">
+                                {{ currency }} 0.00
+                            </strong>
+                        </div>
+
+                        <div class="checkout-summary-total">
+                            <span>Total</span>
+                            <strong id="checkout-total">
+                                {{ currency }} {{ total|price_format }}
+                            </strong>
+                        </div>
+
+                    </div>
+
+                    <p class="checkout-summary-note">
+                        Your final order total is recalculated on the server
+                        before the order is created.
+                    </p>
+
+                </aside>
+
+            </div>
+
+        </form>
+
+    </div>
+</section>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const cardPayment = document.getElementById("card-payment");
+    const codPayment = document.getElementById("cod-payment");
+
+    const cardPanel = document.getElementById("card-details-panel");
+    const codPanel = document.getElementById("cod-information");
+
+    const form = document.getElementById("checkout-form");
+
+    const cardholder = document.getElementById("cardholder");
+    const bankName = document.getElementById("bank_name");
+    const cardNumber = document.getElementById("card_number");
+    const expiry = document.getElementById("expiry");
+    const cvv = document.getElementById("cvv");
+    const expiryError = document.getElementById("expiry-error");
+
+    const cityInput = document.getElementById("city");
+    const districtInput = document.getElementById("district");
+    const countryInput = document.getElementById("country");
+
+    const deliveryEstimate = document.getElementById("delivery-estimate");
+
+    const totalsPanel = document.getElementById("checkout-totals");
+
+    const subtotalElement = document.getElementById("checkout-subtotal");
+    const bankTaxRateElement = document.getElementById("checkout-bank-tax-rate");
+    const shippingAmount = document.getElementById("checkout-shipping");
+    const taxAmount = document.getElementById("checkout-tax");
+    const totalAmount = document.getElementById("checkout-total");
+
+    if (!totalsPanel) {
+        return;
+    }
+
+    const subtotalValue = Number(totalsPanel.dataset.subtotal || 0);
+
+    const defaultShipping = Number(
+        totalsPanel.dataset.defaultShipping || 0
+    );
+
+    const freeShippingThreshold = Number(
+        totalsPanel.dataset.freeShippingThreshold || 0
+    );
+
+    const currency = totalsPanel.dataset.currency || "LKR";
+
+    const cardFields = [
+        cardholder,
+        bankName,
+        cardNumber,
+        expiry,
+        cvv
+    ];
+
+
+    /*
+     * BANK RATES
+     *
+     * These rates must match BANK_TAX_RATES in views.py.
+     * They are example project values, not official bank taxes.
+     */
+
+    const bankTaxRates = {
+        "boc": 5,
+        "people's bank": 4,
+        "commercial bank": 3,
+        "sampath bank": 3,
+        "hnb": 3,
+        "dfcc": 2,
+        "ndb": 3,
+        "seylan bank": 3,
+        "ntb": 2,
+        "pan asia bank": 2,
+        "union bank": 2,
+        "amana bank": 2,
+        "other": 0
+    };
+
+
+    function formatMoney(amount) {
+
+        const safeAmount = Number.isFinite(amount) ? amount : 0;
+
+        return currency + " " + safeAmount.toLocaleString("en-US", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+
+    }
+
+
+    function normalizeText(value) {
+
+        return (value || "")
+            .trim()
+            .toLowerCase()
+            .replace(/\s+/g, " ");
+
+    }
+
+
+    // SHIPPING CALCULATION
+
+    function calculateShipping(city, district, country) {
+
+        const normalizedCity = normalizeText(city);
+        const normalizedDistrict = normalizeText(district);
+        const normalizedCountry = normalizeText(country);
+
+        const isSriLanka = [
+            "sri lanka",
+            "srilanka",
+            "lk"
+        ].includes(normalizedCountry);
+
+        // Free shipping applies when the configured threshold is reached.
+
+        if (
+            freeShippingThreshold > 0 &&
+            subtotalValue >= freeShippingThreshold
+        ) {
+            return 0;
+        }
+
+        // International shipping uses the dashboard shipping fee.
+
+        if (!isSriLanka) {
+            return defaultShipping;
+        }
+
+        // Negombo, Katunayake, Seeduwa and Gampaha.
+
+        const nearbyCities = [
+            "negombo",
+            "katunayake",
+            "seeduwa"
+        ];
+
+        if (
+            nearbyCities.includes(normalizedCity) ||
+            normalizedDistrict === "gampaha" ||
+            normalizedDistrict === "gampaha district"
+        ) {
+            return 350;
+        }
+
+        // Colombo and Kalutara.
+
+        if (
+            normalizedDistrict === "colombo" ||
+            normalizedDistrict === "colombo district" ||
+            normalizedDistrict === "kalutara" ||
+            normalizedDistrict === "kalutara district"
+        ) {
+            return 450;
+        }
+
+        // Puttalam, Kurunegala and Kegalle.
+
+        const mediumDistanceDistricts = [
+            "puttalam",
+            "puttalam district",
+            "kurunegala",
+            "kurunegala district",
+            "kegalle",
+            "kegalle district"
+        ];
+
+        if (mediumDistanceDistricts.includes(normalizedDistrict)) {
+            return 600;
+        }
+
+        // Other Sri Lankan districts.
+
+        return 750;
+
+    }
+
+
+    // BANK TAX RATE
+
+    function getBankTaxRate() {
+
+        if (!cardPayment.checked) {
+            return 0;
+        }
+
+        const selectedBank = normalizeText(bankName.value);
+
+        if (!selectedBank) {
+            return 0;
+        }
+
+        return bankTaxRates[selectedBank] ?? 0;
+
+    }
+
+
+    // TAX CALCULATION
+
+    function calculateTax() {
+
+        // Bank rate applies only to card payments.
+
+        if (!cardPayment.checked) {
+            return 0;
+        }
+
+        const selectedRate = getBankTaxRate();
+
+        const tax = subtotalValue * selectedRate / 100;
+
+        return Math.round(
+            (tax + Number.EPSILON) * 100
+        ) / 100;
+
+    }
+
+
+    // UPDATE ORDER TOTALS
+
+    function updateOrderTotals() {
+
+        const shipping = calculateShipping(
+            cityInput.value,
+            districtInput.value,
+            countryInput.value
+        );
+
+        const selectedBankTaxRate = getBankTaxRate();
+
+        const tax = calculateTax();
+
+        const total = subtotalValue + shipping + tax;
+
+        subtotalElement.textContent = formatMoney(subtotalValue);
+
+        bankTaxRateElement.textContent =
+            selectedBankTaxRate.toFixed(0) + "%";
+
+        shippingAmount.textContent = formatMoney(shipping);
+
+        taxAmount.textContent = formatMoney(tax);
+
+        totalAmount.textContent = formatMoney(total);
+
+
+        // DELIVERY ESTIMATE MESSAGE
+
+        const city = cityInput.value.trim();
+        const district = districtInput.value.trim();
+
+        const normalizedCountry = normalizeText(countryInput.value);
+
+        const isSriLanka = [
+            "sri lanka",
+            "srilanka",
+            "lk"
+        ].includes(normalizedCountry);
+
+        if (!city && !district) {
+
+            deliveryEstimate.textContent =
+                "Enter your city and district to estimate delivery charges.";
+
+        } else if (
+            isSriLanka &&
+            freeShippingThreshold > 0 &&
+            subtotalValue >= freeShippingThreshold
+        ) {
+
+            deliveryEstimate.textContent =
+                "You qualify for free shipping.";
+
+        } else {
+
+            deliveryEstimate.textContent =
+                "Estimated delivery charge: " + formatMoney(shipping);
+
+        }
+
+    }
+
+
+    // PAYMENT DISPLAY
+
+    function updatePaymentDisplay() {
+
+        const usingCard = cardPayment.checked;
+
+        cardPanel.hidden = !usingCard;
+        codPanel.hidden = usingCard;
+
+        cardFields.forEach(function (field) {
+
+            field.disabled = !usingCard;
+
+            if (!usingCard) {
+                field.value = "";
+            }
+
+        });
+
+        bankName.required = usingCard;
+        cardholder.required = usingCard;
+        cardNumber.required = usingCard;
+        expiry.required = usingCard;
+        cvv.required = usingCard;
+
+        expiryError.hidden = true;
+        expiryError.textContent = "";
+
+        expiry.setCustomValidity("");
+
+        updateOrderTotals();
+
+    }
+
+
+    // FORMAT CARD NUMBER FOR DEMONSTRATION DISPLAY
+
+    cardNumber.addEventListener("input", function () {
+
+        let digits = cardNumber.value
+            .replace(/\D/g, "")
+            .slice(0, 16);
+
+        cardNumber.value =
+            digits.match(/.{1,4}/g)?.join(" ") || "";
+
+    });
+
+
+    // FORMAT EXPIRY DATE AS MM/YY
+
+    expiry.addEventListener("input", function () {
+
+        let digits = expiry.value
+            .replace(/\D/g, "")
+            .slice(0, 4);
+
+        if (digits.length > 2) {
+
+            expiry.value =
+                digits.slice(0, 2) + "/" + digits.slice(2);
+
+        } else {
+
+            expiry.value = digits;
+
+        }
+
+        expiry.setCustomValidity("");
+        expiryError.hidden = true;
+        expiryError.textContent = "";
+
+    });
+
+
+    // CVV INPUT
+
+    cvv.addEventListener("input", function () {
+
+        cvv.value = cvv.value
+            .replace(/\D/g, "")
+            .slice(0, 4);
+
+    });
+
+
+    // VALIDATE EXPIRY DATE
+
+    function validateExpiry() {
+
+        const value = expiry.value.trim();
+
+        const expiryMatch =
+            value.match(/^(\d{2})\/(\d{2})$/);
+
+        if (!expiryMatch) {
+            return "Enter the expiry date in MM/YY format.";
+        }
+
+        const month = Number(expiryMatch[1]);
+        const year = 2000 + Number(expiryMatch[2]);
+
+        if (month < 1 || month > 12) {
+            return "Enter a valid expiry month.";
+        }
+
+        const today = new Date();
+
+        const currentYear = today.getFullYear();
+        const currentMonth = today.getMonth() + 1;
+
+        if (
+            year < currentYear ||
+            (year === currentYear && month < currentMonth)
+        ) {
+            return "This expiry date is in the past.";
+        }
+
+        return "";
+
+    }
+
+
+    expiry.addEventListener("blur", function () {
+
+        if (!cardPayment.checked || !expiry.value.trim()) {
+            return;
+        }
+
+        const error = validateExpiry();
+
+        if (error) {
+            expiryError.textContent = error;
+            expiryError.hidden = false;
+        }
+
+    });
+
+
+    // UPDATE SHIPPING WHEN DELIVERY LOCATION CHANGES
+
+    cityInput.addEventListener("input", updateOrderTotals);
+    districtInput.addEventListener("input", updateOrderTotals);
+    countryInput.addEventListener("input", updateOrderTotals);
+
+
+    // UPDATE TAX WHEN BANK CHANGES
+
+    bankName.addEventListener("change", updateOrderTotals);
+
+
+    // PAYMENT SELECTION
+
+    cardPayment.addEventListener("change", updatePaymentDisplay);
+    codPayment.addEventListener("change", updatePaymentDisplay);
+
+
+    // FORM VALIDATION
+
+    form.addEventListener("submit", function (event) {
+
+        if (subtotalValue <= 0) {
+
+            event.preventDefault();
+
+            alert("Your cart is empty. Please add products before placing an order.");
+
+            return;
+        }
+
+        if (!cardPayment.checked) {
+            return;
+        }
+
+        if (cardholder.value.trim().length < 2) {
+
+            event.preventDefault();
+
+            alert("Please enter the cardholder name.");
+
+            cardholder.focus();
+
+            return;
+        }
+
+        if (!bankName.value.trim()) {
+
+            event.preventDefault();
+
+            alert("Please select your bank.");
+
+            bankName.focus();
+
+            return;
+        }
+
+        const cardDigits = cardNumber.value.replace(/\D/g, "");
+
+        if (cardDigits.length !== 16) {
+
+            event.preventDefault();
+
+            alert("Please enter a 16-digit demonstration card number.");
+
+            cardNumber.focus();
+
+            return;
+        }
+
+        if (!/^\d{3,4}$/.test(cvv.value)) {
+
+            event.preventDefault();
+
+            alert("Please enter a valid demonstration CVV.");
+
+            cvv.focus();
+
+            return;
+        }
+
+        const expiryValidation = validateExpiry();
+
+        if (expiryValidation) {
+
+            event.preventDefault();
+
+            expiryError.textContent = expiryValidation;
+            expiryError.hidden = false;
+
+            expiry.setCustomValidity(expiryValidation);
+            expiry.reportValidity();
+
+            expiry.focus();
+
+            return;
+        }
+
+    });
+
+
+    // INITIAL DISPLAY
+
+    updatePaymentDisplay();
+
+});
+</script>
+
+{% endblock %}

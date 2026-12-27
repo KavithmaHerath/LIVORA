@@ -1,0 +1,601 @@
+{% extends "base.html" %}
+{% load static %}
+{% load price_format %}
+
+{% block title %}Shop | LIVORA{% endblock %}
+
+{% block content %}
+
+<main class="livora-shop">
+
+    <!-- PAGE HEADING -->
+    <section class="shop-intro">
+
+        <div class="shop-container">
+
+            <span class="shop-overline">THE LIVORA COLLECTION</span>
+
+            <h1>Shop Our Collection</h1>
+
+            <p>Discover timeless designs and thoughtful details for everyday living.</p>
+
+        </div>
+
+    </section>
+
+
+    <section class="shop-container shop-main">
+
+        <!-- SEARCH AND SORT -->
+        <div class="shop-topbar">
+
+            <form method="GET" class="shop-search">
+
+                <input
+                    type="search"
+                    name="q"
+                    placeholder="Search products..."
+                    value="{{ search_query }}"
+                    aria-label="Search products"
+                >
+
+                <input type="hidden" name="category" value="{{ selected_category }}">
+                <input type="hidden" name="min_price" value="{{ min_price }}">
+                <input type="hidden" name="max_price" value="{{ max_price }}">
+                <input type="hidden" name="sort" value="{{ sort_by }}">
+                <input type="hidden" name="reviews" value="{{ review_filter }}">
+                <input type="hidden" name="availability" value="{{ availability }}">
+                <input type="hidden" name="new_arrivals" value="{{ new_arrivals }}">
+                <input type="hidden" name="discounted" value="{{ discounted }}">
+
+                <button type="submit" aria-label="Search">
+                    Search
+                </button>
+
+            </form>
+
+
+            <form method="GET" class="shop-sort">
+
+                <input type="hidden" name="q" value="{{ search_query }}">
+                <input type="hidden" name="category" value="{{ selected_category }}">
+                <input type="hidden" name="min_price" value="{{ min_price }}">
+                <input type="hidden" name="max_price" value="{{ max_price }}">
+                <input type="hidden" name="reviews" value="{{ review_filter }}">
+                <input type="hidden" name="availability" value="{{ availability }}">
+                <input type="hidden" name="new_arrivals" value="{{ new_arrivals }}">
+                <input type="hidden" name="discounted" value="{{ discounted }}">
+
+                <label for="shop-sort">Sort by</label>
+
+                <select
+                    name="sort"
+                    id="shop-sort"
+                    onchange="this.form.submit()"
+                >
+
+                    <option value="newest" {% if sort_by == "newest" %}selected{% endif %}>
+                        Newest
+                    </option>
+
+                    <option value="popular" {% if sort_by == "popular" %}selected{% endif %}>
+                        Most popular
+                    </option>
+
+                    <option value="price_low" {% if sort_by == "price_low" %}selected{% endif %}>
+                        Price: low to high
+                    </option>
+
+                    <option value="price_high" {% if sort_by == "price_high" %}selected{% endif %}>
+                        Price: high to low
+                    </option>
+
+                    <option value="name" {% if sort_by == "name" %}selected{% endif %}>
+                        Product name
+                    </option>
+
+                </select>
+
+            </form>
+
+        </div>
+
+
+        <!-- RESULTS HEADING -->
+        <div class="shop-results-heading">
+
+            <div>
+
+                <span class="shop-overline">OUR PRODUCTS</span>
+
+                <h2>Explore the collection</h2>
+
+            </div>
+
+            <span class="shop-result-count">
+                {{ total_products }} products
+            </span>
+
+        </div>
+
+
+        <!-- SHOP LAYOUT -->
+        <div class="shop-layout">
+
+            <!-- FILTER SIDEBAR -->
+            <aside class="shop-sidebar">
+
+                <div class="filter-heading">
+
+                    <h3>Filters</h3>
+
+                    <a href="{% url 'products:shop' %}">
+                        Reset
+                    </a>
+
+                </div>
+
+
+                <form method="GET" id="shop-filter-form">
+
+                    <input type="hidden" name="q" value="{{ search_query }}">
+                    <input type="hidden" name="sort" value="{{ sort_by }}">
+
+
+                    <!-- CATEGORIES -->
+                    <div class="filter-group">
+
+                        <h4>Categories</h4>
+
+                        <a
+                            href="{% url 'products:shop' %}"
+                            class="filter-category {% if not selected_category %}active{% endif %}"
+                        >
+                            All products
+                        </a>
+
+                        {% for category in categories %}
+
+                            <a
+                                href="?category={{ category.slug }}&q={{ search_query|urlencode }}"
+                                class="filter-category {% if selected_category == category.slug %}active{% endif %}"
+                            >
+                                {{ category.name }}
+                            </a>
+
+                        {% endfor %}
+
+                    </div>
+
+
+                    <!-- PRICE -->
+                    <div class="filter-group">
+
+                        <h4>Price range</h4>
+
+                        <div class="price-inputs">
+
+                            <div>
+
+                                <label for="min_price">Minimum</label>
+
+                                <input
+                                    type="number"
+                                    id="min_price"
+                                    name="min_price"
+                                    min="0"
+                                    step="0.01"
+                                    value="{{ min_price }}"
+                                    placeholder="0"
+                                >
+
+                            </div>
+
+
+                            <div>
+
+                                <label for="max_price">Maximum</label>
+
+                                <input
+                                    type="number"
+                                    id="max_price"
+                                    name="max_price"
+                                    min="0"
+                                    step="0.01"
+                                    value="{{ max_price }}"
+                                    placeholder="Any"
+                                >
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- REVIEWS -->
+                    <div class="filter-group">
+
+                        <h4>Customer reviews</h4>
+
+                        <select name="reviews" id="reviews-filter">
+
+                            <option value="" {% if not review_filter %}selected{% endif %}>
+                                All products
+                            </option>
+
+                            <option value="with_reviews" {% if review_filter == "with_reviews" %}selected{% endif %}>
+                                Products with reviews
+                            </option>
+
+                            <option value="5_plus" {% if review_filter == "5_plus" %}selected{% endif %}>
+                                5 stars
+                            </option>
+
+                            <option value="4_plus" {% if review_filter == "4_plus" %}selected{% endif %}>
+                                4 stars and above
+                            </option>
+
+                            <option value="3_plus" {% if review_filter == "3_plus" %}selected{% endif %}>
+                                3 stars and above
+                            </option>
+
+                            <option value="2_plus" {% if review_filter == "2_plus" %}selected{% endif %}>
+                                2 stars and above
+                            </option>
+
+                            <option value="1_plus" {% if review_filter == "1_plus" %}selected{% endif %}>
+                                1 star and above
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- AVAILABILITY -->
+                    <div class="filter-group">
+
+                        <h4>Availability</h4>
+
+                        <label class="filter-choice">
+
+                            <input
+                                type="radio"
+                                name="availability"
+                                value=""
+                                {% if not availability %}checked{% endif %}
+                            >
+
+                            <span>All products</span>
+
+                        </label>
+
+
+                        <label class="filter-choice">
+
+                            <input
+                                type="radio"
+                                name="availability"
+                                value="in_stock"
+                                {% if availability == "in_stock" %}checked{% endif %}
+                            >
+
+                            <span>In stock</span>
+
+                        </label>
+
+
+                        <label class="filter-choice">
+
+                            <input
+                                type="radio"
+                                name="availability"
+                                value="out_of_stock"
+                                {% if availability == "out_of_stock" %}checked{% endif %}
+                            >
+
+                            <span>Out of stock</span>
+
+                        </label>
+
+                    </div>
+
+
+                    <!-- COLLECTIONS -->
+                    <div class="filter-group">
+
+                        <h4>Collections</h4>
+
+                        <label class="filter-choice">
+
+                            <input
+                                type="checkbox"
+                                name="new_arrivals"
+                                value="1"
+                                {% if new_arrivals == "1" %}checked{% endif %}
+                            >
+
+                            <span>New arrivals</span>
+
+                        </label>
+
+
+                        <label class="filter-choice">
+
+                            <input
+                                type="checkbox"
+                                name="discounted"
+                                value="1"
+                                {% if discounted == "1" %}checked{% endif %}
+                            >
+
+                            <span>Special offers</span>
+
+                        </label>
+
+                    </div>
+
+
+                    <button type="submit" class="filter-apply">
+                        Apply filters
+                    </button>
+
+
+                    <a href="{% url 'products:shop' %}" class="filter-reset">
+                        Clear all filters
+                    </a>
+
+                </form>
+
+            </aside>
+
+
+            <!-- PRODUCT RESULTS -->
+            <div class="shop-results">
+
+                <div class="shop-product-grid">
+
+                    {% for product in products %}
+
+                        <article class="product-card">
+
+                            <!-- PRODUCT IMAGE -->
+                            <a
+                                href="{% url 'products:product_detail' product.slug %}"
+                                class="product-card-image"
+                            >
+
+                                {% if product.image %}
+
+                                    <img
+                                        src="{{ product.image.url }}"
+                                        alt="{{ product.name }}"
+                                        loading="lazy"
+                                    >
+
+                                {% else %}
+
+                                    <div class="product-placeholder">
+                                        <span>LIVORA</span>
+                                    </div>
+
+                                {% endif %}
+
+
+<div class="product-badges">
+
+    {% if product.is_featured %}
+        <span class="product-badge featured-badge">
+            Featured
+        </span>
+    {% endif %}
+
+    {% if product.discount_percentage > 0 %}
+        <span class="product-badge sale-badge">
+            {{ product.discount_percentage }}% OFF
+        </span>
+    {% endif %}
+
+</div>
+
+                            </a>
+
+
+                            <!-- PRODUCT DETAILS -->
+                            <div class="product-card-content">
+
+                                <span class="product-category">
+                                    {{ product.category.name }}
+                                </span>
+
+
+                                <h3>
+
+                                    <a href="{% url 'products:product_detail' product.slug %}">
+                                        {{ product.name }}
+                                    </a>
+
+                                </h3>
+
+
+                                <p class="product-description">
+                                    {{ product.short_description|truncatechars:90 }}
+                                </p>
+
+
+                                <!-- REVIEWS -->
+                                <div class="product-reviews">
+
+                                    {% if product.review_count > 0 %}
+
+                                        <span class="review-stars" aria-label="Customer reviews">
+                                            ★★★★★
+                                        </span>
+
+                                        <span>
+
+                                            {{ product.review_count }}
+
+                                            {% if product.review_count == 1 %}
+                                                review
+                                            {% else %}
+                                                reviews
+                                            {% endif %}
+
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="no-reviews">
+                                            No reviews yet
+                                        </span>
+
+                                    {% endif %}
+
+                                </div>
+
+
+                                <!-- PRICE -->
+                                <div class="product-price">
+
+                                    <strong>
+                                        LKR {{ product.price|price_format }}
+                                    </strong>
+
+                                    {% if product.discount_percentage > 0 %}
+
+                                        <del>
+                                            LKR {{ product.compare_at_price|price_format }}
+                                        </del>
+
+                                    {% endif %}
+
+                                </div>
+
+
+                                <!-- STOCK STATUS -->
+                                <div class="product-stock">
+
+                                    {% if product.is_in_stock %}
+
+                                        <span class="in-stock">
+                                            In stock
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="out-of-stock">
+                                            Out of stock
+                                        </span>
+
+                                    {% endif %}
+
+                                </div>
+
+
+                                <!-- VIEW PRODUCT -->
+                                <a
+                                    href="{% url 'products:product_detail' product.slug %}"
+                                    class="product-action"
+                                >
+
+                                    View product
+
+                                    <span aria-hidden="true">→</span>
+
+                                </a>
+
+                            </div>
+
+                        </article>
+
+                    {% empty %}
+
+                        <!-- EMPTY RESULTS -->
+                        <div class="shop-empty">
+
+                            <div class="empty-icon">⌕</div>
+
+                            <h3>No products found</h3>
+
+                            <p>
+                                We couldn't find any products matching your search.
+                                Try adjusting your search or filters.
+                            </p>
+
+                            <a href="{% url 'products:shop' %}" class="empty-button">
+                                Browse all products
+                            </a>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+
+                <!-- PAGINATION -->
+                {% if page_obj.has_other_pages %}
+
+                    <nav class="shop-pagination" aria-label="Product pages">
+
+                        {% if page_obj.has_previous %}
+
+                            <a
+                                href="?page={{ page_obj.previous_page_number }}&q={{ search_query|urlencode }}&category={{ selected_category|urlencode }}&sort={{ sort_by|urlencode }}&min_price={{ min_price|urlencode }}&max_price={{ max_price|urlencode }}&reviews={{ review_filter|urlencode }}&availability={{ availability|urlencode }}&new_arrivals={{ new_arrivals|urlencode }}&discounted={{ discounted|urlencode }}"
+                                class="pagination-btn"
+                                aria-label="Previous page"
+                            >
+                                <span aria-hidden="true">&larr;</span>
+                                Previous
+                            </a>
+
+                        {% else %}
+
+                            <span class="pagination-btn disabled" aria-disabled="true">
+                                <span aria-hidden="true">&larr;</span>
+                                Previous
+                            </span>
+
+                        {% endif %}
+
+
+                        <span class="pagination-info">
+                            Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+                        </span>
+
+
+                        {% if page_obj.has_next %}
+
+                            <a
+                                href="?page={{ page_obj.next_page_number }}&q={{ search_query|urlencode }}&category={{ selected_category|urlencode }}&sort={{ sort_by|urlencode }}&min_price={{ min_price|urlencode }}&max_price={{ max_price|urlencode }}&reviews={{ review_filter|urlencode }}&availability={{ availability|urlencode }}&new_arrivals={{ new_arrivals|urlencode }}&discounted={{ discounted|urlencode }}"
+                                class="pagination-btn"
+                                aria-label="Next page"
+                            >
+                                Next
+                                <span aria-hidden="true">&rarr;</span>
+                            </a>
+
+                        {% else %}
+
+                            <span class="pagination-btn disabled" aria-disabled="true">
+                                Next
+                                <span aria-hidden="true">&rarr;</span>
+                            </span>
+
+                        {% endif %}
+
+                    </nav>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+{% endblock %}

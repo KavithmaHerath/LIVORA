@@ -1,0 +1,66 @@
+
+{% extends "base.html" %}
+
+{% block title %}Create Manager | LIVORA{% endblock %}
+
+{% block content %}
+
+<section class="register-wrapper">
+
+    <div class="register-heading">
+        <span class="eyebrow">ADMINISTRATION</span>
+
+        <h1>Create manager account.</h1>
+
+        <p>
+            Add a new manager to the LIVORA operations team.
+        </p>
+    </div>
+
+    <div class="register-card">
+
+        <form method="POST" class="auth-form">
+
+            {% csrf_token %}
+
+            {% for field in form %}
+
+                <div class="field">
+
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                    </label>
+
+                    {{ field }}
+
+                    {% for error in field.errors %}
+                        <small class="field-error">
+                            {{ error }}
+                        </small>
+                    {% endfor %}
+
+                </div>
+
+            {% endfor %}
+
+            {% if form.non_field_errors %}
+                <div class="form-error">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <button type="submit" class="primary-button">
+                Create manager account →
+            </button>
+
+            <a href="{% url 'staff_list' %}" class="cancel-link">
+                Cancel
+            </a>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

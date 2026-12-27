@@ -1,0 +1,2132 @@
+/* =========================================================
+   LIVORA ABOUT PAGE - ENHANCED ANIMATIONS
+========================================================= */
+
+.livora-about {
+    --about-bg: #F8F6F2;
+    --about-card: #FFFFFF;
+    --about-text: #302820;
+    --about-muted: #82776D;
+    --about-button: #76533F;
+    --about-button-hover: #5D4031;
+    --about-copper: #B78362;
+    --about-border: #E9E2DA;
+    --about-soft: #F1ECE5;
+
+    width: 100%;
+    padding-bottom: 75px;
+    background: var(--about-bg);
+    color: var(--about-text);
+    overflow: hidden;
+}
+
+.livora-about * {
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   ANIMATION BASE
+========================================================= */
+
+@keyframes aboutFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(45px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes aboutFadeDown {
+    from {
+        opacity: 0;
+        transform: translateY(-25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes aboutFadeLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-45px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes aboutFadeRight {
+    from {
+        opacity: 0;
+        transform: translateX(45px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes aboutZoom {
+    from {
+        opacity: 0;
+        transform: scale(1.12);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes aboutFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes aboutRotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes aboutPulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 rgba(183, 131, 98, 0);
+    }
+    50% {
+        transform: scale(1.08);
+        box-shadow: 0 0 22px rgba(183, 131, 98, 0.25);
+    }
+}
+
+@keyframes aboutShimmer {
+    0% {
+        background-position: -200% center;
+    }
+    100% {
+        background-position: 200% center;
+    }
+}
+
+@keyframes aboutLineGrow {
+    from {
+        transform: scaleX(0);
+        transform-origin: left;
+    }
+    to {
+        transform: scaleX(1);
+        transform-origin: left;
+    }
+}
+
+@keyframes aboutSoftReveal {
+    from {
+        opacity: 0;
+        clip-path: inset(0 0 100% 0);
+    }
+    to {
+        opacity: 1;
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+
+/* =========================================================
+   SHARED ELEMENTS
+========================================================= */
+
+.livora-about .about-eyebrow {
+    display: inline-block;
+    margin-bottom: 14px;
+    color: var(--about-copper);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    animation: aboutFadeDown 0.8s ease both;
+}
+
+.livora-about .about-body-copy {
+    color: var(--about-muted);
+    font-size: 14px;
+    line-height: 1.95;
+}
+
+.livora-about .about-body-copy p {
+    margin: 0 0 15px;
+}
+
+.livora-about .about-body-copy p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.livora-about .about-hero {
+    position: relative;
+    width: 100%;
+    min-height: 430px;
+    padding: 55px max(7%, calc((100% - 1200px) / 2));
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: center;
+    gap: 65px;
+    background: var(--about-soft);
+}
+
+.livora-about .about-hero-copy {
+    max-width: 560px;
+    animation: aboutFadeLeft 1s ease both;
+}
+
+.livora-about .about-hero h1 {
+    margin: 0 0 20px;
+    color: var(--about-text);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(37px, 4.5vw, 53px);
+    font-weight: 400;
+    line-height: 1.15;
+    animation: aboutFadeUp 1s 0.2s ease both;
+}
+
+.livora-about .about-hero-copy > p {
+    margin: 0;
+    color: var(--about-muted);
+    font-size: 14px;
+    line-height: 1.95;
+    animation: aboutFadeUp 1s 0.4s ease both;
+}
+
+.livora-about .about-hero-link,
+.livora-about .about-shop-link,
+.livora-about .about-closing-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 26px;
+    color: var(--about-button);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+        color 0.3s ease,
+        gap 0.3s ease,
+        transform 0.3s ease;
+    animation: aboutFadeUp 1s 0.6s ease both;
+}
+
+.livora-about .about-hero-link:hover,
+.livora-about .about-shop-link:hover,
+.livora-about .about-closing-link:hover {
+    color: var(--about-copper);
+    gap: 20px;
+    transform: translateX(4px);
+}
+
+.livora-about .about-hero-media {
+    position: relative;
+    width: 100%;
+    max-width: 450px;
+    height: 340px;
+    justify-self: end;
+    overflow: hidden;
+    background: #E8DFD5;
+    animation: aboutZoom 1.2s ease both;
+}
+
+.livora-about .about-hero-media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.13),
+        transparent 55%
+    );
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+}
+
+.livora-about .about-hero-media:hover::after {
+    opacity: 0.3;
+}
+
+.livora-about .about-hero-media img,
+.livora-about .about-difference-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+.livora-about .about-hero-media:hover img,
+.livora-about .about-difference-media:hover img {
+    transform: scale(1.09);
+}
+
+.livora-about .about-image-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #E9E1D7;
+    color: rgba(118, 83, 63, 0.4);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 34px;
+    letter-spacing: 7px;
+}
+
+
+/* =========================================================
+   STORY
+========================================================= */
+
+.livora-about .about-story {
+    width: min(1050px, 86%);
+    margin: 95px auto;
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 80px;
+}
+
+.livora-about .about-story-heading {
+    animation: aboutFadeLeft 1s ease both;
+}
+
+.livora-about .about-story-heading h2,
+.livora-about .about-purpose-heading h2,
+.livora-about .about-values-heading h2,
+.livora-about .about-team-heading h2 {
+    margin: 0;
+    color: var(--about-text);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 35px;
+    font-weight: 400;
+    line-height: 1.3;
+}
+
+.livora-about .about-story-heading h2 em,
+.livora-about .about-purpose-heading h2 em,
+.livora-about .about-values-heading h2 em,
+.livora-about .about-team-heading h2 em {
+    color: var(--about-copper);
+    font-weight: 400;
+}
+
+.livora-about .about-story-content {
+    position: relative;
+    padding: 15px 0 0 25px;
+    border-left: 1px solid var(--about-border);
+    animation: aboutFadeRight 1s 0.2s ease both;
+}
+
+.livora-about .about-story-mark {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--about-copper);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 48px;
+    line-height: 0.8;
+    animation: aboutFloat 4s ease-in-out infinite;
+}
+
+
+/* =========================================================
+   PURPOSE
+========================================================= */
+
+.livora-about .about-purpose {
+    padding: 75px 7%;
+    background: #F1ECE5;
+}
+
+.livora-about .about-purpose-heading {
+    width: min(1100px, 100%);
+    margin: 0 auto 38px;
+    animation: aboutFadeUp 0.9s ease both;
+}
+
+.livora-about .about-purpose-heading h2 {
+    font-size: 34px;
+}
+
+.livora-about .about-purpose-heading > p {
+    max-width: 500px;
+    margin: 15px 0 0;
+    color: var(--about-muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.livora-about .about-purpose-grid {
+    width: min(1100px, 100%);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.livora-about .about-purpose-card {
+    position: relative;
+    min-height: 245px;
+    padding: 32px;
+    overflow: hidden;
+    border: 1px solid rgba(233, 226, 218, 0.9);
+    background: var(--about-card);
+    transition:
+        transform 0.45s ease,
+        box-shadow 0.45s ease,
+        border-color 0.45s ease;
+    animation: aboutFadeUp 0.9s ease both;
+}
+
+.livora-about .about-purpose-card:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.livora-about .about-purpose-card:hover {
+    transform: translateY(-10px);
+    border-color: rgba(183, 131, 98, 0.55);
+    box-shadow: 0 20px 40px rgba(48, 40, 32, 0.1);
+}
+
+.livora-about .about-purpose-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--about-copper);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s ease;
+}
+
+.livora-about .about-purpose-card:hover::before {
+    transform: scaleX(1);
+}
+
+.livora-about .about-card-symbol {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--about-soft);
+    color: var(--about-copper);
+    font-size: 19px;
+    transition:
+        transform 0.6s ease,
+        background 0.4s ease,
+        color 0.4s ease;
+}
+
+.livora-about .about-purpose-card:hover .about-card-symbol {
+    transform: rotate(45deg) scale(1.15);
+    background: var(--about-brown);
+    color: #FFFFFF;
+}
+
+.livora-about .about-purpose-card h3 {
+    margin: 0 0 12px;
+    color: var(--about-text);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 23px;
+    font-weight: 400;
+    transition: color 0.3s ease;
+}
+
+.livora-about .about-purpose-card:hover h3 {
+    color: var(--about-copper);
+}
+
+
+/* =========================================================
+   WHY LIVORA
+========================================================= */
+
+.livora-about .about-difference {
+    width: min(1100px, 86%);
+    margin: 100px auto;
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    align-items: center;
+    gap: 75px;
+}
+
+.livora-about .about-difference-media {
+    position: relative;
+    width: 100%;
+    height: 360px;
+    overflow: hidden;
+    background: #E9E1D7;
+    animation: aboutFadeLeft 1s ease both;
+}
+
+.livora-about .about-difference-media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgba(183, 131, 98, 0.3);
+    transform: scale(0.94);
+    opacity: 0;
+    transition:
+        transform 0.5s ease,
+        opacity 0.5s ease;
+    pointer-events: none;
+}
+
+.livora-about .about-difference-media:hover::after {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.livora-about .about-difference-content {
+    animation: aboutFadeRight 1s 0.2s ease both;
+}
+
+.livora-about .about-difference-content h2 {
+    margin: 0 0 23px;
+    color: var(--about-text);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 36px;
+    font-weight: 400;
+    line-height: 1.3;
+}
+
+.livora-about .about-difference-content h2 em {
+    color: var(--about-copper);
+    font-weight: 400;
+}
+
+
+/* =========================================================
+   VALUES
+========================================================= */
+
+.livora-about .about-values {
+    width: min(1100px, 86%);
+    margin: 0 auto 100px;
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    align-items: center;
+    gap: 65px;
+}
+
+.livora-about .about-values-heading {
+    animation: aboutFadeLeft 1s ease both;
+}
+
+.livora-about .about-values-content {
+    position: relative;
+    min-height: 200px;
+    padding: 35px;
+    overflow: hidden;
+    border: 1px solid var(--about-border);
+    background: var(--about-card);
+    animation: aboutFadeRight 1s 0.2s ease both;
+    transition:
+        transform 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+.livora-about .about-values-content:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 35px rgba(48, 40, 32, 0.07);
+}
+
+.livora-about .about-values-decoration {
+    margin-bottom: 23px;
+    color: rgba(183, 131, 98, 0.45);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 5px;
+    transition: letter-spacing 0.5s ease, color 0.5s ease;
+}
+
+.livora-about .about-values-content:hover .about-values-decoration {
+    letter-spacing: 9px;
+    color: var(--about-copper);
+}
+
+
+/* =========================================================
+   TEAM
+========================================================= */
+
+.livora-about .about-team {
+    width: min(1100px, 86%);
+    margin: 0 auto 100px;
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    align-items: center;
+    gap: 65px;
+}
+
+.livora-about .about-team-heading {
+    animation: aboutFadeLeft 1s ease both;
+}
+
+.livora-about .about-team-content {
+    position: relative;
+    padding: 35px;
+    overflow: hidden;
+    background: #76533F;
+    color: #FFFFFF;
+    animation: aboutFadeRight 1s 0.2s ease both;
+    transition:
+        transform 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+.livora-about .about-team-content::before {
+    content: "";
+    position: absolute;
+    top: -100%;
+    left: -50%;
+    width: 40%;
+    height: 300%;
+    transform: rotate(25deg);
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.12),
+        transparent
+    );
+    transition: left 0.8s ease;
+    pointer-events: none;
+}
+
+.livora-about .about-team-content:hover::before {
+    left: 120%;
+}
+
+.livora-about .about-team-content:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 18px 40px rgba(48, 40, 32, 0.17);
+}
+
+.livora-about .about-team-icon {
+    margin-bottom: 18px;
+    color: #D8B69B;
+    font-size: 25px;
+    display: inline-block;
+    animation: aboutRotate 12s linear infinite;
+}
+
+.livora-about .about-team-content h3 {
+    margin: 0 0 15px;
+    color: #FFFFFF;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 25px;
+    font-weight: 400;
+}
+
+.livora-about .about-team-content .about-body-copy {
+    color: rgba(255, 255, 255, 0.78);
+}
+
+
+/* =========================================================
+   CLOSING
+========================================================= */
+
+.livora-about .about-closing {
+    position: relative;
+    padding: 65px 7%;
+    overflow: hidden;
+    background: var(--about-soft);
+    text-align: center;
+}
+
+.livora-about .about-closing::before,
+.livora-about .about-closing::after {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border: 1px solid rgba(183, 131, 98, 0.2);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.livora-about .about-closing::before {
+    top: -100px;
+    left: -80px;
+    animation: aboutFloat 7s ease-in-out infinite;
+}
+
+.livora-about .about-closing::after {
+    right: -80px;
+    bottom: -100px;
+    animation: aboutFloat 8s 1s ease-in-out infinite;
+}
+
+.livora-about .about-closing h2 {
+    margin: 0;
+    color: var(--about-text);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 37px;
+    font-weight: 400;
+    animation: aboutFadeUp 1s ease both;
+}
+
+.livora-about .about-closing h2 em {
+    display: inline-block;
+    color: var(--about-copper);
+    font-weight: 400;
+    animation: aboutFadeUp 1s 0.2s ease both;
+}
+
+.livora-about .about-closing > p {
+    margin: 13px 0 0;
+    color: var(--about-muted);
+    font-size: 13px;
+    animation: aboutFadeUp 1s 0.4s ease both;
+}
+
+.livora-about .about-closing-link {
+    margin-top: 22px;
+    animation: aboutFadeUp 1s 0.6s ease both;
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 850px) {
+
+    .livora-about .about-hero {
+        gap: 35px;
+        padding-left: 6%;
+        padding-right: 6%;
+    }
+
+    .livora-about .about-hero-media {
+        height: 290px;
+    }
+
+    .livora-about .about-story,
+    .livora-about .about-values,
+    .livora-about .about-team {
+        gap: 35px;
+    }
+
+    .livora-about .about-difference {
+        gap: 40px;
+    }
+
+    .livora-about .about-difference-media {
+        height: 310px;
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 650px) {
+
+    .livora-about {
+        padding-bottom: 45px;
+    }
+
+    .livora-about .about-hero {
+        padding: 45px 6%;
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .livora-about .about-hero h1 {
+        font-size: 37px;
+    }
+
+    .livora-about .about-hero-media {
+        width: 100%;
+        max-width: none;
+        height: 260px;
+    }
+
+    .livora-about .about-story {
+        width: 88%;
+        margin: 60px auto;
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .livora-about .about-story-heading h2,
+    .livora-about .about-purpose-heading h2,
+    .livora-about .about-values-heading h2,
+    .livora-about .about-team-heading h2 {
+        font-size: 30px;
+    }
+
+    .livora-about .about-purpose {
+        padding: 55px 6%;
+    }
+
+    .livora-about .about-purpose-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .livora-about .about-purpose-card {
+        min-height: auto;
+        padding: 25px;
+    }
+
+    .livora-about .about-difference {
+        width: 88%;
+        margin: 65px auto;
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .livora-about .about-difference-media {
+        height: 270px;
+    }
+
+    .livora-about .about-difference-content h2 {
+        font-size: 31px;
+    }
+
+    .livora-about .about-values {
+        width: 88%;
+        margin-bottom: 65px;
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .livora-about .about-values-content {
+        padding: 25px;
+    }
+
+    .livora-about .about-team {
+        width: 88%;
+        margin-bottom: 65px;
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .livora-about .about-team-content {
+        padding: 27px;
+    }
+
+    .livora-about .about-closing {
+        padding: 50px 6%;
+    }
+
+    .livora-about .about-closing h2 {
+        font-size: 31px;
+    }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 380px) {
+
+    .livora-about .about-hero h1 {
+        font-size: 32px;
+    }
+
+    .livora-about .about-hero-media {
+        height: 220px;
+    }
+
+    .livora-about .about-purpose-card,
+    .livora-about .about-values-content,
+    .livora-about .about-team-content {
+        padding: 21px;
+    }
+}
+
+
+/* =========================================================
+   ACCESSIBILITY
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .livora-about *,
+    .livora-about *::before,
+    .livora-about *::after {
+        scroll-behavior: auto !important;
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+
+/* CONTACT FORM CARD */
+
+.contact-form-card {
+    padding: 35px;
+    background: var(--contact-card);
+    border: 1px solid var(--contact-border);
+    border-radius: 8px;
+    box-shadow: 0 12px 35px rgba(48, 40, 32, 0.045);
+}
+
+.contact-form-heading {
+    margin-bottom: 27px;
+}
+
+.contact-form-heading h2 {
+    font-size: 27px;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 19px;
+}
+
+.contact-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.contact-field label {
+    color: var(--contact-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.contact-field .required-mark {
+    color: var(--contact-copper);
+}
+
+.contact-field input,
+.contact-field textarea,
+.contact-field select {
+    display: block;
+    width: 100%;
+    min-height: 47px;
+    padding: 12px 14px;
+    border: 1px solid var(--contact-border);
+    border-radius: 4px;
+    outline: none;
+    background: #FCFBF9;
+    color: var(--contact-text);
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.5;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.contact-field textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+.contact-field input:focus,
+.contact-field textarea:focus,
+.contact-field select:focus {
+    border-color: var(--contact-copper);
+    box-shadow: 0 0 0 3px rgba(183, 131, 98, 0.12);
+}
+
+.contact-field input::placeholder,
+.contact-field textarea::placeholder {
+    color: #A69B91;
+}
+
+.contact-help-text {
+    color: var(--contact-muted);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.contact-field-error,
+.contact-form-errors {
+    color: #A34F43;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.contact-form-errors {
+    padding: 12px 14px;
+    border: 1px solid rgba(163, 79, 67, 0.2);
+    border-radius: 4px;
+    background: #FBF1EF;
+}
+
+.contact-form-errors p {
+    margin: 0;
+}
+
+.contact-field.has-error input,
+.contact-field.has-error textarea,
+.contact-field.has-error select {
+    border-color: #A34F43;
+}
+
+.contact-submit-button {
+    width: 100%;
+    min-height: 49px;
+    padding: 13px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    border: none;
+    border-radius: 4px;
+    background: var(--contact-button);
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.contact-submit-button:hover {
+    background: var(--contact-button-hover);
+    transform: translateY(-1px);
+}
+
+.contact-submit-button span:last-child {
+    font-size: 17px;
+}
+
+.contact-form-note {
+    margin: -5px 0 0;
+    color: var(--contact-muted);
+    font-size: 11px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+
+/* MAP SECTION */
+
+.contact-map-section {
+    width: min(1120px, 86%);
+    margin: 0 auto;
+}
+
+.contact-map-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 25px;
+    margin-bottom: 20px;
+}
+
+.contact-map-heading .contact-eyebrow {
+    margin-bottom: 8px;
+}
+
+.contact-map-heading h2 {
+    margin: 0;
+}
+
+.contact-map-heading > p {
+    max-width: 400px;
+    margin: 0;
+    color: var(--contact-muted);
+    font-size: 13px;
+    line-height: 1.7;
+    text-align: right;
+}
+
+.contact-map-frame {
+    width: 100%;
+    overflow: hidden;
+    border: 1px solid var(--contact-border);
+    border-radius: 7px;
+    background: var(--contact-soft);
+}
+
+.contact-map-frame iframe {
+    display: block;
+    width: 100%;
+    min-height: 380px;
+}
+
+
+/* TABLET */
+
+@media (max-width: 900px) {
+
+    .contact-main {
+        width: 90%;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+    }
+
+    .contact-form-card {
+        padding: 25px;
+    }
+
+    .contact-hero {
+        padding-left: 6%;
+        padding-right: 6%;
+    }
+
+    .contact-hero-decoration {
+        width: 165px;
+        height: 165px;
+    }
+
+    .contact-decoration-large {
+        font-size: 90px;
+    }
+
+    .contact-decoration-small {
+        bottom: 30px;
+        font-size: 8px;
+    }
+}
+
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+
+    .livora-contact {
+        padding-bottom: 45px;
+    }
+
+    .contact-hero {
+        min-height: auto;
+        padding: 55px 6%;
+    }
+
+    .contact-hero-copy {
+        max-width: 100%;
+    }
+
+    .contact-hero h1 {
+        font-size: 36px;
+    }
+
+    .contact-hero-copy > p {
+        font-size: 14px;
+    }
+
+    .contact-hero-decoration {
+        display: none;
+    }
+
+    .contact-main {
+        width: 88%;
+        margin: 45px auto;
+        grid-template-columns: 1fr;
+        gap: 38px;
+    }
+
+    .contact-details {
+        padding-top: 0;
+    }
+
+    .contact-section-heading h2,
+    .contact-form-heading h2,
+    .contact-map-heading h2 {
+        font-size: 25px;
+    }
+
+    .contact-form-card {
+        padding: 24px 19px;
+    }
+
+    .contact-info-item {
+        padding: 17px 0;
+    }
+
+    .contact-map-section {
+        width: 88%;
+    }
+
+    .contact-map-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .contact-map-heading > p {
+        text-align: left;
+    }
+
+    .contact-map-frame iframe {
+        min-height: 300px;
+    }
+}
+
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+
+    .contact-hero h1 {
+        font-size: 31px;
+    }
+
+    .contact-form-card {
+        padding: 21px 15px;
+    }
+
+    .contact-info-item {
+        gap: 12px;
+    }
+
+    .contact-info-icon {
+        width: 38px;
+        height: 38px;
+    }
+}
+
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .livora-contact *,
+    .livora-contact *::before,
+    .livora-contact *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
+
+
+/* =========================================
+   LIVORA CONTACT PAGE — EXTRA ANIMATIONS
+   Animation additions only
+========================================= */
+
+/* Hero entrance */
+.livora-contact .contact-hero-copy {
+    animation: contactHeroLeft 1.2s cubic-bezier(.16, 1, .3, 1) both;
+}
+
+.livora-contact .contact-hero h1 {
+    animation: contactZoom 1.1s ease both;
+    animation-delay: .2s;
+}
+
+.livora-contact .contact-hero-copy > p {
+    animation: contactFadeUp 1s ease both;
+    animation-delay: .4s;
+}
+
+.livora-contact .contact-quick-note {
+    animation: contactFadeUp 1s ease both;
+    animation-delay: .65s;
+}
+
+.livora-contact .contact-hero-decoration {
+    animation: contactHeroRight 1.4s cubic-bezier(.16, 1, .3, 1) both;
+}
+
+.livora-contact .contact-decoration-large {
+    animation: contactLetterFloat 4s ease-in-out infinite;
+}
+
+.livora-contact .contact-decoration-small {
+    animation: contactFadeUp 1.2s ease both;
+    animation-delay: .8s;
+}
+
+/* Contact details entrance */
+.livora-contact .contact-details {
+    animation: contactHeroLeft 1.2s ease both;
+    animation-delay: .2s;
+}
+
+.livora-contact .contact-section-heading {
+    animation: contactFadeUp 1s ease both;
+    animation-delay: .35s;
+}
+
+/* Contact information items */
+.livora-contact .contact-info-item {
+    animation: contactInfoEntrance .9s cubic-bezier(.16, 1, .3, 1) both;
+    transition: transform .4s ease;
+}
+
+.livora-contact .contact-info-item:nth-child(1) {
+    animation-delay: .25s;
+}
+
+.livora-contact .contact-info-item:nth-child(2) {
+    animation-delay: .4s;
+}
+
+.livora-contact .contact-info-item:nth-child(3) {
+    animation-delay: .55s;
+}
+
+.livora-contact .contact-info-item:nth-child(4) {
+    animation-delay: .7s;
+}
+
+.livora-contact .contact-info-item:hover {
+    transform: translateX(10px);
+}
+
+.livora-contact .contact-info-icon {
+    transition: transform .45s ease, box-shadow .45s ease;
+}
+
+.livora-contact .contact-info-item:hover .contact-info-icon {
+    transform: rotate(-12deg) scale(1.12);
+    box-shadow: 0 8px 20px rgba(48, 40, 32, .12);
+}
+
+/* Form card entrance */
+.livora-contact .contact-form-card {
+    animation: contactFormEntrance 1.2s cubic-bezier(.16, 1, .3, 1) both;
+    animation-delay: .35s;
+}
+
+.livora-contact .contact-form-heading {
+    animation: contactFadeUp 1s ease both;
+    animation-delay: .65s;
+}
+
+/* Form fields */
+.livora-contact .contact-field {
+    animation: contactFieldEntrance .8s ease both;
+}
+
+.livora-contact .contact-field:nth-child(1) {
+    animation-delay: .5s;
+}
+
+.livora-contact .contact-field:nth-child(2) {
+    animation-delay: .6s;
+}
+
+.livora-contact .contact-field:nth-child(3) {
+    animation-delay: .7s;
+}
+
+.livora-contact .contact-field:nth-child(4) {
+    animation-delay: .8s;
+}
+
+.livora-contact .contact-field:nth-child(5) {
+    animation-delay: .9s;
+}
+
+.livora-contact .contact-field input,
+.livora-contact .contact-field textarea,
+.livora-contact .contact-field select {
+    transition:
+        border-color .3s ease,
+        box-shadow .3s ease,
+        transform .3s ease;
+}
+
+.livora-contact .contact-field input:focus,
+.livora-contact .contact-field textarea:focus,
+.livora-contact .contact-field select:focus {
+    transform: translateY(-2px);
+}
+
+/* Submit button */
+.livora-contact .contact-submit-button {
+    animation: contactFadeUp .9s ease both;
+    animation-delay: 1s;
+    transition:
+        background .3s ease,
+        transform .35s ease,
+        box-shadow .35s ease;
+}
+
+.livora-contact .contact-submit-button:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(48, 40, 32, .2);
+}
+
+.livora-contact .contact-submit-button span:last-child {
+    display: inline-block;
+    transition: transform .35s ease;
+}
+
+.livora-contact .contact-submit-button:hover span:last-child {
+    transform: translateX(8px);
+}
+
+/* Map section */
+.livora-contact .contact-map-heading {
+    animation: contactFadeUp 1s ease both;
+}
+
+.livora-contact .contact-map-frame {
+    animation: contactMapReveal 1.3s cubic-bezier(.16, 1, .3, 1) both;
+    transition: box-shadow .5s ease;
+}
+
+.livora-contact .contact-map-frame:hover {
+    box-shadow: 0 18px 40px rgba(48, 40, 32, .12);
+}
+
+.livora-contact .contact-map-frame iframe {
+    transition: transform .7s ease;
+}
+
+/* =========================================
+   CONTACT ANIMATION KEYFRAMES
+========================================= */
+
+@keyframes contactFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(55px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes contactHeroLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-90px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes contactHeroRight {
+    from {
+        opacity: 0;
+        transform: translateX(90px) rotate(12deg);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0) rotate(0);
+    }
+}
+
+@keyframes contactZoom {
+    from {
+        opacity: 0;
+        transform: scale(.7);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes contactLetterFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(0);
+    }
+
+    50% {
+        transform: translateY(-18px) rotate(5deg);
+    }
+}
+
+@keyframes contactInfoEntrance {
+    from {
+        opacity: 0;
+        transform: translateX(-55px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes contactFormEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(65px) scale(.94);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes contactFieldEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes contactMapReveal {
+    from {
+        opacity: 0;
+        transform: translateY(65px) scale(.96);
+        clip-path: inset(0 0 30% 0);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+/* Accessibility for added animations */
+@media (prefers-reduced-motion: reduce) {
+
+    .livora-contact .contact-hero-copy,
+    .livora-contact .contact-hero h1,
+    .livora-contact .contact-hero-copy > p,
+    .livora-contact .contact-quick-note,
+    .livora-contact .contact-hero-decoration,
+    .livora-contact .contact-decoration-large,
+    .livora-contact .contact-decoration-small,
+    .livora-contact .contact-details,
+    .livora-contact .contact-section-heading,
+    .livora-contact .contact-info-item,
+    .livora-contact .contact-form-card,
+    .livora-contact .contact-form-heading,
+    .livora-contact .contact-field,
+    .livora-contact .contact-submit-button,
+    .livora-contact .contact-map-heading,
+    .livora-contact .contact-map-frame {
+        animation: none !important;
+        transform: none !important;
+    }
+}
+/* =========================================================
+   LIVORA CONTACT PAGE — MISSING BASE LAYOUT STYLES
+   These rules complete the layout used by contact.html.
+========================================================= */
+
+.livora-contact {
+    --contact-bg: #F8F6F2;
+    --contact-card: #FFFFFF;
+    --contact-text: #302820;
+    --contact-muted: #82776D;
+    --contact-button: #76533F;
+    --contact-button-hover: #5D4031;
+    --contact-copper: #B78362;
+    --contact-border: #E9E2DA;
+    --contact-soft: #F1ECE5;
+
+    display: block;
+    width: 100%;
+    padding: 0 0 80px;
+    background: var(--contact-bg);
+    color: var(--contact-text);
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.livora-contact *,
+.livora-contact *::before,
+.livora-contact *::after {
+    box-sizing: border-box;
+}
+
+.livora-contact h1,
+.livora-contact h2,
+.livora-contact h3,
+.livora-contact p {
+    overflow-wrap: anywhere;
+}
+
+.livora-contact .contact-hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(220px, .8fr);
+    align-items: center;
+    gap: 55px;
+    width: 100%;
+    min-height: 350px;
+    margin: 0;
+    padding: 65px max(7%, calc((100% - 1120px) / 2));
+    background: var(--contact-soft);
+}
+
+.livora-contact .contact-hero-copy {
+    position: relative;
+    z-index: 1;
+    max-width: 650px;
+}
+
+.livora-contact .contact-eyebrow {
+    display: inline-block;
+    margin: 0 0 14px;
+    color: var(--contact-copper);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    line-height: 1.5;
+    text-transform: uppercase;
+}
+
+.livora-contact .contact-hero h1 {
+    margin: 0 0 20px;
+    color: var(--contact-text);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(38px, 5vw, 58px);
+    font-weight: 400;
+    line-height: 1.12;
+}
+
+.livora-contact .contact-hero-copy > p {
+    max-width: 620px;
+    margin: 0;
+    color: var(--contact-muted);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.livora-contact .contact-quick-note {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 25px;
+    color: var(--contact-button);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.livora-contact .contact-note-icon {
+    color: var(--contact-copper);
+    font-size: 17px;
+}
+
+.livora-contact .contact-hero-decoration {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    justify-self: end;
+    width: 230px;
+    height: 230px;
+    border: 1px solid rgba(183, 131, 98, .35);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .28);
+}
+
+.livora-contact .contact-hero-decoration::before,
+.livora-contact .contact-hero-decoration::after {
+    position: absolute;
+    content: "";
+    border: 1px solid rgba(183, 131, 98, .22);
+    border-radius: 50%;
+}
+
+.livora-contact .contact-hero-decoration::before { inset: 13px; }
+.livora-contact .contact-hero-decoration::after { inset: -13px; }
+
+.livora-contact .contact-decoration-large {
+    color: rgba(118, 83, 63, .24);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 145px;
+    line-height: 1;
+}
+
+.livora-contact .contact-decoration-small {
+    position: absolute;
+    bottom: 43px;
+    color: var(--contact-button);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 5px;
+}
+
+.livora-contact .contact-main {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    align-items: start;
+    gap: 65px;
+    width: min(1120px, 86%);
+    margin: 85px auto;
+}
+
+.livora-contact .contact-details {
+    min-width: 0;
+    padding-top: 12px;
+}
+
+.livora-contact .contact-section-heading {
+    margin-bottom: 28px;
+}
+
+.livora-contact .contact-section-heading h2,
+.livora-contact .contact-form-heading h2,
+.livora-contact .contact-map-heading h2 {
+    margin: 0 0 13px;
+    color: var(--contact-text);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 30px;
+    font-weight: 400;
+    line-height: 1.25;
+}
+
+.livora-contact .contact-section-heading > p,
+.livora-contact .contact-form-heading > p {
+    margin: 0;
+    color: var(--contact-muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.livora-contact .contact-info-list {
+    display: flex;
+    flex-direction: column;
+    margin-top: 20px;
+}
+
+.livora-contact .contact-info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 17px;
+    padding: 19px 0;
+    border-bottom: 1px solid var(--contact-border);
+}
+
+.livora-contact .contact-info-item:first-child {
+    border-top: 1px solid var(--contact-border);
+}
+
+.livora-contact .contact-info-icon {
+    flex: 0 0 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--contact-soft);
+    color: var(--contact-copper);
+    font-size: 18px;
+}
+
+.livora-contact .contact-info-item > div:last-child {
+    min-width: 0;
+    padding-top: 2px;
+}
+
+.livora-contact .contact-info-label {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--contact-copper);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+}
+
+.livora-contact .contact-info-item a,
+.livora-contact .contact-info-item p {
+    display: block;
+    margin: 0;
+    color: var(--contact-text);
+    font-size: 13px;
+    line-height: 1.8;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.livora-contact .contact-info-item a:hover {
+    color: var(--contact-copper);
+}
+
+.livora-contact .contact-form-card {
+    min-width: 0;
+    padding: 38px;
+}
+
+.livora-contact .contact-form-heading h2 {
+    font-size: 29px;
+}
+
+.livora-contact .contact-map-section {
+    width: min(1120px, 86%);
+    margin: 0 auto;
+}
+
+.livora-contact .contact-map-heading h2 {
+    margin-bottom: 0;
+}
+
+@media (max-width: 900px) {
+    .livora-contact .contact-main {
+        gap: 32px;
+        width: 90%;
+    }
+
+    .livora-contact .contact-hero {
+        padding-right: 6%;
+        padding-left: 6%;
+    }
+
+    .livora-contact .contact-form-card {
+        padding: 27px;
+    }
+}
+
+@media (max-width: 650px) {
+    .livora-contact .contact-hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        padding: 55px 6%;
+    }
+
+    .livora-contact .contact-hero-decoration {
+        display: none;
+    }
+
+    .livora-contact .contact-main {
+        grid-template-columns: 1fr;
+        width: 88%;
+        margin: 50px auto;
+        gap: 38px;
+    }
+
+    .livora-contact .contact-details {
+        padding-top: 0;
+    }
+
+    .livora-contact .contact-section-heading h2,
+    .livora-contact .contact-form-heading h2,
+    .livora-contact .contact-map-heading h2 {
+        font-size: 26px;
+    }
+
+    .livora-contact .contact-form-card {
+        padding: 24px 19px;
+    }
+
+    .livora-contact .contact-map-section {
+        width: 88%;
+    }
+}
+
+@media (max-width: 380px) {
+    .livora-contact .contact-hero h1 { font-size: 32px; }
+    .livora-contact .contact-form-card { padding: 21px 15px; }
+    .livora-contact .contact-info-item { gap: 12px; }
+    .livora-contact .contact-info-icon { flex-basis: 38px; width: 38px; height: 38px; }
+}
+
+/* =========================================================
+   LIVORA CONTACT PAGE — TYPOGRAPHY AND SPACING REFINEMENT
+   Full-page layout overrides: larger, clearer, more spacious.
+========================================================= */
+
+.livora-contact {
+    width: 100%;
+    padding-bottom: 100px;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.livora-contact .contact-hero {
+    min-height: 430px;
+    grid-template-columns: minmax(0, 1.25fr) minmax(250px, .75fr);
+    gap: 70px;
+    padding-top: 85px;
+    padding-bottom: 85px;
+}
+
+.livora-contact .contact-eyebrow {
+    margin-bottom: 18px;
+    font-size: 11px;
+    letter-spacing: 2.4px;
+}
+
+.livora-contact .contact-hero h1 {
+    max-width: 720px;
+    margin-bottom: 24px;
+    font-size: clamp(44px, 5.2vw, 66px);
+    line-height: 1.08;
+}
+
+.livora-contact .contact-hero-copy > p {
+    max-width: 680px;
+    font-size: 16px;
+    line-height: 1.95;
+}
+
+.livora-contact .contact-quick-note {
+    margin-top: 30px;
+    font-size: 14px;
+}
+
+.livora-contact .contact-hero-decoration {
+    width: 270px;
+    height: 270px;
+}
+
+.livora-contact .contact-decoration-large {
+    font-size: 170px;
+}
+
+.livora-contact .contact-decoration-small {
+    bottom: 50px;
+    font-size: 10px;
+    letter-spacing: 6px;
+}
+
+.livora-contact .contact-main {
+    width: min(1180px, 88%);
+    grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+    gap: clamp(45px, 6vw, 85px);
+    margin: 100px auto;
+}
+
+.livora-contact .contact-details {
+    padding-top: 18px;
+}
+
+.livora-contact .contact-section-heading {
+    margin-bottom: 35px;
+}
+
+.livora-contact .contact-section-heading h2,
+.livora-contact .contact-form-heading h2,
+.livora-contact .contact-map-heading h2 {
+    margin-bottom: 16px;
+    font-size: clamp(30px, 3vw, 38px);
+    line-height: 1.2;
+}
+
+.livora-contact .contact-section-heading > p,
+.livora-contact .contact-form-heading > p {
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.livora-contact .contact-info-list {
+    margin-top: 30px;
+}
+
+.livora-contact .contact-info-item {
+    gap: 20px;
+    padding: 24px 0;
+}
+
+.livora-contact .contact-info-icon {
+    flex-basis: 52px;
+    width: 52px;
+    height: 52px;
+    font-size: 20px;
+}
+
+.livora-contact .contact-info-label {
+    margin-bottom: 8px;
+    font-size: 10px;
+    letter-spacing: 1.8px;
+}
+
+.livora-contact .contact-info-item a,
+.livora-contact .contact-info-item p {
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.livora-contact .contact-form-card {
+    padding: clamp(30px, 3.5vw, 48px);
+    border-radius: 10px;
+    box-shadow: 0 18px 55px rgba(48, 40, 32, .08);
+}
+
+.livora-contact .contact-form-heading {
+    margin-bottom: 32px;
+}
+
+.livora-contact .contact-form-heading h2 {
+    font-size: clamp(29px, 2.8vw, 36px);
+}
+
+.livora-contact .contact-form {
+    gap: 23px;
+}
+
+.livora-contact .contact-field {
+    gap: 10px;
+}
+
+.livora-contact .contact-field label {
+    font-size: 14px;
+}
+
+.livora-contact .contact-field input,
+.livora-contact .contact-field textarea,
+.livora-contact .contact-field select {
+    min-height: 54px;
+    padding: 14px 16px;
+    border-radius: 5px;
+    font-size: 15px;
+}
+
+.livora-contact .contact-field textarea {
+    min-height: 155px;
+}
+
+.livora-contact .contact-submit-button {
+    min-height: 56px;
+    padding: 15px 22px;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.livora-contact .contact-form-note {
+    font-size: 12px;
+}
+
+.livora-contact .contact-map-section {
+    width: min(1180px, 88%);
+}
+
+.livora-contact .contact-map-heading {
+    margin-bottom: 25px;
+}
+
+.livora-contact .contact-map-heading > p {
+    font-size: 14px;
+}
+
+.livora-contact .contact-map-frame {
+    border-radius: 10px;
+    box-shadow: 0 14px 40px rgba(48, 40, 32, .06);
+}
+
+.livora-contact .contact-map-frame iframe {
+    min-height: 430px;
+}
+
+@media (max-width: 900px) {
+    .livora-contact .contact-hero {
+        min-height: 390px;
+        gap: 35px;
+    }
+
+    .livora-contact .contact-hero-decoration {
+        width: 210px;
+        height: 210px;
+    }
+
+    .livora-contact .contact-decoration-large {
+        font-size: 130px;
+    }
+
+    .livora-contact .contact-main {
+        width: 90%;
+        gap: 35px;
+        margin: 75px auto;
+    }
+}
+
+@media (max-width: 700px) {
+    .livora-contact {
+        padding-bottom: 65px;
+    }
+
+    .livora-contact .contact-hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        padding: 65px 7%;
+    }
+
+    .livora-contact .contact-hero h1 {
+        font-size: clamp(39px, 9vw, 52px);
+    }
+
+    .livora-contact .contact-hero-copy > p {
+        font-size: 15px;
+    }
+
+    .livora-contact .contact-main {
+        grid-template-columns: 1fr;
+        width: 88%;
+        margin: 65px auto;
+        gap: 48px;
+    }
+
+    .livora-contact .contact-details {
+        padding-top: 0;
+    }
+
+    .livora-contact .contact-form-card {
+        padding: 30px 24px;
+    }
+
+    .livora-contact .contact-map-section {
+        width: 88%;
+    }
+
+    .livora-contact .contact-map-frame iframe {
+        min-height: 340px;
+    }
+}
+
+@media (max-width: 420px) {
+    .livora-contact .contact-hero {
+        padding: 52px 6%;
+    }
+
+    .livora-contact .contact-main {
+        width: 90%;
+        margin: 50px auto;
+    }
+
+    .livora-contact .contact-section-heading h2,
+    .livora-contact .contact-form-heading h2,
+    .livora-contact .contact-map-heading h2 {
+        font-size: 28px;
+    }
+
+    .livora-contact .contact-form-card {
+        padding: 25px 18px;
+    }
+
+    .livora-contact .contact-info-item {
+        gap: 14px;
+    }
+
+    .livora-contact .contact-info-icon {
+        flex-basis: 44px;
+        width: 44px;
+        height: 44px;
+    }
+}

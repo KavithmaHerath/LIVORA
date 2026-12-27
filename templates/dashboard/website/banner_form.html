@@ -1,0 +1,84 @@
+{% extends "dashboard/base_admin.html" %}
+{% load static %}
+
+{% block title %}{{ page_title }} | LIVORA{% endblock %}
+
+{% block content %}
+<div class="website-admin">
+
+    <div class="website-heading">
+        <div>
+            <span class="eyebrow">WEBSITE CONTENT</span>
+            <h1>{{ page_title }}</h1>
+            <p>Configure your homepage or promotional banner.</p>
+        </div>
+    </div>
+
+    <div class="website-form-card">
+
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="website-form-errors">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <div class="website-form-grid">
+
+                {% for field in form %}
+
+                    <div class="website-field
+                        {% if field.name == 'description' %}full-width{% endif %}
+                        {% if field.name == 'image' %}full-width{% endif %}">
+
+                        <label for="{{ field.id_for_label }}">
+                            {{ field.label }}
+                            {% if field.field.required %}<span>*</span>{% endif %}
+                        </label>
+
+                        {{ field }}
+
+                        {% if field.help_text %}
+                            <small class="field-help">{{ field.help_text }}</small>
+                        {% endif %}
+
+                        {% for error in field.errors %}
+                            <small class="field-error">{{ error }}</small>
+                        {% endfor %}
+
+                        {% if field.name == "image" and banner and banner.image %}
+                            <img src="{{ banner.image.url }}"
+                                 class="website-current-image"
+                                 alt="Current banner">
+                        {% endif %}
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+            <div class="website-form-actions">
+
+                <a href="{% url 'dashboard:website_banner_list' %}"
+                   class="website-secondary-button">
+                    Cancel
+                </a>
+
+                <button type="submit" class="website-primary-button">
+                    Save Banner
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/admin-website.css' %}">
+{% endblock %}

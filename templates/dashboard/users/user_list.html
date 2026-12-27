@@ -1,0 +1,383 @@
+{% extends "dashboard/base_admin.html" %}
+{% load static %}
+
+{% block title %}{{ page_title }} | LIVORA{% endblock %}
+
+{% block content %}
+
+<div class="user-management">
+
+    <!-- PAGE HEADING -->
+    <div class="management-heading">
+
+        <div>
+            <span class="eyebrow">LIVORA ACCOUNT MANAGEMENT</span>
+
+            <h1>{{ page_title }}</h1>
+
+            <p>
+                View, search and manage LIVORA accounts.
+            </p>
+        </div>
+
+        {% if create_url %}
+            <a
+                href="{% url create_url %}"
+                class="primary-action"
+            >
+                <i class="fa-solid fa-plus"></i>
+                Add {{ account_label }}
+            </a>
+        {% endif %}
+
+    </div>
+
+
+    <!-- STATISTICS -->
+    <div class="user-stat-grid">
+
+        <div class="user-stat-card stat-purple">
+
+            <div class="stat-icon">
+                <i class="fa-solid fa-users"></i>
+            </div>
+
+            <div>
+                <span>Total accounts</span>
+                <strong>{{ counts.total|default:0 }}</strong>
+            </div>
+
+        </div>
+
+
+        <div class="user-stat-card stat-green">
+
+            <div class="stat-icon">
+                <i class="fa-solid fa-user-check"></i>
+            </div>
+
+            <div>
+                <span>Active accounts</span>
+                <strong>{{ counts.active|default:0 }}</strong>
+            </div>
+
+        </div>
+
+
+        <div class="user-stat-card stat-orange">
+
+            <div class="stat-icon">
+                <i class="fa-solid fa-user-slash"></i>
+            </div>
+
+            <div>
+                <span>Inactive accounts</span>
+                <strong>{{ counts.inactive|default:0 }}</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ACCOUNT TABLE -->
+    <section class="user-table-panel">
+
+        <!-- SEARCH AND FILTER -->
+        <form method="get" class="user-filter-bar">
+
+            <div class="user-search">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input
+                    type="search"
+                    name="q"
+                    value="{{ search }}"
+                    placeholder="Search by name, email or phone..."
+                >
+
+            </div>
+
+
+            <select
+                name="status"
+                class="user-status-filter"
+            >
+
+                <option value="">All account statuses</option>
+
+                <option
+                    value="active"
+                    {% if status == "active" %}selected{% endif %}
+                >
+                    Active
+                </option>
+
+                <option
+                    value="inactive"
+                    {% if status == "inactive" %}selected{% endif %}
+                >
+                    Inactive
+                </option>
+
+            </select>
+
+
+            <button
+                type="submit"
+                class="filter-button"
+            >
+                <i class="fa-solid fa-filter"></i>
+                Filter
+            </button>
+
+
+            <a
+                href="{{ request.path }}"
+                class="reset-filter"
+            >
+                Reset
+            </a>
+
+        </form>
+
+
+        <!-- TABLE -->
+        <div class="user-table-wrap">
+
+            <table class="user-table">
+
+                <thead>
+
+                    <tr>
+                        <th>Account</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Date joined</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% for account in users %}
+
+                    <tr>
+
+                        <!-- ACCOUNT -->
+                        <td>
+
+                            <div class="account-cell">
+
+                                <div class="account-avatar">
+
+                                    {% if account.first_name %}
+                                        {{ account.first_name|first|upper }}
+                                    {% else %}
+                                        {{ account.email|first|upper }}
+                                    {% endif %}
+
+                                </div>
+
+                                <div>
+
+                                    <strong>
+                                        {{ account.first_name }}
+                                        {{ account.last_name }}
+                                    </strong>
+
+                                    <small>
+                                        Account #{{ account.pk }}
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+                        </td>
+
+
+                        <!-- EMAIL -->
+                        <td>
+                            {{ account.email }}
+                        </td>
+
+
+                        <!-- PHONE -->
+                        <td>
+                            {{ account.phone|default:"Not provided" }}
+                        </td>
+
+
+                        <!-- DATE -->
+                        <td>
+                            {{ account.date_joined|date:"d M Y" }}
+                        </td>
+
+
+                        <!-- STATUS -->
+                        <td>
+
+                            {% if account.is_active %}
+
+                                <span class="account-status status-active">
+                                    <i class="fa-solid fa-circle"></i>
+                                    Active
+                                </span>
+
+                            {% else %}
+
+                                <span class="account-status status-inactive">
+                                    <i class="fa-solid fa-circle"></i>
+                                    Inactive
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <!-- ACTIONS -->
+                        <td>
+
+                            <div class="account-actions">
+
+                                {% if account_detail_url %}
+
+                                    <a
+                                        href="{% url account_detail_url account.pk %}"
+                                        class="icon-action view-action"
+                                        title="View details"
+                                    >
+                                        <i class="fa-solid fa-eye"></i>
+                                    </a>
+
+                                {% endif %}
+
+
+                                <a
+                                    href="{% url edit_url account.pk %}"
+                                    class="icon-action edit-action"
+                                    title="Edit account"
+                                >
+                                    <i class="fa-solid fa-pen"></i>
+                                </a>
+
+
+                                <form
+                                    method="post"
+                                    action="{% url toggle_url account.pk %}"
+                                    onsubmit="return confirm('Are you sure you want to change this account status?');"
+                                >
+
+                                    {% csrf_token %}
+
+                                    <button
+                                        type="submit"
+                                        class="icon-action toggle-action"
+                                        title="{% if account.is_active %}Deactivate account{% else %}Activate account{% endif %}"
+                                    >
+
+                                        {% if account.is_active %}
+
+                                            <i class="fa-solid fa-user-slash"></i>
+
+                                        {% else %}
+
+                                            <i class="fa-solid fa-user-check"></i>
+
+                                        {% endif %}
+
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+
+                    {% empty %}
+
+                    <tr>
+
+                        <td colspan="6" class="empty-table">
+
+                            <div class="empty-table-content">
+
+                                <i class="fa-solid fa-users"></i>
+
+                                <strong>No accounts found</strong>
+
+                                <span>
+                                    No accounts match your search or filter.
+                                </span>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <!-- PAGINATION -->
+        {% if page_obj.has_other_pages %}
+
+        <div class="user-pagination">
+
+            <span>
+                Showing page {{ page_obj.number }}
+                of {{ page_obj.paginator.num_pages }}
+            </span>
+
+
+            <div>
+
+                {% if page_obj.has_previous %}
+
+                    <a
+                        href="?q={{ search|urlencode }}&status={{ status|urlencode }}&page={{ page_obj.previous_page_number }}"
+                    >
+                        <i class="fa-solid fa-chevron-left"></i>
+                        Previous
+                    </a>
+
+                {% endif %}
+
+
+                {% if page_obj.has_next %}
+
+                    <a
+                        href="?q={{ search|urlencode }}&status={{ status|urlencode }}&page={{ page_obj.next_page_number }}"
+                    >
+                        Next
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+    </section>
+
+</div>
+
+{% endblock %}

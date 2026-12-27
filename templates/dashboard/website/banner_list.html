@@ -1,0 +1,143 @@
+{% extends "dashboard/base_admin.html" %}
+{% load static %}
+
+{% block title %}Website Banners | LIVORA{% endblock %}
+
+{% block content %}
+<div class="website-admin">
+
+    <div class="website-heading">
+        <div>
+            <span class="eyebrow">WEBSITE CONTENT</span>
+            <h1>Banners</h1>
+            <p>Manage homepage banners and promotional campaigns.</p>
+        </div>
+
+        <a href="{% url 'dashboard:website_banner_create' %}"
+           class="website-primary-button">
+            + Create Banner
+        </a>
+    </div>
+
+    <form method="get" class="website-filter">
+        <select name="type" class="admin-input">
+            <option value="">All banner types</option>
+            <option value="HOMEPAGE"
+                {% if selected_type == "HOMEPAGE" %}selected{% endif %}>
+                Homepage
+            </option>
+            <option value="PROMOTIONAL"
+                {% if selected_type == "PROMOTIONAL" %}selected{% endif %}>
+                Promotional
+            </option>
+        </select>
+
+        <button type="submit" class="website-secondary-button">
+            Filter
+        </button>
+
+        <a href="{% url 'dashboard:website_banner_list' %}"
+           class="website-reset-link">Reset</a>
+    </form>
+
+    <div class="website-table-card">
+        <div class="website-table-scroll">
+            <table class="website-table">
+
+                <thead>
+                    <tr>
+                        <th>Banner</th>
+                        <th>Type</th>
+                        <th>Order</th>
+                        <th>Status</th>
+                        <th>Schedule</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for banner in banners %}
+                    <tr>
+
+                        <td>
+                            <div class="banner-table-item">
+
+                                {% if banner.image %}
+                                    <img src="{{ banner.image.url }}"
+                                         alt="{{ banner.title }}">
+                                {% else %}
+                                    <div class="banner-image-placeholder">▧</div>
+                                {% endif %}
+
+                                <div>
+                                    <strong>{{ banner.title }}</strong>
+                                    <small>{{ banner.subtitle|default:"No subtitle" }}</small>
+                                </div>
+
+                            </div>
+                        </td>
+
+                        <td>
+                            <span class="website-type-label">
+                                {{ banner.get_banner_type_display }}
+                            </span>
+                        </td>
+
+                        <td>{{ banner.display_order }}</td>
+
+                        <td>
+                            {% if banner.is_active %}
+                                <span class="website-status active">Active</span>
+                            {% else %}
+                                <span class="website-status inactive">Inactive</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if banner.starts_at %}
+                                {{ banner.starts_at|date:"d M Y" }}
+                            {% else %}
+                                No start date
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            <div class="website-actions">
+
+                                <a href="{% url 'dashboard:website_banner_edit' banner.id %}"
+                                   class="website-edit-button">Edit</a>
+
+                                <form method="post"
+                                      action="{% url 'dashboard:website_banner_delete' banner.id %}"
+                                      onsubmit="return confirm('Delete this banner?');">
+                                    {% csrf_token %}
+                                    <button type="submit"
+                                            class="website-delete-button">
+                                        Delete
+                                    </button>
+                                </form>
+
+                            </div>
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="website-empty">
+                            No banners have been created yet.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+    </div>
+
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/admin-website.css' %}">
+{% endblock %}

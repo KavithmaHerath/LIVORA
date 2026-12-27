@@ -1,0 +1,1090 @@
+
+{% extends "base.html" %}
+{% load static price_format %}
+
+{% block title %}LIVORA | Quality Living, Beautiful Homes{% endblock %}
+
+{% block meta_description %}
+Discover thoughtfully selected home and living products at LIVORA. Find beautiful everyday essentials, décor and meaningful details for your home.
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500&display=swap">
+<link rel="stylesheet" href="{% static 'css/homepage.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<main class="livora-home">
+
+    <!-- HERO SECTION -->
+    <section class="lv-hero" aria-labelledby="lvHeroTitle">
+
+        {% with banner=homepage_banners.0 %}
+
+        <div class="lv-hero-stage">
+
+            <img
+                class="lv-hero-image"
+                src="{% if banner.image %}{{ banner.image.url }}{% else %}{% static 'images/livora-brand-story.jpg' %}{% endif %}"
+                alt="A warm, styled living room"
+                fetchpriority="high"
+            >
+
+            <div class="lv-hero-content">
+
+                <h1 id="lvHeroTitle">
+                    {% if banner.title %}
+                        {{ banner.title }}
+                    {% else %}
+                        Elevate Your Space<br>
+                        Inspire Your Life
+                    {% endif %}
+                </h1>
+
+                <p>
+                    {{ banner.description|default:"Discover thoughtfully curated home decor that blends style, comfort and elegance." }}
+                </p>
+
+                <a
+                    class="lv-hero-button"
+                    href="{% if banner.button_url %}{{ banner.button_url }}{% else %}{% url 'products:shop' %}{% endif %}"
+                >
+                    {{ banner.button_text|default:"Explore Collection" }}
+                    <span aria-hidden="true">&#8594;</span>
+                </a>
+
+            </div>
+
+        </div>
+
+        {% endwith %}
+
+        <ul class="lv-features">
+
+            <li class="lv-feature">
+                <span class="lv-feature-icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M9 14l-2 7 5-3 5 3-2-7"/></svg>
+                </span>
+                <div>
+                    <strong>Premium Quality</strong>
+                    <p>Carefully Selected Products</p>
+                </div>
+            </li>
+
+            <li class="lv-feature">
+                <span class="lv-feature-icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/></svg>
+                </span>
+                <div>
+                    <strong>Affordable Luxury</strong>
+                    <p>Stylish Decor For Every Home</p>
+                </div>
+            </li>
+
+            <li class="lv-feature">
+                <span class="lv-feature-icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h11a5 5 0 010 10H9M4 9l4-4M4 9l4 4"/></svg>
+                </span>
+                <div>
+                    <strong>Easy Returns</strong>
+                    <p>Hassle-free Returns In 7 Days</p>
+                </div>
+            </li>
+
+            <li class="lv-feature">
+                <span class="lv-feature-icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="3"/></svg>
+                </span>
+                <div>
+                    <strong>Cash on Delivery</strong>
+                    <p>Pay When Your Order Arrives</p>
+                </div>
+            </li>
+
+        </ul>
+
+    </section>
+
+
+    <!-- WELCOME SECTION -->
+    <section class="livora-welcome-section">
+
+        <div class="section-container">
+
+            <div class="welcome-heading reveal-on-scroll">
+
+                <span class="section-kicker">
+                    A LITTLE ABOUT LIVORA
+                </span>
+
+                <h2>
+                    A Home Is More Than a Place.<br>
+                    It's How Life Feels.
+                </h2>
+
+                <p>
+                    We believe the little details make a meaningful
+                    difference. LIVORA brings together thoughtful home
+                    and living finds designed to make everyday moments
+                    feel special.
+                </p>
+
+            </div>
+
+
+            <div class="welcome-cards">
+
+                <article class="welcome-card reveal-on-scroll">
+
+                    <span class="welcome-card-number">01</span>
+
+                    <h3>Thoughtfully Selected</h3>
+
+                    <p>
+                        Discover carefully chosen pieces that bring beauty,
+                        comfort and character into your everyday spaces.
+                    </p>
+
+                    <a href="{% url 'products:shop' %}" class="welcome-link">
+                        Explore The Collection →
+                    </a>
+
+                </article>
+
+
+                <article class="welcome-card reveal-on-scroll">
+
+                    <span class="welcome-card-number">02</span>
+
+                    <h3>Made for Everyday Living</h3>
+
+                    <p>
+                        Find practical and beautiful pieces that fit
+                        naturally into your home and the moments
+                        you share there.
+                    </p>
+
+                    <a href="{% url 'products:shop' %}" class="welcome-link">
+                        Find Your Favourites →
+                    </a>
+
+                </article>
+
+
+                <article class="welcome-card reveal-on-scroll">
+
+                    <span class="welcome-card-number">03</span>
+
+                    <h3>Your Space, Your Story</h3>
+
+                    <p>
+                        Create spaces that reflect your personality,
+                        your lifestyle and the things that matter to you.
+                    </p>
+
+                    <a href="{% url 'products:shop' %}" class="welcome-link">
+                        Get Inspired →
+                    </a>
+
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CATEGORIES -->
+    {% if home_sections.categories.show %}
+
+    <section class="categories-section">
+
+        <div class="section-container">
+
+            <div class="section-heading reveal-on-scroll">
+
+                <span class="section-kicker">
+                    FIND YOUR STYLE
+                </span>
+
+                <h2>
+                    {{ home_sections.categories.heading|default:"Explore by Category" }}
+                </h2>
+
+                <p>
+                    Browse collections that help you bring comfort,
+                    character and thoughtful details into your home.
+                </p>
+
+            </div>
+
+
+            <div class="category-grid">
+
+                {% for category in categories|slice:":4" %}
+
+                    <a
+                        href="{% url 'products:shop' %}?category={{ category.slug|urlencode }}"
+                        class="category-card reveal-on-scroll"
+                    >
+
+                        <div class="category-photo-wrap">
+
+                            {% if category.image %}
+
+                                <img
+                                    class="category-photo"
+                                    src="{{ category.image.url }}"
+                                    alt="{{ category.name }}"
+                                    loading="lazy"
+                                >
+
+                            {% else %}
+
+                                <div class="category-photo"></div>
+
+                            {% endif %}
+
+                        </div>
+
+
+                        <div class="category-card-content">
+
+                            <h3>{{ category.name }}</h3>
+
+                            <span>Explore Category →</span>
+
+                        </div>
+
+                    </a>
+
+                {% empty %}
+
+                    <div class="homepage-empty-state">
+                        <p>
+                            Our categories are being prepared.
+                            Please check back soon.
+                        </p>
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </section>
+
+    {% endif %}
+
+
+    <!-- FEATURED PRODUCTS -->
+    {% if home_sections.featured_products.show %}
+
+    <section class="featured-selection-section">
+
+        <div class="section-container">
+
+            <div class="section-heading reveal-on-scroll">
+
+                <span class="section-kicker">
+                    THE LIVORA EDIT
+                </span>
+
+                <h2>
+                    {{ home_sections.featured_products.heading|default:"Our Thoughtful Selection" }}
+                </h2>
+
+                <p>
+                    A considered collection of lovely finds,
+                    selected to make your everyday spaces feel special.
+                </p>
+
+            </div>
+
+
+            <div class="featured-selection-grid">
+
+                {% for product in featured_products %}
+
+                    <article class="featured-selection-card reveal-on-scroll">
+
+                        <a
+                            href="{% url 'products:product_detail' product.slug %}"
+                            class="featured-selection-photo"
+                        >
+
+                            {% if product.image %}
+
+                                <img
+                                    src="{{ product.image.url }}"
+                                    alt="{{ product.name }}"
+                                    loading="lazy"
+                                >
+
+                            {% else %}
+
+                                <img
+                                    src="{% static 'images/product-placeholder.png' %}"
+                                    alt="{{ product.name }}"
+                                    loading="lazy"
+                                >
+
+                            {% endif %}
+
+                        </a>
+
+
+                        <div class="featured-selection-details">
+
+                            <h3>
+                                <a href="{% url 'products:product_detail' product.slug %}">
+                                    {{ product.name }}
+                                </a>
+                            </h3>
+
+
+                            <div class="product-price">
+
+                                <span>LKR {{ product.price|price_format }}</span>
+
+                                {% if product.compare_at_price and product.compare_at_price > product.price %}
+                                    <span class="product-old-price">
+                                        LKR {{ product.compare_at_price|price_format }}
+                                    </span>
+                                {% endif %}
+
+                            </div>
+
+
+                            <a
+                                href="{% url 'products:product_detail' product.slug %}"
+                                class="product-discover-link"
+                            >
+                                Discover More →
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                {% empty %}
+
+                    <div class="homepage-empty-state">
+                        <p>Our featured selection is being updated.</p>
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+
+            <div style="text-align:center; margin-top:35px;">
+
+                <a href="{% url 'products:shop' %}" class="primary-button">
+                    View All Products →
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    {% endif %}
+
+
+    <!-- PROMOTIONAL BANNERS -->
+    {% if promo_banners %}
+
+    <section class="special-offers-section">
+
+        <div class="section-container">
+
+            <div class="section-heading reveal-on-scroll">
+
+                <span class="section-kicker">
+                    A LITTLE INSPIRATION
+                </span>
+
+                <h2>A Little Something Special</h2>
+
+                <p>
+                    Explore special collections and lovely finds
+                    selected for your home.
+                </p>
+
+            </div>
+
+
+            <div class="promo-banner-grid">
+
+                {% for banner in promo_banners %}
+
+                    <article class="promo-banner reveal-on-scroll">
+
+                        {% if banner.image %}
+
+                            <img
+                                class="promo-banner-image"
+                                src="{{ banner.image.url }}"
+                                alt="{{ banner.title|default:'LIVORA special collection' }}"
+                                loading="lazy"
+                            >
+
+                        {% endif %}
+
+
+                        <div class="promo-banner-content">
+
+                            <h3>{{ banner.title }}</h3>
+
+                            {% if banner.description %}
+                                <p>{{ banner.description }}</p>
+                            {% endif %}
+
+
+                            {% if banner.button_url %}
+
+                                <a href="{{ banner.button_url }}" class="primary-button">
+                                    {{ banner.button_text|default:"Discover More" }} →
+                                </a>
+
+                            {% else %}
+
+                                <a href="{% url 'products:shop' %}" class="primary-button">
+                                    {{ banner.button_text|default:"Discover More" }} →
+                                </a>
+
+                            {% endif %}
+
+                        </div>
+
+                    </article>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </section>
+
+    {% endif %}
+
+
+    <!-- NEW ARRIVALS CAROUSEL -->
+    {% if home_sections.new_arrivals.show %}
+
+    <section class="new-arrivals-section">
+
+        <div class="section-container">
+
+            <div class="carousel-heading-actions">
+
+                <div class="section-heading reveal-on-scroll">
+
+                    <span class="section-kicker">
+                        JUST ARRIVED
+                    </span>
+
+                    <h2>
+                        {{ home_sections.new_arrivals.heading|default:"Fresh Finds for Your Home" }}
+                    </h2>
+
+                    <p>
+                        Discover the latest additions to our collection
+                        and find something lovely for your space.
+                    </p>
+
+                </div>
+
+
+                <div class="carousel-arrows">
+
+                    <button
+                        type="button"
+                        class="carousel-arrow"
+                        data-carousel-prev="newArrivalsTrack"
+                        aria-label="Scroll to previous products"
+                    >
+                        &#8592;
+                    </button>
+
+                    <button
+                        type="button"
+                        class="carousel-arrow"
+                        data-carousel-next="newArrivalsTrack"
+                        aria-label="Scroll to next products"
+                    >
+                        &#8594;
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="product-carousel-viewport" id="newArrivalsViewport">
+
+                <div class="product-carousel-track" id="newArrivalsTrack">
+
+                    {% for product in new_arrivals %}
+
+                        <article class="livora-product-card">
+
+                            <a
+                                href="{% url 'products:product_detail' product.slug %}"
+                                class="product-photo"
+                            >
+
+                                <span class="product-badge">
+                                    NEW ARRIVAL
+                                </span>
+
+                                {% if product.image %}
+
+                                    <img
+                                        src="{{ product.image.url }}"
+                                        alt="{{ product.name }}"
+                                        loading="lazy"
+                                    >
+
+                                {% else %}
+
+                                    <img
+                                        src="{% static 'images/product-placeholder.png' %}"
+                                        alt="{{ product.name }}"
+                                        loading="lazy"
+                                    >
+
+                                {% endif %}
+
+                            </a>
+
+
+                            <div class="product-details">
+
+                                <h3>
+                                    <a href="{% url 'products:product_detail' product.slug %}">
+                                        {{ product.name }}
+                                    </a>
+                                </h3>
+
+
+                                <div class="product-price">
+
+                                    <span>LKR {{ product.price|price_format }}</span>
+
+                                    {% if product.compare_at_price and product.compare_at_price > product.price %}
+                                        <span class="product-old-price">
+                                            LKR {{ product.compare_at_price|price_format }}
+                                        </span>
+                                    {% endif %}
+
+                                </div>
+
+
+                                <a
+                                    href="{% url 'products:product_detail' product.slug %}"
+                                    class="product-discover-link"
+                                >
+                                    View Product →
+                                </a>
+
+                            </div>
+
+                        </article>
+
+                    {% empty %}
+
+                        <div class="homepage-empty-state">
+                            <p>New arrivals will be displayed here soon.</p>
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    {% endif %}
+
+
+    <!-- BEST SELLERS -->
+    {% if home_sections.best_sellers.show %}
+
+    <section class="best-sellers-section">
+
+        <div class="section-container">
+
+            <div class="section-heading reveal-on-scroll">
+
+                <span class="section-kicker">
+                    LOVED IN HOMES LIKE YOURS
+                </span>
+
+                <h2>
+                    Our Best-Selling Products
+                </h2>
+
+                <p>
+                    Take a look at the pieces customers keep coming back to.
+                </p>
+
+            </div>
+
+
+            <div class="product-grid">
+
+                {% for product in best_sellers %}
+
+                    <article class="livora-product-card reveal-on-scroll">
+
+                        <a
+                            href="{% url 'products:product_detail' product.slug %}"
+                            class="product-photo"
+                        >
+
+                            <span class="product-badge">
+                                Best Seller
+                            </span>
+
+                            {% if product.image %}
+
+                                <img
+                                    src="{{ product.image.url }}"
+                                    alt="{{ product.name }}"
+                                    loading="lazy"
+                                >
+
+                            {% else %}
+
+                                <img
+                                    src="{% static 'images/product-placeholder.png' %}"
+                                    alt="{{ product.name }}"
+                                    loading="lazy"
+                                >
+
+                            {% endif %}
+
+                        </a>
+
+
+                        <div class="product-details">
+
+                            <h3>
+                                <a href="{% url 'products:product_detail' product.slug %}">
+                                    {{ product.name }}
+                                </a>
+                            </h3>
+
+
+                            <div class="product-price">
+
+                                <span>LKR {{ product.price|price_format }}</span>
+
+                                {% if product.compare_at_price and product.compare_at_price > product.price %}
+                                    <span class="product-old-price">
+                                        LKR {{ product.compare_at_price|price_format }}
+                                    </span>
+                                {% endif %}
+
+                            </div>
+
+
+                            <a
+                                href="{% url 'products:product_detail' product.slug %}"
+                                class="product-discover-link"
+                            >
+                                View Product →
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                {% empty %}
+
+                    <div class="homepage-empty-state">
+                        <p>Our customer favourites will appear here soon.</p>
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </section>
+
+    {% endif %}
+
+
+    <!-- SPECIAL OFFERS -->
+    {% if home_sections.special_offers.show and special_offers %}
+
+    <section class="special-offers-section">
+
+        <div class="section-container">
+
+            <div class="section-heading reveal-on-scroll">
+
+                <span class="section-kicker">
+                    SPECIAL OFFER
+                </span>
+
+                <h2>
+                    {{ home_sections.special_offers.heading|default:"A Little Something Special" }}
+                </h2>
+
+                <p>
+                    Discover selected pieces and special selection
+                    worth making room for.
+                </p>
+
+            </div>
+
+
+            <div class="product-grid">
+
+                {% for product in special_offers %}
+
+                    <article class="livora-product-card reveal-on-scroll">
+
+                        <a
+                            href="{% url 'products:product_detail' product.slug %}"
+                            class="product-photo"
+                        >
+
+                            <span class="product-badge">
+                                SPECIAL OFFER
+                            </span>
+
+                            {% if product.image %}
+
+                                <img
+                                    src="{{ product.image.url }}"
+                                    alt="{{ product.name }}"
+                                    loading="lazy"
+                                >
+
+                            {% else %}
+
+                                <img
+                                    src="{% static 'images/product-placeholder.png' %}"
+                                    alt="{{ product.name }}"
+                                    loading="lazy"
+                                >
+
+                            {% endif %}
+
+                        </a>
+
+
+                        <div class="product-details">
+
+                            <h3>
+                                <a href="{% url 'products:product_detail' product.slug %}">
+                                    {{ product.name }}
+                                </a>
+                            </h3>
+
+
+                            <div class="product-price">
+
+                                <span>LKR {{ product.price|price_format }}</span>
+
+                                {% if product.compare_at_price and product.compare_at_price > product.price %}
+                                    <span class="product-old-price">
+                                        LKR {{ product.compare_at_price|price_format }}
+                                    </span>
+                                {% endif %}
+
+                            </div>
+
+
+                            <a
+                                href="{% url 'products:product_detail' product.slug %}"
+                                class="product-discover-link"
+                            >
+                                View Product →
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </section>
+
+    {% endif %}
+
+
+    <!-- BRAND STORY -->
+    <section class="brand-story-section">
+
+        <div class="section-container">
+
+            <div class="brand-story-layout">
+
+                <div class="brand-story-image-wrap reveal-on-scroll">
+
+                    <img
+                        class="brand-story-image"
+                        src="{% static 'images/livora-brand.jpg' %}"
+                        alt="A thoughtfully styled and welcoming home"
+                        loading="lazy"
+                    >
+
+                </div>
+
+
+                <div class="brand-story-content reveal-on-scroll">
+
+                    <span class="section-kicker">
+                        THE LIVORA WAY
+                    </span>
+
+                    <h2>
+                        Thoughtful Details.<br>
+                        Meaningful Spaces.
+                    </h2>
+
+                    <p>
+                        At LIVORA, we believe a beautiful home is built
+                        through the details that make everyday life feel
+                        more comfortable, personal and meaningful.
+                    </p>
+
+                    <p>
+                        Our collections are chosen with the idea that
+                        your space should feel like you. Whether you are
+                        refreshing a favourite corner or discovering
+                        something new, we hope you find pieces that
+                        make your home feel special.
+                    </p>
+
+                    <a href="{% url 'about' %}" class="primary-button">
+                        Discover LIVORA →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CUSTOMER REVIEWS -->
+    {% if home_sections.reviews.show and customer_reviews %}
+
+    <section class="reviews-section">
+
+        <div class="section-container">
+
+            <div class="section-heading reveal-on-scroll">
+
+                <span class="section-kicker">
+                    CUSTOMER TESTIMONIALS
+                </span>
+
+                <h2>
+                    What Our Customers Say
+                </h2>
+
+                <p>
+                    Every thoughtful detail means more when it finds
+                    a place in someone's home.
+                </p>
+
+            </div>
+
+
+            <div class="reviews-carousel">
+
+                <button
+                    type="button"
+                    class="review-carousel-arrow"
+                    id="reviewPrevious"
+                    aria-label="Previous customer reviews"
+                >
+                    &#8592;
+                </button>
+
+
+                <div class="review-carousel-viewport">
+
+                    <div class="review-carousel-track" id="reviewCarouselTrack">
+
+                        {% for review in customer_reviews %}
+
+                            <article class="review-card">
+
+                                <div
+                                    class="review-stars"
+                                    aria-label="{{ review.rating }} out of 5 stars"
+                                >
+
+                                    {% for star in "12345" %}
+
+                                        {% if forloop.counter <= review.rating %}
+                                            <span aria-hidden="true">★</span>
+                                        {% else %}
+                                            <span aria-hidden="true">☆</span>
+                                        {% endif %}
+
+                                    {% endfor %}
+
+                                </div>
+
+
+                                <h3>
+                                    {{ review.title|default:"A Lovely Experience" }}
+                                </h3>
+
+
+                                <p class="review-comment">
+                                    {{ review.comment }}
+                                </p>
+
+                            </article>
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="review-carousel-arrow"
+                    id="reviewNext"
+                    aria-label="Next customer reviews"
+                >
+                    &#8594;
+                </button>
+
+            </div>
+
+
+            <div
+                class="review-carousel-dots"
+                id="reviewCarouselDots"
+                aria-label="Choose review page"
+            ></div>
+
+        </div>
+
+    </section>
+
+    {% endif %}
+
+
+    <!-- FINAL CALL TO ACTION -->
+    <section class="final-cta-section">
+
+        <div class="section-container">
+
+            <div class="final-cta-inner reveal-on-scroll">
+
+                <span class="section-kicker">
+                    YOUR HOME, YOUR STORY
+                </span>
+
+                <h2>
+                    Find The Pieces That Feel Like You.
+                </h2>
+
+                <p>
+                    Explore thoughtful finds, discover new favourites
+                    and bring a little more beauty into your everyday.
+                </p>
+
+                <a href="{% url 'products:shop' %}" class="primary-button">
+                    Explore the Collection →
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- NEWSLETTER -->
+    <section class="newsletter-section">
+
+        <div class="section-container">
+
+            <div class="newsletter-inner reveal-on-scroll">
+
+                <span class="section-kicker">
+                    A NOTE FROM LIVORA
+                </span>
+
+                <h2>
+                    A Little Inspiration, Delivered.
+                </h2>
+
+                <p>
+                    Stay in touch for new arrivals, thoughtful finds
+                    and updates from LIVORA.
+                </p>
+
+
+                <form
+                    class="newsletter-form"
+                    action="{% url 'newsletter_subscribe' %}"
+                    method="post"
+                >
+
+                    {% csrf_token %}
+
+                    <label for="livoraNewsletterEmail" class="sr-only">
+                        Email address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="livoraNewsletterEmail"
+                        name="email"
+                        placeholder="Enter your email address"
+                        autocomplete="email"
+                        required
+                    >
+
+                    <button type="submit">
+                        Subscribe →
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+{% endblock %}
+
+
+{% block extra_js %}
+<script src="{% static 'js/homepage.js' %}" defer></script>
+{% endblock %}

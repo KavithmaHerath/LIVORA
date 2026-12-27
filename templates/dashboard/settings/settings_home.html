@@ -1,0 +1,96 @@
+{% extends "dashboard/base_admin.html" %}
+{% load static %}
+
+{% block title %}System Settings | LIVORA{% endblock %}
+{% block page_heading %}System Settings{% endblock %}
+{% block page_subheading %}Configure your store operations and administration.{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/admin-insights.css' %}">
+
+<div class="insights-page">
+
+    <div class="settings-shortcuts">
+        <a href="{% url 'dashboard:admin_profile' %}">Admin Profile</a>
+        <a href="{% url 'dashboard:admin_password' %}">Password Management</a>
+        <a href="{% url 'dashboard:activity_log' %}">Activity Logs</a>
+    </div>
+
+    <section class="insight-panel form-panel">
+        <form method="post">
+            {% csrf_token %}
+
+            <h2>Store Settings</h2>
+            <p>Store name and customer support details.</p>
+
+            {% for field in form %}
+                {% if field.name == "store_name" or field.name == "support_email" or field.name == "support_phone" or field.name == "currency" %}
+                    <div class="form-field">
+                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field }}
+                        {{ field.errors }}
+                    </div>
+                {% endif %}
+            {% endfor %}
+
+            <hr>
+            <h2>Shipping Settings</h2>
+            <p>These values are used when new orders are placed.</p>
+
+            {% for field in form %}
+                {% if field.name == "shipping_fee" or field.name == "free_shipping_threshold" %}
+                    <div class="form-field">
+                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field }}
+                        {{ field.errors }}
+                    </div>
+                {% endif %}
+            {% endfor %}
+
+            <hr>
+            <h2>Tax Settings</h2>
+
+            {% for field in form %}
+                {% if field.name == "tax_enabled" or field.name == "tax_rate" %}
+                    <div class="form-field">
+                        <label class="check-field">
+                            {{ field }} {{ field.label }}
+                        </label>
+                        {{ field.errors }}
+                    </div>
+                {% endif %}
+            {% endfor %}
+
+            <hr>
+            <h2>Payment Settings</h2>
+            <p>Card payment is currently a local demonstration only.</p>
+
+            {% for field in form %}
+                {% if field.name == "allow_cash_on_delivery" or field.name == "allow_demo_card" %}
+                    <div class="form-field">
+                        <label class="check-field">
+                            {{ field }} {{ field.label }}
+                        </label>
+                        {{ field.errors }}
+                    </div>
+                {% endif %}
+            {% endfor %}
+
+            <hr>
+            <h2>Notification Settings</h2>
+
+            {% for field in form %}
+                {% if field.name == "notify_new_orders" or field.name == "notify_low_stock" or field.name == "notify_new_reviews" or field.name == "low_stock_threshold" %}
+                    <div class="form-field">
+                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field }}
+                        {{ field.errors }}
+                    </div>
+                {% endif %}
+            {% endfor %}
+
+            <button class="insight-button" type="submit">Save All Settings</button>
+        </form>
+    </section>
+</div>
+{% endblock %}

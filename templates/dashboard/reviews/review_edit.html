@@ -1,0 +1,33 @@
+{% extends "dashboard/base_admin.html" %}
+{% load static %}
+
+{% block title %}Edit Review | LIVORA{% endblock %}
+{% block page_heading %}Edit Customer Review{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/admin-insights.css' %}">
+
+<section class="insight-panel form-panel">
+    <p><strong>Customer:</strong> {{ review.customer.email }}</p>
+    <p><strong>Product:</strong> {{ review.product.name }}</p>
+
+    <form method="post">
+        {% csrf_token %}
+
+        {% for field in form %}
+            <div class="form-field">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% for error in field.errors %}
+                    <small class="field-error">{{ error }}</small>
+                {% endfor %}
+            </div>
+        {% endfor %}
+
+        <div class="form-actions">
+            <button class="insight-button" type="submit">Save Review</button>
+            <a class="insight-button secondary" href="{% url 'dashboard:review_list' %}">Cancel</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

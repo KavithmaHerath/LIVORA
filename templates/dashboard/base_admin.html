@@ -1,0 +1,661 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}LIVORA Admin{% endblock %}
+    </title>
+
+    <!-- Main dashboard stylesheet -->
+    <link
+        rel="stylesheet"
+        href="{% static 'css/admin-dashboard.css' %}"
+    >
+
+    <!-- User management stylesheet -->
+    <link
+        rel="stylesheet"
+        href="{% static 'css/admin-users.css' %}"
+    >
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Font Awesome icons -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <!-- Logo and sidebar enhancements -->
+    <style>
+
+        /* ==================================================
+           LIVORA CIRCULAR LOGO
+        ================================================== */
+
+        .admin-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .brand-mark {
+            width: 48px;
+            height: 48px;
+            min-width: 48px;
+            border-radius: 50%;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #ffffff;
+            border: 1px solid #e5eee8;
+        }
+
+        .brand-mark img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            display: block;
+        }
+
+        .brand-copy {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .brand-copy strong {
+            font-family: "Manrope", sans-serif;
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .brand-copy small {
+            font-size: 9px;
+            letter-spacing: 1.5px;
+        }
+
+        /* ==================================================
+           NAVIGATION HOVER EFFECT
+        ================================================== */
+
+        .nav-link {
+            transition:
+                background 0.25s ease,
+                color 0.25s ease,
+                transform 0.25s ease;
+        }
+
+        .nav-link:hover {
+            transform: translateX(3px);
+        }
+
+        .nav-icon {
+            transition: transform 0.25s ease;
+        }
+
+        .nav-link:hover .nav-icon {
+            transform: scale(1.08);
+        }
+
+        /* ==================================================
+           PAGE ANIMATION
+        ================================================== */
+
+        .admin-main {
+            animation: adminFadeIn 0.45s ease both;
+        }
+
+        @keyframes adminFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ==================================================
+           ACCESSIBILITY
+        ================================================== */
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
+    </style>
+
+    <!-- Additional page-specific head content -->
+    {% block extra_head %}{% endblock %}
+
+    <!-- Page-specific CSS -->
+    {% block extra_css %}{% endblock %}
+
+</head>
+
+
+<body class="admin-body">
+
+
+<div class="admin-shell">
+
+
+    <!-- ==================================================
+         LEFT SIDEBAR
+    ================================================== -->
+
+    <aside class="admin-sidebar">
+
+
+        <!-- BRAND -->
+
+        <a
+            href="{% url 'dashboard:admin_overview' %}"
+            class="admin-brand"
+            title="LIVORA Dashboard"
+        >
+
+            <span class="brand-mark">
+
+                <!-- Circular LIVORA logo -->
+                <img
+                    src="{% static 'images/livora-logo.png' %}"
+                    alt="LIVORA Logo"
+                >
+
+            </span>
+
+            <span class="brand-copy">
+
+                <strong>LIVORA</strong>
+
+                <small>ADMIN WORKSPACE</small>
+
+            </span>
+
+        </a>
+
+
+        <div class="sidebar-caption">
+            WORKSPACE
+        </div>
+
+
+        <!-- ==================================================
+             NAVIGATION
+        ================================================== -->
+
+        <nav class="admin-navigation">
+
+
+            <!-- DASHBOARD -->
+
+            <a
+                href="{% url 'dashboard:admin_overview' %}"
+                class="nav-link {% if request.resolver_match.url_name == 'admin_overview' %}active{% endif %}"
+                title="Dashboard Overview"
+            >
+
+                <span class="nav-icon">
+                    <i class="fa-solid fa-chart-pie"></i>
+                </span>
+
+                <span class="nav-label">
+                    Dashboard Overview
+                </span>
+
+            </a>
+
+
+            <!-- PRODUCTS -->
+
+            <a
+                href="{% url 'dashboard:admin_product_list' %}"
+                class="nav-link {% if 'product' in request.resolver_match.url_name %}active{% endif %}"
+                title="Product Management"
+            >
+
+                <span class="nav-icon">
+                    <i class="fa-solid fa-box-open"></i>
+                </span>
+
+                <span class="nav-label">
+                    Product Management
+                </span>
+
+            </a>
+
+
+            <!-- CATEGORIES -->
+
+            <a
+                href="{% url 'dashboard:admin_category_list' %}"
+                class="nav-link {% if 'category' in request.resolver_match.url_name %}active{% endif %}"
+                title="Category Management"
+            >
+
+                <span class="nav-icon">
+                    <i class="fa-solid fa-layer-group"></i>
+                </span>
+
+                <span class="nav-label">
+                    Category Management
+                </span>
+
+            </a>
+
+
+            <!-- ORDERS -->
+
+            <a
+                href="{% url 'dashboard:admin_order_list' %}"
+                class="nav-link {% if 'order' in request.resolver_match.url_name %}active{% endif %}"
+                title="Order Management"
+            >
+
+                <span class="nav-icon">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                </span>
+
+                <span class="nav-label">
+                    Order Management
+                </span>
+
+            </a>
+
+
+            <!-- ADMINISTRATORS -->
+
+            <a
+                href="{% url 'dashboard:admin_user_list' %}"
+                class="nav-link {% if 'admin_user' in request.resolver_match.url_name %}active{% endif %}"
+                title="Administrator Management"
+            >
+
+                <span class="nav-icon">
+                    <i class="fa-solid fa-user-shield"></i>
+                </span>
+
+                <span class="nav-label">
+                    Administrator Management
+                </span>
+
+            </a>
+
+
+            <!-- MANAGERS -->
+
+            <a
+                href="{% url 'dashboard:admin_manager_list' %}"
+                class="nav-link {% if 'manager' in request.resolver_match.url_name %}active{% endif %}"
+                title="Manager Management"
+            >
+
+                <span class="nav-icon">
+                    <i class="fa-solid fa-user-tie"></i>
+                </span>
+
+                <span class="nav-label">
+                    Manager Management
+                </span>
+
+            </a>
+
+
+            <!-- CUSTOMERS -->
+
+            <a
+                href="{% url 'dashboard:admin_customer_list' %}"
+                class="nav-link {% if 'customer' in request.resolver_match.url_name %}active{% endif %}"
+                title="Customer Management"
+            >
+
+                <span class="nav-icon">
+                    <i class="fa-solid fa-users"></i>
+                </span>
+
+                <span class="nav-label">
+                    Customer Management
+                </span>
+
+            </a>
+
+
+            <!-- WEBSITE MANAGEMENT -->
+
+            <a
+                href="{% url 'dashboard:website_management_home' %}"
+                class="nav-link {% if 'website' in request.resolver_match.url_name %}active{% endif %}"
+                title="Website Management"
+            >
+
+                <span class="nav-icon">
+                    <i class="fa-solid fa-globe"></i>
+                </span>
+
+                <span class="nav-label">
+                    Website Management
+                </span>
+
+            </a>
+
+
+            <!-- REVIEWS MANAGEMENT -->
+
+            <a
+                href="{% url 'dashboard:review_list' %}"
+                class="nav-link {% if 'review' in request.resolver_match.url_name %}active{% endif %}"
+                title="Reviews Management"
+            >
+
+                <span class="nav-icon">
+                    <i class="fa-solid fa-star"></i>
+                </span>
+
+                <span class="nav-label">
+                    Reviews Management
+                </span>
+
+            </a>
+
+
+            <!-- REPORTS AND ANALYTICS -->
+
+            <a
+                href="{% url 'dashboard:reports_home' %}"
+                class="nav-link {% if 'reports' in request.resolver_match.url_name %}active{% endif %}"
+                title="Reports and Analytics"
+            >
+
+                <span class="nav-icon">
+                    <i class="fa-solid fa-chart-line"></i>
+                </span>
+
+                <span class="nav-label">
+                    Reports & Analytics
+                </span>
+
+            </a>
+
+
+            <!-- SYSTEM SETTINGS -->
+
+            <a
+                href="{% url 'dashboard:system_settings' %}"
+                class="nav-link {% if 'settings' in request.resolver_match.url_name or 'profile' in request.resolver_match.url_name or 'password' in request.resolver_match.url_name or 'activity' in request.resolver_match.url_name %}active{% endif %}"
+                title="System Settings"
+            >
+
+                <span class="nav-icon">
+                    <i class="fa-solid fa-sliders"></i>
+                </span>
+
+                <span class="nav-label">
+                    System Settings
+                </span>
+
+            </a>
+
+
+            <!-- NOTIFICATIONS -->
+
+            <a
+                href="{% url 'dashboard:admin_notification_list' %}"
+                class="nav-link {% if 'notification' in request.resolver_match.url_name %}active{% endif %}"
+                title="Notifications"
+            >
+
+                <span class="nav-icon">
+                    <i class="fa-solid fa-bell"></i>
+                </span>
+
+                <span class="nav-label">
+                    Notifications
+                </span>
+
+            </a>
+
+
+        </nav>
+
+
+        <!-- ==================================================
+             SIDEBAR BOTTOM
+        ================================================== -->
+
+        <div class="sidebar-bottom">
+
+
+            <!-- CURRENT ADMIN -->
+
+            <div class="sidebar-user">
+
+                <span class="user-avatar">
+
+                    {{ request.user.first_name|default:"A"|slice:":1"|upper }}
+
+                </span>
+
+                <span class="user-copy">
+
+                    <strong>
+                        {{ request.user.first_name }}
+                        {{ request.user.last_name }}
+                    </strong>
+
+                    <small>
+                        Administrator
+                    </small>
+
+                </span>
+
+            </div>
+
+
+            <!-- LOGOUT -->
+
+            <form method="post" action="{% url 'logout' %}">
+
+                {% csrf_token %}
+
+                <button
+                    type="submit"
+                    class="logout-link"
+                >
+
+                    <span class="nav-icon">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                    </span>
+
+                    <span class="nav-label">
+                        Log out
+                    </span>
+
+                </button>
+
+            </form>
+
+
+        </div>
+
+
+    </aside>
+
+
+    <!-- ==================================================
+         MAIN CONTENT AREA
+    ================================================== -->
+
+    <main class="admin-main">
+
+
+        <!-- TOPBAR -->
+
+        <header class="admin-topbar">
+
+
+            <div class="topbar-heading">
+
+                <span class="topbar-eyebrow">
+                    LIVORA / ADMINISTRATION
+                </span>
+
+                <h1>
+
+                    {% block page_heading %}
+                        Dashboard Overview
+                    {% endblock %}
+
+                </h1>
+
+                <p>
+
+                    {% block page_subheading %}
+                        Your store at a glance.
+                    {% endblock %}
+
+                </p>
+
+            </div>
+
+
+            <div class="topbar-actions">
+
+
+                <!-- CURRENT DATE -->
+
+                <div class="topbar-date">
+
+                    <i class="fa-regular fa-calendar"></i>
+
+                    {% now "D, d M Y" %}
+
+                </div>
+
+
+                <!-- CURRENT ADMIN -->
+
+                <div class="topbar-profile">
+
+                    <span class="profile-avatar">
+
+                        {{ request.user.first_name|default:"A"|slice:":1"|upper }}
+
+                    </span>
+
+                    <span>
+
+                        <strong>
+                            {{ request.user.first_name }}
+                        </strong>
+
+                        <small>
+                            Administrator
+                        </small>
+
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+        </header>
+
+
+        <!-- ==================================================
+             DJANGO MESSAGES
+        ================================================== -->
+
+        {% if messages %}
+
+            <section class="admin-messages">
+
+                {% for message in messages %}
+
+                    <div class="admin-message {{ message.tags }}">
+
+                        <i class="fa-solid fa-circle-info"></i>
+
+                        {{ message }}
+
+                    </div>
+
+                {% endfor %}
+
+            </section>
+
+        {% endif %}
+
+
+        <!-- ==================================================
+             PAGE CONTENT
+        ================================================== -->
+
+        {% block content %}{% endblock %}
+
+
+        <!-- ==================================================
+             FOOTER
+        ================================================== -->
+
+        <footer class="admin-footer">
+
+            <span>
+                © {% now "Y" %} LIVORA
+            </span>
+
+            <span>
+                Store administration workspace
+            </span>
+
+        </footer>
+
+
+    </main>
+
+
+</div>
+
+
+<!-- ======================================================
+     PAGE-SPECIFIC JAVASCRIPT
+====================================================== -->
+
+{% block extra_scripts %}{% endblock %}
+
+
+</body>
+</html>

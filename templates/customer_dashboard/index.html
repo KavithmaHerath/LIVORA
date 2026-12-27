@@ -1,0 +1,272 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}My Account | LIVORA{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/customer-dashboard.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-page">
+    <div class="dashboard-container">
+
+        <!-- Dashboard heading -->
+        <div class="dashboard-heading">
+            <div>
+                <span class="dashboard-eyebrow">YOUR LIVORA ACCOUNT</span>
+
+                <h1>
+                    Welcome, {{ user.first_name }}.
+                </h1>
+
+                <p>
+                    Manage your personal information and shopping activity.
+                </p>
+            </div>
+
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="logout-button">
+                    Sign Out
+                </button>
+            </form>
+        </div>
+
+        <!-- Messages -->
+        {% if messages %}
+            <div class="dashboard-messages">
+                {% for message in messages %}
+                    <div class="dashboard-message {{ message.tags }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <!-- Dashboard navigation -->
+        <div class="dashboard-links">
+
+            <a href="/orders/history/" class="dashboard-link">
+                <span class="dashboard-link-icon">01</span>
+                <span>
+                    <strong>My Orders</strong>
+                    <small>View your order history</small>
+                </span>
+                <span class="dashboard-arrow">→</span>
+            </a>
+
+            <a href="{% url 'products:shop' %}" class="dashboard-link">
+                <span class="dashboard-link-icon">02</span>
+                <span>
+                    <strong>Continue Shopping</strong>
+                    <small>Explore the LIVORA collection</small>
+                </span>
+                <span class="dashboard-arrow">→</span>
+            </a>
+
+        </div>
+
+        <!-- Profile section -->
+        <div class="profile-section" id="edit-profile">
+
+            <div class="profile-section-heading">
+                <div>
+                    <span class="dashboard-eyebrow">PERSONAL INFORMATION</span>
+                    <h2>My Profile</h2>
+                    <p>
+                        View and update the details associated with your account.
+                    </p>
+                </div>
+
+                <span class="profile-status">Customer Account</span>
+            </div>
+
+            <div class="profile-layout">
+
+                <!-- Current details -->
+                <div class="profile-details">
+                    <h3>Current Details</h3>
+
+                    <div class="detail-row">
+                        <span>First Name</span>
+                        <strong>{{ user.first_name|default:"Not provided" }}</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>Last Name</span>
+                        <strong>{{ user.last_name|default:"Not provided" }}</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>Email Address</span>
+                        <strong>{{ user.email }}</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>Phone Number</span>
+                        <strong id="current-phone">{{ user.phone|default:"Not provided" }}</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>Account Type</span>
+                        <strong>{{ user.get_role_display }}</strong>
+                    </div>
+                </div>
+
+                <!-- Edit profile form -->
+                <div class="profile-edit">
+                    <h3>Edit Profile</h3>
+
+                    <p class="profile-form-description">
+                        Make changes to your personal information below.
+                    </p>
+
+                    <form method="POST" class="profile-form">
+                        {% csrf_token %}
+
+                        {% for field in profile_form %}
+                            <div class="profile-field">
+
+                                <label for="{{ field.id_for_label }}">
+                                    {{ field.label }}
+                                </label>
+
+                                {% if "phone" in field.name|lower or "mobile" in field.name|lower %}
+
+                                    <input
+                                        type="tel"
+                                        name="{{ field.html_name }}"
+                                        id="{{ field.id_for_label }}"
+                                        value="{{ field.value|default_if_none:'' }}"
+                                        class="{{ field.field.widget.attrs.class|default:'' }}"
+                                        placeholder="+94 77 123 4567"
+                                        maxlength="16"
+                                        minlength="16"
+                                        inputmode="tel"
+                                        autocomplete="tel"
+                                        pattern="\+94 [0-9]{2} [0-9]{3} [0-9]{4}"
+                                        title="Enter a Sri Lankan mobile number in the format +94 77 123 4567"
+                                        {% if field.field.required %}required{% endif %}
+                                    >
+
+                                {% else %}
+
+                                    {{ field }}
+
+                                {% endif %}
+
+                                {% if field.errors %}
+                                    <div class="field-error">
+                                        {% for error in field.errors %}
+                                            <span>{{ error }}</span>
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+
+                            </div>
+                        {% endfor %}
+
+                        {% if profile_form.non_field_errors %}
+                            <div class="field-error">
+                                {% for error in profile_form.non_field_errors %}
+                                    <span>{{ error }}</span>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+
+                        <button type="submit" class="save-profile-button">
+                            Save Changes
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const phoneFields = document.querySelectorAll(
+        '.profile-form input[type="tel"]'
+    );
+
+    function formatSriLankanPhone(value) {
+
+        let digits = value.replace(/\D/g, "");
+
+        // Remove country code if already entered.
+        if (digits.startsWith("94")) {
+            digits = digits.substring(2);
+        }
+
+        // Remove leading zero from local number.
+        if (digits.startsWith("0")) {
+            digits = digits.substring(1);
+        }
+
+        // Maximum 9 digits after +94.
+        digits = digits.substring(0, 9);
+
+        let formatted = "+94";
+
+        if (digits.length > 0) {
+            formatted += " " + digits.substring(0, 2);
+        }
+
+        if (digits.length > 2) {
+            formatted += " " + digits.substring(2, 5);
+        }
+
+        if (digits.length > 5) {
+            formatted += " " + digits.substring(5, 9);
+        }
+
+        return formatted;
+    }
+
+    phoneFields.forEach(function (phoneInput) {
+
+        phoneInput.addEventListener("input", function () {
+            this.value = formatSriLankanPhone(this.value);
+        });
+
+        phoneInput.addEventListener("focus", function () {
+            if (!this.value) {
+                this.value = "+94 ";
+            }
+        });
+
+        phoneInput.addEventListener("blur", function () {
+            if (this.value === "+94 ") {
+                this.value = "";
+            }
+        });
+
+        // Format existing phone number when the page loads.
+        if (phoneInput.value) {
+            phoneInput.value = formatSriLankanPhone(phoneInput.value);
+        }
+
+    });
+
+    // Format the current phone number shown in profile details.
+    const currentPhone = document.getElementById("current-phone");
+
+    if (currentPhone) {
+        const originalValue = currentPhone.textContent.trim();
+
+        if (originalValue && originalValue !== "Not provided") {
+            currentPhone.textContent = formatSriLankanPhone(originalValue);
+        }
+    }
+
+});
+</script>
+
+{% endblock %}

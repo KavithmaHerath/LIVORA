@@ -1,0 +1,358 @@
+
+{% extends "base.html" %}
+{% load static price_format %}
+
+{% block title %}Shopping Cart | LIVORA{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/cart.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="livora-cart">
+
+    <div class="cart-container">
+
+        <!-- PAGE HEADER -->
+        <header class="cart-header">
+            <div>
+                <span class="cart-eyebrow">LIVORA / YOUR SELECTION</span>
+                <h1>Your Shopping Cart</h1>
+                <p>Thoughtfully selected pieces, ready for your next step.</p>
+            </div>
+
+            {% if cart_items %}
+                <span class="cart-count">
+                    {{ item_count }}
+                    {% if item_count == 1 %}ITEM{% else %}ITEMS{% endif %}
+                </span>
+            {% endif %}
+        </header>
+
+        {% if cart_items %}
+
+        <div class="cart-layout">
+
+            <!-- CART PRODUCTS -->
+            <div class="cart-main">
+
+                <div class="cart-section-heading">
+                    <h2>Your items</h2>
+                    <span>Review your selection below</span>
+                </div>
+
+                <div class="cart-product-list">
+
+                    {% for item in cart_items %}
+
+                    <article class="cart-product">
+
+                        <!-- PRODUCT IMAGE -->
+                        <a
+                            href="{% url 'products:product_detail' item.product.slug %}"
+                            class="cart-product-image"
+                        >
+                            {% if item.product.image %}
+                                <img
+                                    src="{{ item.product.image.url }}"
+                                    alt="{{ item.product.name }}"
+                                >
+                            {% else %}
+                                <div class="cart-image-placeholder">
+                                    <span>LIVORA</span>
+                                </div>
+                            {% endif %}
+                        </a>
+
+                        <!-- PRODUCT DETAILS -->
+                        <div class="cart-product-details">
+
+                            <span class="cart-product-category">
+                                {{ item.product.category.name }}
+                            </span>
+
+                            <h3>
+                                <a href="{% url 'products:product_detail' item.product.slug %}">
+                                    {{ item.product.name }}
+                                </a>
+                            </h3>
+
+                            <p class="cart-product-sku">
+                                SKU: {{ item.product.sku|default:"—" }}
+                            </p>
+
+                            <div class="cart-unit-price">
+                                LKR {{ item.product.price|price_format }}
+                            </div>
+
+                            <div class="cart-product-controls">
+
+                                <!-- AUTOMATIC QUANTITY FORM -->
+                                <form
+                                    method="POST"
+                                    action="{% url 'cart:update_cart' item.id %}"
+                                    class="cart-quantity-form"
+                                >
+                                    {% csrf_token %}
+
+                                    <label for="quantity-{{ item.id }}">
+                                        Quantity
+                                    </label>
+
+                                    <div class="quantity-control">
+
+                                        <button
+                                            type="button"
+                                            class="quantity-btn quantity-decrease"
+                                            aria-label="Decrease quantity"
+                                            {% if item.quantity <= 1 %}disabled{% endif %}
+                                        >
+                                            −
+                                        </button>
+
+                                        <input
+                                            type="number"
+                                            id="quantity-{{ item.id }}"
+                                            name="quantity"
+                                            value="{{ item.quantity }}"
+                                            min="1"
+                                            max="{{ item.product.stock_quantity }}"
+                                            data-max="{{ item.product.stock_quantity }}"
+                                            required
+                                            aria-label="Product quantity"
+                                        >
+
+                                        <button
+                                            type="button"
+                                            class="quantity-btn quantity-increase"
+                                            aria-label="Increase quantity"
+                                            {% if item.quantity >= item.product.stock_quantity %}disabled{% endif %}
+                                        >
+                                            +
+                                        </button>
+
+                                    </div>
+
+                                </form>
+
+                                <!-- REMOVE PRODUCT -->
+                                <form
+                                    method="POST"
+                                    action="{% url 'cart:remove_from_cart' item.id %}"
+                                    class="cart-remove-form"
+                                >
+                                    {% csrf_token %}
+
+                                    <button
+                                        type="submit"
+                                        class="cart-remove-button"
+                                    >
+                                        Remove
+                                    </button>
+                                </form>
+
+                            </div>
+                        </div>
+
+                        <!-- ITEM TOTAL -->
+                        <div class="cart-product-total">
+                            <span>Item total</span>
+                            <strong>
+                                LKR {{ item.total_price|price_format }}
+                            </strong>
+                        </div>
+
+                    </article>
+
+                    {% endfor %}
+
+                </div>
+
+                <a href="{% url 'products:shop' %}" class="cart-back-link">
+                    <span aria-hidden="true">←</span>
+                    Continue shopping
+                </a>
+
+            </div>
+
+            <!-- ORDER SUMMARY -->
+            <aside class="cart-summary">
+
+                <div class="summary-header">
+                    <span class="cart-eyebrow">YOUR ORDER</span>
+                    <h2>Order Summary</h2>
+                </div>
+
+                <div class="summary-details">
+
+                    <div class="summary-row">
+                        <span>Items</span>
+                        <span>{{ item_count }}</span>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Total</span>
+                        <strong>
+                            LKR {{ subtotal|price_format }}
+                        </strong>
+                    </div>
+
+                    <div class="summary-row summary-delivery">
+                        <span>Delivery</span>
+                        <span>Calculated At Checkout</span>
+                    </div>
+
+                </div>
+
+                <div class="summary-divider"></div>
+
+                <div class="summary-grand-total">
+                    <span>Total</span>
+                    <strong>
+                        LKR {{ subtotal|price_format }}
+                    </strong>
+                </div>
+
+                <p class="summary-description">
+                    Delivery charges and final order details will be
+                    confirmed during checkout.
+                </p>
+
+                <a
+                    href="{% url 'orders:checkout' %}"
+                    class="cart-checkout-button"
+                >
+                    Proceed to Checkout
+                    <span aria-hidden="true">→</span>
+                </a>
+
+                <div class="cart-secure-note">
+                    <span aria-hidden="true">◇</span>
+                    <span>Carefully prepared for your order</span>
+                </div>
+
+            </aside>
+
+        </div>
+
+        {% else %}
+
+        <!-- EMPTY CART -->
+        <div class="cart-empty">
+
+            <div class="empty-cart-symbol" aria-hidden="true">♡</div>
+
+            <span class="cart-eyebrow">
+                A LITTLE SPACE FOR SOMETHING SPECIAL
+            </span>
+
+            <h2>Your cart is currently empty.</h2>
+
+            <p>
+                Discover pieces you'll love and add your favourites
+                to your LIVORA collection.
+            </p>
+
+            <a href="{% url 'products:shop' %}" class="empty-cart-button">
+                Explore the Collection
+                <span aria-hidden="true">→</span>
+            </a>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+<!-- AUTOMATIC QUANTITY CONTROLS -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const quantityForms = document.querySelectorAll(".cart-quantity-form");
+
+    quantityForms.forEach(function (form) {
+
+        const input = form.querySelector('input[name="quantity"]');
+        const decreaseButton = form.querySelector(".quantity-decrease");
+        const increaseButton = form.querySelector(".quantity-increase");
+
+        if (!input || !decreaseButton || !increaseButton) {
+            return;
+        }
+
+        const minimum = Number(input.min) || 1;
+        const maximum = Number(input.dataset.max);
+
+        let submitTimer;
+
+        function updateButtons() {
+            const quantity = Number(input.value);
+
+            decreaseButton.disabled = quantity <= minimum;
+            increaseButton.disabled =
+                Number.isFinite(maximum) && quantity >= maximum;
+        }
+
+        function submitQuantity() {
+            clearTimeout(submitTimer);
+
+            const quantity = Number(input.value);
+
+            if (
+                !Number.isInteger(quantity) ||
+                quantity < minimum ||
+                !Number.isFinite(quantity) ||
+                (Number.isFinite(maximum) && quantity > maximum)
+            ) {
+                updateButtons();
+                return;
+            }
+
+            form.requestSubmit();
+        }
+
+        decreaseButton.addEventListener("click", function () {
+            const current = Number(input.value) || minimum;
+
+            if (current > minimum) {
+                input.value = current - 1;
+                updateButtons();
+                submitQuantity();
+            }
+        });
+
+        increaseButton.addEventListener("click", function () {
+            const current = Number(input.value) || minimum;
+
+            if (
+                !Number.isFinite(maximum) ||
+                current < maximum
+            ) {
+                input.value = current + 1;
+                updateButtons();
+                submitQuantity();
+            }
+        });
+
+        input.addEventListener("change", function () {
+            submitQuantity();
+        });
+
+        input.addEventListener("keydown", function (event) {
+            if (event.key === "Enter") {
+                event.preventDefault();
+                submitQuantity();
+            }
+        });
+
+        updateButtons();
+
+    });
+
+});
+</script>
+
+{% endblock %}

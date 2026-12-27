@@ -1,0 +1,352 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice {{ order.order_number }} | LIVORA</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 35px;
+            color: #29283a;
+            background: #f5f5f8;
+            font-family: Arial, sans-serif;
+        }
+
+        .invoice {
+            width: 100%;
+            max-width: 850px;
+            margin: auto;
+            padding: 48px;
+            background: #fff;
+            border: 1px solid #eceaf1;
+            border-radius: 12px;
+            box-shadow: 0 10px 35px rgba(40,35,70,.07);
+        }
+
+        .invoice-header {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            padding-bottom: 25px;
+            border-bottom: 2px solid #7655cf;
+        }
+
+        .brand {
+            color: #6848bd;
+            font-size: 30px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .brand-caption {
+            margin-top: 5px;
+            color: #9692a5;
+            font-size: 10px;
+            letter-spacing: 2px;
+        }
+
+        .invoice-heading {
+            text-align: right;
+        }
+
+        .invoice-heading h1 {
+            margin: 0;
+            font-size: 26px;
+        }
+
+        .invoice-heading p {
+            color: #858195;
+            font-size: 12px;
+        }
+
+        .invoice-meta {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .invoice-section h3 {
+            margin: 0 0 12px;
+            color: #7655cf;
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        .invoice-section p {
+            margin: 5px 0;
+            color: #686679;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .invoice-section strong {
+            color: #333146;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 25px;
+            border-collapse: collapse;
+        }
+
+        th {
+            padding: 13px 10px;
+            color: #fff;
+            background: #6848bd;
+            font-size: 11px;
+            text-align: left;
+        }
+
+        td {
+            padding: 13px 10px;
+            color: #646174;
+            border-bottom: 1px solid #eeeef2;
+            font-size: 11px;
+        }
+
+        .totals {
+            width: 320px;
+            max-width: 100%;
+            margin: 25px 0 0 auto;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 9px 0;
+            color: #777488;
+            font-size: 12px;
+            border-bottom: 1px solid #f0eff4;
+        }
+
+        .total-row.final {
+            margin-top: 5px;
+            color: #4f3598;
+            border-bottom: 2px solid #7655cf;
+            font-size: 16px;
+            font-weight: 800;
+        }
+
+        .payment-note {
+            margin-top: 28px;
+            padding: 14px;
+            color: #69647f;
+            border: 1px solid #e8e1f8;
+            border-radius: 8px;
+            background: #f8f5ff;
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        .invoice-footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            color: #9692a5;
+            border-top: 1px solid #eeeef2;
+            font-size: 11px;
+            text-align: center;
+            line-height: 1.7;
+        }
+
+        .print-actions {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px auto;
+        }
+
+        .print-actions button,
+        .print-actions a {
+            padding: 11px 18px;
+            color: white;
+            border: 0;
+            border-radius: 8px;
+            background: #7655cf;
+            cursor: pointer;
+            font-size: 12px;
+            text-decoration: none;
+        }
+
+        .print-actions a {
+            color: #625c77;
+            border: 1px solid #e5e2ec;
+            background: #fff;
+        }
+
+        @media print {
+            body {
+                padding: 0;
+                background: #fff;
+            }
+
+            .invoice {
+                max-width: none;
+                padding: 10mm;
+                border: 0;
+                border-radius: 0;
+                box-shadow: none;
+            }
+
+            .print-actions {
+                display: none;
+            }
+
+            * {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+
+        @media (max-width: 600px) {
+            body { padding: 10px; }
+            .invoice { padding: 20px; }
+            .invoice-header { flex-direction: column; }
+            .invoice-heading { text-align: left; }
+            .invoice-meta { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="print-actions">
+    <button onclick="window.print()">
+        Print / Save as PDF
+    </button>
+
+    <a href="{% url 'dashboard:admin_order_detail' order.id %}">
+        Back to Order
+    </a>
+</div>
+
+
+<main class="invoice">
+
+    <header class="invoice-header">
+        <div>
+            <div class="brand">LIVORA</div>
+            <div class="brand-caption">HOME & LIVING</div>
+        </div>
+
+        <div class="invoice-heading">
+            <h1>ORDER INVOICE</h1>
+            <p><strong>{{ order.order_number }}</strong></p>
+            <p>{{ order.created_at|date:"d F Y, h:i A" }}</p>
+        </div>
+    </header>
+
+
+    <section class="invoice-meta">
+
+        <div class="invoice-section">
+            <h3>CUSTOMER DETAILS</h3>
+            <p><strong>{{ order.recipient_name }}</strong></p>
+            <p>{{ order.email }}</p>
+            <p>{{ order.phone_number }}</p>
+        </div>
+
+        <div class="invoice-section">
+            <h3>DELIVERY ADDRESS</h3>
+            <p>{{ order.recipient_name }}</p>
+            <p>{{ order.address_line_1 }}</p>
+            {% if order.address_line_2 %}<p>{{ order.address_line_2 }}</p>{% endif %}
+            <p>{{ order.city }}, {{ order.district }}</p>
+            <p>{{ order.postal_code }}</p>
+            <p>{{ order.country }}</p>
+        </div>
+
+    </section>
+
+
+    <section class="invoice-section">
+        <h3>ORDER ITEMS</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>SKU</th>
+                    <th>Quantity</th>
+                    <th>Unit Price</th>
+                    <th>Line Total</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for item in order.items.all %}
+                    <tr>
+                        <td>{{ item.product_name }}</td>
+                        <td>{{ item.product_sku|default:"—" }}</td>
+                        <td>{{ item.quantity }}</td>
+                        <td>Rs. {{ item.unit_price|floatformat:2 }}</td>
+                        <td>Rs. {{ item.line_total|floatformat:2 }}</td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="5">No order items available.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+
+
+    <section class="totals">
+        <div class="total-row">
+            <span>Subtotal</span>
+            <strong>Rs. {{ order.subtotal|floatformat:2 }}</strong>
+        </div>
+
+        <div class="total-row">
+            <span>Shipping</span>
+            <strong>Rs. {{ order.shipping_fee|floatformat:2 }}</strong>
+        </div>
+
+        <div class="total-row">
+            <span>Discount</span>
+            <strong>Rs. {{ order.discount_amount|floatformat:2 }}</strong>
+        </div>
+
+        <div class="total-row">
+            <span>Tax</span>
+            <strong>Rs. {{ order.tax_amount|floatformat:2 }}</strong>
+        </div>
+
+        <div class="total-row final">
+            <span>Total</span>
+            <strong>Rs. {{ order.total_amount|floatformat:2 }}</strong>
+        </div>
+    </section>
+
+
+    <div class="payment-note">
+        <strong>Payment method:</strong> {{ order.get_payment_method_display }}<br>
+        <strong>Payment status:</strong> {{ order.get_payment_status_display }}<br>
+        <strong>Order status:</strong> {{ order.get_status_display }}<br>
+
+        {% if order.payment_method == "CARD_DEMO" %}
+            This order uses a simulated card payment. No real money was charged.
+        {% else %}
+            Cash on Delivery. Payment is due upon delivery.
+        {% endif %}
+    </div>
+
+
+    <footer class="invoice-footer">
+        <strong>Thank you for choosing LIVORA.</strong><br>
+        This invoice is generated from the order information stored in the LIVORA system.<br>
+        Printed on {{ printed_at|date:"d F Y, h:i A" }}.
+    </footer>
+
+</main>
+
+</body>
+</html>

@@ -1,0 +1,650 @@
+{% extends "base.html" %}
+{% load price_format %}
+
+{% block title %}{{ product.name }} | LIVORA{% endblock %}
+
+{% block content %}
+
+<div class="livora-product-page">
+
+    <section class="product-detail-container">
+
+        <!-- BREADCRUMB -->
+        <nav class="product-breadcrumb">
+            <a href="{% url 'products:shop' %}">Shop</a>
+            <span>/</span>
+            <span>{{ product.category.name }}</span>
+            <span>/</span>
+            <span>{{ product.name }}</span>
+        </nav>
+
+        <!-- MAIN PRODUCT SECTION -->
+        <div class="product-detail-layout">
+
+            <!-- PRODUCT IMAGES -->
+            <div class="product-gallery">
+
+                <div class="product-gallery-main">
+
+                    {% if product.display_image_url %}
+                        <img
+                            id="main-product-image"
+                            src="{{ product.display_image_url }}"
+                            alt="{{ product.name }}"
+                        >
+                    {% else %}
+                        <div class="product-image-placeholder">
+                            LIVORA
+                        </div>
+                    {% endif %}
+
+                    {% if product.discount_percentage > 0 %}
+                        <span class="detail-sale-label">
+                            {{ product.discount_percentage }}% OFF
+                        </span>
+                    {% endif %}
+
+                </div>
+
+                <!-- IMAGE THUMBNAILS -->
+                <div class="product-gallery-thumbnails">
+
+                    {% if product.display_image_url %}
+                        <button
+                            type="button"
+                            class="gallery-thumbnail active"
+                            onclick="changeProductImage(this)"
+                            aria-label="View main product image"
+                        >
+                            <img
+                                src="{{ product.display_image_url }}"
+                                alt="{{ product.name }}"
+                            >
+                        </button>
+                    {% endif %}
+
+                    {% for gallery_image in product.gallery_images.all %}
+
+                        {% if gallery_image.display_image_url %}
+                            <button
+                                type="button"
+                                class="gallery-thumbnail"
+                                onclick="changeProductImage(this)"
+                                aria-label="View product image"
+                            >
+                                <img
+                                    src="{{ gallery_image.display_image_url }}"
+                                    alt="{{ gallery_image.alt_text|default:product.name }}"
+                                    loading="lazy"
+                                >
+                            </button>
+                        {% endif %}
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+            <!-- PRODUCT INFORMATION -->
+            <div class="product-detail-info">
+
+                <p class="product-detail-category">
+                    {{ product.category.name }}
+                </p>
+
+                <h1>{{ product.name }}</h1>
+
+                {% if product.short_description %}
+                    <p class="product-detail-short">
+                        {{ product.short_description }}
+                    </p>
+                {% endif %}
+
+                <!-- REVIEW SUMMARY -->
+                <div class="detail-review-summary">
+
+                    {% if review_count %}
+
+                        <span class="detail-stars">
+                            {% for number in "12345" %}
+                                {% if forloop.counter <= average_rating %}
+                                    ★
+                                {% else %}
+                                    ☆
+                                {% endif %}
+                            {% endfor %}
+                        </span>
+
+                        <span>
+                            {{ average_rating|floatformat:1 }}/5
+                        </span>
+
+                        <a href="#product-reviews">
+                            {{ review_count }} reviews
+                        </a>
+
+                    {% else %}
+
+                        <span class="detail-no-reviews">
+                            No reviews yet
+                        </span>
+
+                    {% endif %}
+
+                </div>
+
+                <!-- PRODUCT PRICE -->
+                <div class="product-detail-price">
+
+                    <strong>
+                        LKR {{ product.price|price_format }}
+                    </strong>
+
+                    {% if product.compare_at_price and product.compare_at_price > product.price %}
+                        <del>
+                            LKR {{ product.compare_at_price|price_format }}
+                        </del>
+
+                        <span class="detail-discount-text">
+                            {{ product.discount_percentage }}% OFF
+                        </span>
+                    {% endif %}
+
+                </div>
+
+                <div class="product-detail-divider"></div>
+
+                <!-- STOCK STATUS -->
+                <div class="product-detail-stock">
+
+                    {% if product.is_in_stock %}
+
+                        <span class="stock-indicator available"></span>
+
+                        <span>
+                            In stock
+                            <span class="stock-quantity">
+                                — {{ product.stock_quantity }} available
+                            </span>
+                        </span>
+
+                    {% else %}
+
+                        <span class="stock-indicator unavailable"></span>
+                        <span>Currently unavailable</span>
+
+                    {% endif %}
+
+                </div>
+
+                <!-- ADD TO CART -->
+                {% if product.is_in_stock %}
+
+                    <form
+                        method="POST"
+                        action="{% url 'cart:add_to_cart' product.id %}"
+                        class="product-add-cart-form"
+                    >
+
+                        {% csrf_token %}
+
+                        <div class="product-quantity-control">
+
+                            <label for="product-quantity">
+                                Quantity
+                            </label>
+
+                            <input
+                                type="number"
+                                id="product-quantity"
+                                name="quantity"
+                                value="1"
+                                min="1"
+                                max="{{ product.stock_quantity }}"
+                                required
+                            >
+
+                        </div>
+
+                        <button
+                            type="submit"
+                            class="product-add-cart-button"
+                        >
+                            <i class="fa-solid fa-bag-shopping"></i>
+                            Add to Cart
+                        </button>
+
+                    </form>
+
+                {% endif %}
+
+                <!-- ADD TO WISHLIST -->
+                <form
+                    method="POST"
+                    action="{% url 'wishlist:add_to_wishlist' product.id %}"
+                    class="product-wishlist-form"
+                >
+
+                    {% csrf_token %}
+
+                    <button
+                        type="submit"
+                        class="product-wishlist-button"
+                    >
+                        <i class="fa-regular fa-heart"></i>
+                        Add to Wishlist
+                    </button>
+
+                </form>
+
+                <div class="product-detail-divider"></div>
+
+                <!-- QUICK PRODUCT DETAILS -->
+                <div class="product-quick-details">
+
+                    <div>
+                        <span>Product code</span>
+                        <strong>{{ product.sku|default:"Not available" }}</strong>
+                    </div>
+
+                    <div>
+                        <span>Category</span>
+                        <strong>{{ product.category.name }}</strong>
+                    </div>
+
+                    <div>
+                        <span>Availability</span>
+                        <strong>
+                            {% if product.is_in_stock %}
+                                Available
+                            {% else %}
+                                Out of stock
+                            {% endif %}
+                        </strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ABOUT THIS PRODUCT AND SPECIFICATIONS -->
+    <section class="product-detail-content-section">
+
+        <div class="product-extra-info">
+
+            {% if product.description %}
+                <div class="product-about">
+                    <h3>About this product</h3>
+                    <p>{{ product.description|linebreaksbr }}</p>
+                </div>
+            {% endif %}
+
+            <!-- SPECIFICATIONS -->
+            <div class="product-specifications">
+
+                <h3>Specifications</h3>
+
+                <div class="specification-list">
+
+                    {% if product.sku %}
+                        <div class="specification-item">
+                            <span>SKU</span>
+                            <strong>{{ product.sku }}</strong>
+                        </div>
+                    {% endif %}
+
+                    {% if product.category %}
+                        <div class="specification-item">
+                            <span>Category</span>
+                            <strong>{{ product.category.name }}</strong>
+                        </div>
+                    {% endif %}
+
+                    <div class="specification-item">
+                        <span>Availability</span>
+                        <strong>
+                            {% if product.is_in_stock %}
+                                In Stock
+                            {% else %}
+                                Out of Stock
+                            {% endif %}
+                        </strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CUSTOMER REVIEWS -->
+    <section
+        class="product-reviews-section"
+        id="product-reviews"
+    >
+
+        <div class="product-content-heading">
+            <p>CUSTOMER FEEDBACK</p>
+            <h2>Customer reviews</h2>
+            <span>
+                Feedback from customers who have reviewed this product.
+            </span>
+        </div>
+
+        <!-- REVIEW OVERVIEW -->
+        <div class="reviews-overview">
+
+            <div class="reviews-average">
+
+                <strong>
+                    {{ average_rating|floatformat:1 }}
+                </strong>
+
+                <span class="detail-stars">
+                    {% for number in "12345" %}
+                        {% if forloop.counter <= average_rating %}
+                            ★
+                        {% else %}
+                            ☆
+                        {% endif %}
+                    {% endfor %}
+                </span>
+
+                <small>
+                    {{ review_count }} review{{ review_count|pluralize }}
+                </small>
+
+            </div>
+
+        </div>
+
+        <!-- REVIEW LIST -->
+        <div class="customer-review-list">
+
+            {% for review in approved_reviews %}
+
+                <article class="customer-review">
+
+                    <div class="customer-review-top">
+
+                        <div>
+                            <h3>{{ review.title }}</h3>
+
+                            <span class="customer-review-author">
+                                {{ review.customer.get_full_name|default:review.customer.email }}
+                            </span>
+                        </div>
+
+                        <time datetime="{{ review.created_at|date:'c' }}">
+                            {{ review.created_at|date:"d M Y" }}
+                        </time>
+
+                    </div>
+
+                    <div class="customer-review-stars">
+                        {% for number in "12345" %}
+                            {% if forloop.counter <= review.rating %}
+                                ★
+                            {% else %}
+                                ☆
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+
+                    <p>
+                        {{ review.comment|linebreaksbr }}
+                    </p>
+
+                </article>
+
+            {% empty %}
+
+                <p class="no-customer-reviews">
+                    No reviews have been published yet.
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+        <!-- WRITE A REVIEW -->
+        <div class="write-review-section">
+
+            <h3>Write a review</h3>
+
+            {% if user.is_authenticated %}
+
+                {% if existing_review %}
+
+                    {% if existing_review.status == "PENDING" %}
+
+                        <p class="review-status-message">
+                            Your review is awaiting approval.
+                        </p>
+
+                    {% elif existing_review.status == "APPROVED" %}
+
+                        <p class="review-status-message">
+                            Your review has been published.
+                        </p>
+
+                    {% else %}
+
+                        <p class="review-status-message">
+                            You have already submitted a review for this product.
+                        </p>
+
+                    {% endif %}
+
+                {% else %}
+
+                    <p class="review-form-intro">
+                        Share your experience with this product.
+                        Your review will be published after approval.
+                    </p>
+
+                    <form
+                        method="POST"
+                        action="{% url 'products:product_detail' product.slug %}#product-reviews"
+                        class="customer-review-form"
+                    >
+
+                        {% csrf_token %}
+
+                        <!-- RATING -->
+                        <div class="review-form-field">
+
+                            <label for="{{ review_form.rating.id_for_label }}">
+                                Your rating
+                            </label>
+
+                            {{ review_form.rating }}
+
+                            {% for error in review_form.rating.errors %}
+                                <small class="review-field-error">
+                                    {{ error }}
+                                </small>
+                            {% endfor %}
+
+                        </div>
+
+                        <!-- REVIEW TITLE -->
+                        <div class="review-form-field">
+
+                            <label for="{{ review_form.title.id_for_label }}">
+                                Review title
+                            </label>
+
+                            {{ review_form.title }}
+
+                            {% for error in review_form.title.errors %}
+                                <small class="review-field-error">
+                                    {{ error }}
+                                </small>
+                            {% endfor %}
+
+                        </div>
+
+                        <!-- REVIEW COMMENT -->
+                        <div class="review-form-field">
+
+                            <label for="{{ review_form.comment.id_for_label }}">
+                                Your review
+                            </label>
+
+                            {{ review_form.comment }}
+
+                            {% for error in review_form.comment.errors %}
+                                <small class="review-field-error">
+                                    {{ error }}
+                                </small>
+                            {% endfor %}
+
+                        </div>
+
+                        <button
+                            type="submit"
+                            class="submit-review-button"
+                        >
+                            Submit Review
+                        </button>
+
+                    </form>
+
+                {% endif %}
+
+            {% else %}
+
+                <p class="review-login-message">
+                    Sign in to submit your review.
+                </p>
+
+                <a
+                    href="{% url 'login' %}"
+                    class="review-login-link"
+                >
+                    Sign In
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </section>
+
+    <!-- RELATED PRODUCTS -->
+    {% if related_products %}
+
+        <section class="related-products-section">
+
+            <div class="related-products-heading">
+
+                <div>
+                    <p>EXPLORE MORE</p>
+                    <h2>You may also like</h2>
+                </div>
+
+                <a href="{% url 'products:shop' %}">
+                    View all products →
+                </a>
+
+            </div>
+
+            <div class="related-products-grid">
+
+                {% for related in related_products %}
+
+                    <article class="related-product">
+
+                        <a
+                            href="{% url 'products:product_detail' related.slug %}"
+                            class="related-product-image"
+                        >
+
+                            {% if related.display_image_url %}
+
+                                <img
+                                    src="{{ related.display_image_url }}"
+                                    alt="{{ related.name }}"
+                                    loading="lazy"
+                                >
+
+                            {% else %}
+
+                                <div class="product-image-placeholder">
+                                    LIVORA
+                                </div>
+
+                            {% endif %}
+
+                        </a>
+
+                        <div class="related-product-info">
+
+                            <span>
+                                {{ related.category.name }}
+                            </span>
+
+                            <h3>
+                                <a href="{% url 'products:product_detail' related.slug %}">
+                                    {{ related.name }}
+                                </a>
+                            </h3>
+
+                            <strong>
+                                LKR {{ related.price|price_format }}
+                            </strong>
+
+                            <a
+                                href="{% url 'products:product_detail' related.slug %}"
+                                class="related-product-link"
+                            >
+                                View Product →
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+    {% endif %}
+
+</div>
+
+<!-- PRODUCT IMAGE GALLERY SCRIPT -->
+<script>
+function changeProductImage(button) {
+
+    const thumbnailImage = button.querySelector("img");
+    const mainImage = document.getElementById("main-product-image");
+
+    if (!thumbnailImage || !mainImage) {
+        return;
+    }
+
+    mainImage.src = thumbnailImage.src;
+    mainImage.alt = thumbnailImage.alt;
+
+    document.querySelectorAll(".gallery-thumbnail").forEach(
+        function(thumbnail) {
+            thumbnail.classList.remove("active");
+        }
+    );
+
+    button.classList.add("active");
+}
+</script>
+
+{% endblock %}
