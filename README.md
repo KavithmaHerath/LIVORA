@@ -1,11 +1,13 @@
-# LIVORA – Modern Home & Lifestyle E-commerce Platform
+## LIVORA – Modern Home & Lifestyle E-commerce Platform
 
 <p align="center">
   <img src="static/images/livora-home.jpg" alt="LIVORA" width="100%">
 </p>
 
 <p align="center">
-  <strong>Thoughtful pieces for a more beautiful everyday.</strong><br>
+  <strong>Thoughtful pieces for a more beautiful everyday.</strong>
+  <br>
+  <br>
   A refined home and lifestyle shopping experience, bringing thoughtfully curated products, effortless browsing, and convenient online shopping together in one modern e-commerce platform.
 </p>
 
@@ -176,7 +178,7 @@ Manager permissions are configurable and cover individual operational capabiliti
 
 **Kavithma Herath**
 
-### LIVORA – Modern Home & Lifestyle E-commerce Platform
+## LIVORA – Modern Home & Lifestyle E-commerce Platform
 
 ---
 
