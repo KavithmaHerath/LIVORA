@@ -178,7 +178,7 @@ Manager permissions are configurable and cover individual operational capabiliti
 
 **Kavithma Herath**
 
-## LIVORA – Modern Home & Lifestyle E-commerce Platform
+**LIVORA – Modern Home & Lifestyle E-commerce Platform**
 
 ---
 
